@@ -7,22 +7,23 @@
   pkg-config,
   libgit2,
   openssl,
+  sqlite,
   zlib,
   zstd,
   stdenv,
 }:
 rustPlatform.buildRustPackage rec {
   pname = "nix-package-updater";
-  version = "0.7.8";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "dsully";
     repo = pname;
-    rev = "8b5f2bae22fe1394f383c9b070f0c840ceab6cfd";
-    hash = "sha256-t1EQ9M8VMlZndrV3k0riV7Q/s/L29Ti7h/DTieCwt4I=";
+    rev = "1c2c4f8021bb9e9ba301990ae5d8694ede76f932";
+    hash = "sha256-zHe199wmZdSADtp72ILv7CGMhFEWaDYh9TMXR77CZDw=";
   };
 
-  cargoHash = "sha256-rUkiJkP1GyxwpUKi8jvFn6QKECuSWpdns/69nPX13WQ=";
+  cargoHash = "sha256-4UER3zTWbYFbPZwg9UwSvJW3T893L1vEbJrI7E3hvJk=";
   doCheck = false;
 
   nativeBuildInputs = [
@@ -33,6 +34,7 @@ rustPlatform.buildRustPackage rec {
   buildInputs = [
     libgit2
     openssl
+    sqlite
     zlib
     zstd
   ];
