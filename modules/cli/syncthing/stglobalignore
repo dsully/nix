@@ -1,0 +1,103 @@
+# macOS
+(?d).DS_Store
+(?d).DocumentRevisions-V[0-9]+
+(?d).Icon*
+(?d).Spotlight-V100
+(?d).TemporaryItems
+(?d).Trash-1000
+(?d).Trashes
+(?d)._*
+(?d).fseventsd
+(?d).iCloud
+(?d).localized
+
+# General
+nohup.out
+~*
+
+# Downloads / Partials
+*.crdownload
+*.part
+*.shm
+
+# Resilio Sync
+*.!Sync
+*.SyncOld
+*.SyncPart
+*.SyncTemp
+*.bts
+.SyncArchive
+.SyncID
+.SyncIgnore
+.sync
+
+# Build output
+(?d)build
+*.o
+*.dylib
+*.a
+(?d).build
+(?d)dist
+(?d)out
+
+# Python
+(?d).mypy_cache
+(?d).nox
+(?d).pytest_cache
+(?d)__pycache__
+(?d)__pypackages__
+(?d)docs/_build
+(?d)htmlcov
+*.cover
+*.egg
+*.egg-info
+*.py[cod]
+.cache
+.coverage
+.coverage.*
+.dmypy.json
+.tox/
+coverage.xml
+dmypy.json
+
+# Environments
+.direnv
+.env
+.venv
+ENV
+env
+venv
+
+# JavaScript
+(?d)node_modules
+
+# vim
+*.*.sw[a-p]
+
+# git
+(?d).git/COMMIT_EDITMSG
+(?d)tmp_pack_.*
+
+# Rust
+(?d)target
+
+# autoconf
+.#*
+autoscan-*.log
+autoscan.log
+compile
+config.h.in
+config.log
+config.status
+config.sub
+configure.scan
+depcomp
+install-sh
+ltmain.sh
+stamp-h1
+autom4te.cache
+m4/libtool.m4
+m4/ltoptions.m4
+m4/ltsugar.m4
+m4/ltversion.m4
+m4/lt~obsolete.m4
