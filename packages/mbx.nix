@@ -16,8 +16,8 @@ rustPlatform.buildRustPackage rec {
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mr-boxington";
-    rev = "042ebcfa70b5db0b810fb4a9db1ffea1e27c3d10";
-    hash = "sha256-jqlea4lgGw073ts3npUAWLTLFnsth9wkdBq9ZZwy1ZA=";
+    rev = "dc85e49ebffce2d68c7cb739a38678f7684d8208";
+    hash = "sha256-r+PJIlbi3FzemEUM9w2aGdAlpD+XtKDRqwRdFg/3zuI=";
   };
 
   cargoHash = "sha256-mlb3MADreLDbDXPuyr1ep/KwZ4oJEcgShC6GZpQIYmg=";

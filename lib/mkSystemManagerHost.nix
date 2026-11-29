@@ -22,6 +22,7 @@ args @ {
     modules,
   }:
     inputs.system-manager.lib.makeSystemConfig {
+      allowUnsupportedNixpkgs = true;
       specialArgs =
         specialArgs
         // {
