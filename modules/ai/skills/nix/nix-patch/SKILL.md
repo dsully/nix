@@ -22,7 +22,7 @@ overlay. Not a wrapper, not a vendored package, not a new pattern in `flake.nix`
 
 1. A clone at `./<name>` in the repo root is a temporary reference copy. Never
    commit it, package it or wire it in.
-2. Check out the exact rev nix builds: read it from `flake.lock` or from the
+2. Check out the exact rev nix builds: read it from `.tack/pins.lock.json` or from the
    package's `src`. A patch made against another rev fails at `patchPhase`.
 3. Edit the clone, then `git -C ./<name> diff > overlays/patches/<pkg>/<intent>.patch`.
    One intent per patch. Split a change that does two things into two patches.

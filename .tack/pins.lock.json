@@ -1,0 +1,182 @@
+{
+  "$declared": {
+    "agent-skills": "github:Kyure-A/agent-skills-nix",
+    "beautiful-rust": "github:morganlinton/BeautifulRust",
+    "devshell": "github:numtide/devshell",
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "home-manager": "github:nix-community/home-manager",
+    "improve": "github:shadcn/improve",
+    "llm-agents": "github:numtide/llm-agents.nix",
+    "mattpocock-skills": "github:mattpocock/skills",
+    "nix-auth": "github:numtide/nix-auth",
+    "nix-darwin": "github:nix-darwin/nix-darwin/master",
+    "nix-index-database": "github:nix-community/nix-index-database",
+    "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
+    "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable",
+    "no-ai-slop": "github:petergyang/no-ai-slop",
+    "opnix": "github:brizzbuzz/opnix",
+    "ponytail": "github:DietrichGebert/ponytail",
+    "rex": "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz",
+    "system-manager": "github:numtide/system-manager",
+    "tack": "github:manic-systems/tack",
+    "wshobson-agents": "github:wshobson/agents"
+  },
+  "agent-skills": {
+    "type": "github",
+    "owner": "Kyure-A",
+    "repo": "agent-skills-nix",
+    "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
+    "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
+    "lastModified": 1795905462
+  },
+  "beautiful-rust": {
+    "type": "github",
+    "owner": "morganlinton",
+    "repo": "BeautifulRust",
+    "rev": "b9718436d77ee7bcf17cdcb6aa27628feb95d97a",
+    "narHash": "sha256-wXqdHFZ1BgdoVminLY0NvUAKwu1qLol+5bsAGWcggiU=",
+    "lastModified": 1794158470
+  },
+  "devshell": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "devshell",
+    "rev": "9e29c63dde99a2d80c94b3d024c9768c01544558",
+    "narHash": "sha256-oN9JrhRfHa7MUTdUq+11dHn7u0Z4WfEA4mhzBq0/zoQ=",
+    "lastModified": 1791918082
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+    "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+    "lastModified": 1793576659
+  },
+  "home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
+    "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
+    "lastModified": 1795827905
+  },
+  "improve": {
+    "type": "github",
+    "owner": "shadcn",
+    "repo": "improve",
+    "rev": "cac56e1ebd3c279aa9153616cfeac7b174ab90f9",
+    "narHash": "sha256-czQV2LzhVddiT6kz0Wf3z+hHqGBgl4Zh/qw6hN3qEQw=",
+    "lastModified": 1789212568
+  },
+  "llm-agents": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "llm-agents.nix",
+    "rev": "258e063b4dc28f433c3e3a3ec490905a466513ae",
+    "narHash": "sha256-4b3ruDKTtkiwe87hAB37LqNFZ7850sPsMruqT4h7pFo=",
+    "lastModified": 1795940014
+  },
+  "mattpocock-skills": {
+    "type": "github",
+    "owner": "mattpocock",
+    "repo": "skills",
+    "rev": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+    "narHash": "sha256-zSTPPKKHqIUP6wuTnUIVAudiBkyABNVHiwRk3flawY8=",
+    "lastModified": 1795962716
+  },
+  "nix-auth": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "nix-auth",
+    "rev": "1440f2cbc5f4e39f315a636f3a795c45db4f2104",
+    "narHash": "sha256-T15TxviCde2TXZvFO5rYbXGLLCqHn9Bp+MmAe2CATCA=",
+    "lastModified": 1795947077
+  },
+  "nix-darwin": {
+    "type": "github",
+    "owner": "nix-darwin",
+    "repo": "nix-darwin",
+    "rev": "594c680c429be020d7130cc2b17d43c4760d17c7",
+    "narHash": "sha256-VTPsIOYem/zQCO1QF3cpa4pLg2EoexjX5R1u3fs3L4k=",
+    "lastModified": 1795747999
+  },
+  "nix-index-database": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-index-database",
+    "rev": "c0407c1190fdae51c48d00ee363f04966700007d",
+    "narHash": "sha256-OWdmQ/qRxmV4mm77AD/uJapJo11rqtjVoB0IZKKG21U=",
+    "lastModified": 1795952626
+  },
+  "nix-wrapper-modules": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-wrapper-modules",
+    "rev": "58ec472d2543308372934a74323efc0b5546922b",
+    "narHash": "sha256-99m27qaukQ/o9YZfuINO74MfK3lFk3+HesgvYATZeZI=",
+    "lastModified": 1795944429
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
+    "narHash": "sha256-HunDlGCH5bjca3BHwRWYAEysLtHazGhqteeKXWH04Pk=",
+    "lastModified": 1795959198
+  },
+  "no-ai-slop": {
+    "type": "github",
+    "owner": "petergyang",
+    "repo": "no-ai-slop",
+    "rev": "000650b156983f5159695b441477f4e63b25dc85",
+    "narHash": "sha256-l/BZaNnPvFKTUN7jVs5p5aEtRvOUbwMElu37cnP+k8E=",
+    "lastModified": 1788322740
+  },
+  "opnix": {
+    "type": "github",
+    "owner": "brizzbuzz",
+    "repo": "opnix",
+    "rev": "fd281a0731ff1bc97a1e6b3abf381509c9b2a4f0",
+    "narHash": "sha256-Mple3GOJKmxb1UbxmIp1kDYFeLGBoIO1ijhm/ovhh2k=",
+    "lastModified": 1795279275
+  },
+  "ponytail": {
+    "type": "github",
+    "owner": "DietrichGebert",
+    "repo": "ponytail",
+    "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+    "narHash": "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=",
+    "lastModified": 1795314718
+  },
+  "rex": {
+    "type": "tarball",
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2738.tar.gz",
+    "narHash": "sha256-QRWwFut1b/zkDvTy2pLAyix01M2mauMPN+AO4kCeBlk=",
+    "lastModified": 1795985259
+  },
+  "system-manager": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "system-manager",
+    "rev": "d6acd046a24810781d447346149fcf5f8a6a4813",
+    "narHash": "sha256-CSYQ71PDu1ba18yrGo1XtxXUI5X1lR1M4fpqEPyVgWI=",
+    "lastModified": 1794675770
+  },
+  "tack": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "056d382c19034d8f17035036da280d33b684319a",
+    "narHash": "sha256-/vlKLlNee7ZIw95mWvyNkEI7vtgykACFGlujcIGhn6o=",
+    "lastModified": 1795937355
+  },
+  "wshobson-agents": {
+    "type": "github",
+    "owner": "wshobson",
+    "repo": "agents",
+    "rev": "c96b5f6552dba32e4492307493ee613581430715",
+    "narHash": "sha256-nDb41U9yPDz3uOMgTtqNLqbU+pfEjae1bp2lQjptBHE=",
+    "lastModified": 1795530745
+  }
+}

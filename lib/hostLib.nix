@@ -27,6 +27,7 @@
       self = packages;
       llm-agents = inputs.llm-agents.packages.${system};
       nix-auth = inputs.nix-auth.packages.${system};
+      tack = inputs.tack.packages.${system};
     }
     // lib.optionalAttrs (upstreamPackages != null) {
       upstream = upstreamPackages.${system};

@@ -21,21 +21,21 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: DeterminateSystems/nix-installer-action@main
+        with:
+          extra-conf: |
+            extra-substituters = https://cache.manic.systems
+            extra-trusted-public-keys = cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=
 
       # rex needs a netrc token that CI does not have; update it locally.
-      - name: Update flake.lock
-        run: nix flake update $(jq -r '.nodes.root.inputs | keys[] | select(. != "rex")' flake.lock)
+      - name: Update tack pins
+        run: nix develop -c tack update $(jq -r 'keys[] | select(. != "rex")' .tack/pins.lock.json)
 
-      # Re-pins llm-agents/nixpkgs from llm-agents' own lock. See `just up`.
-      - name: Re-sync llm-agents
-        run: nix flake update llm-agents
-
-      - name: Commit flake.lock
+      - name: Commit pins.lock.json
         id: commit
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: update lockfile and versions"
-          file_pattern: flake.lock
+          file_pattern: .tack/pins.lock.json
 
   update-packages:
     needs: update-lock

@@ -1,71 +1,12 @@
 {
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
-
-    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-
-    nix-index-database.url = "github:nix-community/nix-index-database";
-    nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
-
-    # No nixpkgs follows: nix-community.cachix.org only has builds against the overlay's own pins.
-    # neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
-
-    system-manager.url = "github:numtide/system-manager";
-    system-manager.inputs.nixpkgs.follows = "nixpkgs";
-
-    nix-auth = {
-      url = "github:numtide/nix-auth";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
-    };
-
-    nix-wrapper-modules.url = "github:nix-community/nix-wrapper-modules";
-    nix-wrapper-modules.inputs.nixpkgs.follows = "nixpkgs";
-
-    flake-parts.url = "github:hercules-ci/flake-parts";
-
-    devshell.url = "github:numtide/devshell";
-    devshell.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Needs the netrc from modules/dev/rex/rex.nix to lock or update.
-    rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
-
-    opnix.url = "github:brizzbuzz/opnix";
-    opnix.inputs.nixpkgs.follows = "nixpkgs";
-
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
-    };
-
-    agent-skills.url = "github:Kyure-A/agent-skills-nix";
-    agent-skills.inputs.nixpkgs.follows = "nixpkgs";
-
-    beautiful-rust.url = "github:morganlinton/BeautifulRust";
-    beautiful-rust.flake = false;
-
-    improve.url = "github:shadcn/improve";
-    improve.flake = false;
-
-    mattpocock-skills.url = "github:mattpocock/skills";
-    mattpocock-skills.flake = false;
-
-    no-ai-slop.url = "github:petergyang/no-ai-slop";
-    no-ai-slop.flake = false;
-
-    ponytail.url = "github:DietrichGebert/ponytail";
-    ponytail.flake = false;
-
-    wshobson-agents.url = "github:wshobson/agents";
-    wshobson-agents.flake = false;
-  };
-
-  outputs = inputs:
+  outputs = {self, ...} @ args: let
+    # tack returns non-flake pins as bare paths; flake inputs are attrsets, and agent-skills reads `.outPath`.
+    pins = builtins.mapAttrs (_: v:
+      if builtins.isString v
+      then {outPath = v;}
+      else v) (removeAttrs (import ./.tack {overrides = args.tackOverrides or {};}) ["__functor"]);
+    inputs = pins // {inherit self;};
+  in
     inputs.flake-parts.lib.mkFlake {inherit inputs;} ({
       config,
       withSystem,
@@ -131,6 +72,9 @@
         # pkgs.llm-agents.* that the modules expect.
         overlays.default = inputs.nixpkgs.lib.composeManyExtensions (import ./overlays {inherit inputs;});
 
+        # Consumers read this flake's inputs here; `upstream.inputs` is empty under tack.
+        inherit pins;
+
         darwinConfigurations = lib.mapAttrs (_: host: host.system) hostsBySystem.aarch64-darwin;
 
         systemConfigs = lib.mapAttrs (_: host: host.system) hostsBySystem.x86_64-linux;
@@ -188,6 +132,7 @@
             sd
             statix
             selfPackages.nix-package-updater
+            inputs.tack.packages.${system}.tack
           ];
         };
       };

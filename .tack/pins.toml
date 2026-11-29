@@ -1,0 +1,130 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+[tack]
+recomposable = true
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+# gh = "github:{path}"
+
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+# nixpkgs = "nixpkgs"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[inputs]
+
+[inputs.agent-skills]
+url = "github:Kyure-A/agent-skills-nix"
+
+[inputs.agent-skills.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.beautiful-rust]
+url = "github:morganlinton/BeautifulRust"
+type = "fetch"
+
+[inputs.devshell]
+url = "github:numtide/devshell"
+
+[inputs.devshell.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.home-manager.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.improve]
+url = "github:shadcn/improve"
+type = "fetch"
+
+[inputs.llm-agents]
+url = "github:numtide/llm-agents.nix"
+
+[inputs.llm-agents.follows]
+flake-parts = "flake-parts"
+nixpkgs = "nixpkgs"
+
+[inputs.mattpocock-skills]
+url = "github:mattpocock/skills"
+type = "fetch"
+
+[inputs.nix-auth]
+url = "github:numtide/nix-auth"
+
+[inputs.nix-auth.follows]
+flake-parts = "flake-parts"
+nixpkgs = "nixpkgs"
+
+[inputs.nix-darwin]
+url = "github:nix-darwin/nix-darwin/master"
+
+[inputs.nix-darwin.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.nix-index-database.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nix-wrapper-modules]
+url = "github:nix-community/nix-wrapper-modules"
+
+[inputs.nix-wrapper-modules.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+
+[inputs.no-ai-slop]
+url = "github:petergyang/no-ai-slop"
+type = "fetch"
+
+[inputs.opnix]
+url = "github:brizzbuzz/opnix"
+
+[inputs.opnix.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.ponytail]
+url = "github:DietrichGebert/ponytail"
+type = "fetch"
+
+# Needs the netrc from modules/dev/rex/rex.nix to lock or update.
+[inputs.rex]
+url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+
+# No nixpkgs follows: cache.manic.systems only has builds against tack's own pins.
+[inputs.tack]
+# main, not v2.0.0: the v2.0.0 resolver overflows on multi-segment follows (manic-systems/tack#247).
+url = "github:manic-systems/tack"
+
+[inputs.system-manager]
+url = "github:numtide/system-manager"
+
+[inputs.system-manager.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.wshobson-agents]
+url = "github:wshobson/agents"
+type = "fetch"

@@ -26,6 +26,10 @@
       url = "https://cache.lix.systems?priority=40";
       key = "cache.lix.systems:aBnZUw8zA7H35Cz2RyKFVs3H4PlGTLawyY5KRbvJR8o=";
     }
+    {
+      url = "https://cache.manic.systems?priority=45";
+      key = "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=";
+    }
   ];
 
   # Platform-specific trusted users

@@ -13,12 +13,12 @@ All day-to-day operations go through the `Justfile` (run `just` for the list):
 - `just switch [args]` — activate the standalone home-manager config (`nh home switch -b backup`). On `server` it adds `--impure --refresh`.
 - `just switch-root [args]` (Linux) — build `root@<host>` as the invoking user (eval needs their SSH key for private repos) and run its activation under `sudo`, backing up conflicts to `*.bak`.
 - `just fmt` (aka `just format` / `just lint`) — run `alejandra .`, `deadnix .`, `statix check`. Always run before committing Nix changes.
-- `just up` — `nix flake update` (update all inputs).
+- `just up` — `tack update` (update all pins in `.tack/pins.lock.json`).
 - `just gc` / `just clean` — garbage collect via `nh clean`.
 - `just push-cache` — build every package in `packages/` and push to the `dsully` cachix cache.
 - `just init-from-url <github-url>` — scaffold a new `packages/<name>.nix` via `nix-package-add` (nurl-based).
 
-`.github/workflows/update.yml` runs the CI equivalent weekly (and on manual dispatch): it updates `flake.lock`, runs `nix-package-updater --cache` on Linux + macOS to bump `packages/*.nix` and push builds to the `dsully` cachix cache, then commits both back to `main`. Requires the `CACHIX_AUTH_TOKEN` repo secret.
+`.github/workflows/update.yml` runs the CI equivalent weekly (and on manual dispatch): it runs `tack update` on every pin but `rex`, runs `nix-package-updater --cache` on Linux + macOS to bump `packages/*.nix` and push builds to the `dsully` cachix cache, then commits both back to `main`. Requires the `CACHIX_AUTH_TOKEN` repo secret.
 
 Building / checking individual outputs (system is inferred):
 
@@ -26,7 +26,7 @@ Building / checking individual outputs (system is inferred):
 - `nix flake check` — runs all `pkg-<name>` checks; on Linux also runs the `formatting` check (`formatter.nix`'s `passthru.tests.check`, which fails if `alejandra`/`deadnix`/`statix` would change anything).
 - `nix build .#formatter` — build the combined format+lint wrapper.
 
-A `devshell` (`nix develop` / direnv `.envrc`) provides `alejandra cachix deadnix fd fish jq just nh nurl ripgrep sd statix nix-package-updater`.
+A `devshell` (`nix develop` / direnv `.envrc`) provides `alejandra cachix deadnix fd fish jq just nh nurl ripgrep sd statix nix-package-updater tack`. tack is the `tack` pin (manic-systems main, served from cache.manic.systems), not nixpkgs' tack.
 
 ## Architecture
 
@@ -45,11 +45,12 @@ modules/<category>/<app>/<app>.nix  # capability with helper files beside it
 
 ### Flake assembly (`flake.nix`)
 
-Hand-rolled `flake-parts` flake. `packages/` is auto-discovered: every `*.nix` file or subdirectory with `default.nix` becomes a `callPackage`d output. Every `modules/hosts/<host>.nix` is discovered; the factory it takes (`{mkDarwinHost}` or `{mkSystemManagerHost}`) decides its system, and it is called with that factory bound to the system's overlaid `pkgs`. Outputs:
+Hand-rolled `flake-parts` flake with no `inputs` block: inputs come from tack (`.tack/pins.toml`, locked in `.tack/pins.lock.json`), which must be git-tracked for flake eval to see it. `packages/` is auto-discovered: every `*.nix` file or subdirectory with `default.nix` becomes a `callPackage`d output. Every `modules/hosts/<host>.nix` is discovered; the factory it takes (`{mkDarwinHost}` or `{mkSystemManagerHost}`) decides its system, and it is called with that factory bound to the system's overlaid `pkgs`. Outputs:
 
 - `darwinConfigurations.jarvis`, `systemConfigs.{ca,server,tnt,zap}` — the hosts' `.system`.
 - `legacyPackages.<system>.homeConfigurations."<user>@<host>"` — the hosts' `.homeConfigurations`.
 - `lib.{mkDarwinHost, mkSystemManagerHost, discoverPackages}` and `overlays.default` — for the work flake (`~/dev/work/nix`), which builds its hosts with these factories (`{ inputs, pkgs, packages, extraModuleDirs }`; the factories derive the `flake` and `perSystem` specialArgs) and adds its own module tree via `extraModuleDirs`.
+- `pins` — the tack-resolved inputs; consuming flakes read these, since `upstream.inputs` is empty.
 
 ### Two evaluation targets
 

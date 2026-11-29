@@ -106,11 +106,10 @@ switch-root +args="":
     out=$(nix build --no-link --print-out-paths --no-warn-dirty $extra_args {{ args }} ".#homeConfigurations.\"root@$(hostname)\".activationPackage")
     sudo -H env PATH="$(dirname "$(command -v nix-env)"):/usr/bin:/bin" HOME_MANAGER_BACKUP_EXT=bak "$out/activate" --driver-version 1
 
-# Update all the flake inputs
+# Update all the tack pins
 [group('nix')]
 up:
-    @nix flake update
-    @nix flake update llm-agents
+    @tack update
 
 # List packages not run in DAYS (from the exec-log daemon)
 [group('nix')]
@@ -148,9 +147,9 @@ alias lint := fmt
 
 [group('nix')]
 fmt:
-    @alejandra .
-    @deadnix .
-    @statix check
+    @alejandra --exclude ./.tack .
+    @deadnix --exclude .tack/default.nix -- .
+    @statix check --ignore '.tack/*'
     @rumdl fmt .
     @oxfmt dotfiles/pi/extensions
     @oxlint dotfiles/pi/extensions

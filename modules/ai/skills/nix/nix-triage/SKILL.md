@@ -22,13 +22,13 @@ the user rebuilds with `nyx update`, and a full build can take 30 minutes.
    Report the chain: `pdal <- gdal <- qgis <- home/modules/...`.
 
 3. Check whether upstream already fixed it:
-   - read the locked rev in `flake.lock`;
+   - read the locked rev in `.tack/pins.lock.json` (`jq '.<pin>.rev'`); `tack look` shows how far each pin is behind;
    - compare against the input's newer commits, open issues and PRs (`gh`).
 
    If a fix landed after the locked rev, the bump is the fix.
 
 4. Pick one fix, in this order of preference:
-   - **Bump** the single input that carries the fix (`nix flake update <input>`).
+   - **Bump** the single pin that carries the fix (`tack update <pin>`).
    - **Patch** the source when the failure is a small code issue. Hand off to the `nix-patch` skill.
    - **Override** for hash mismatches, flaky tests (`doCheck = false`) or a missing flag. Put it in `overlays/nixpkgs.nix`.
    - **Comment out** the package with `# until <upstream issue/PR> is fixed`. Only when nothing is used from it.

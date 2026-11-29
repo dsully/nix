@@ -19,6 +19,7 @@ mkUserModule {
         ]
         ++ [
           perSystem.nix-auth.nix-auth
+          perSystem.tack.tack
         ];
     };
   };
