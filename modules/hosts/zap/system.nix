@@ -3,10 +3,6 @@ _: {
     caddy = {
       enable = true;
       caddyfile = ./files/Caddyfile;
-      visualizer = {
-        enable = true;
-        listen = "100.127.204.51";
-      };
     };
 
     tailscale = {

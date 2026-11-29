@@ -13,7 +13,7 @@ then
       "github.com/abiosoft/caddy-inspect@v0.0.0-20250214103948-96cdb1dfb122"
       "github.com/abiosoft/caddy-json-schema@v0.0.0-20220621031927-c4d6e132f3af"
     ];
-    hash = "sha256-aByMPl1p4mFe1ksMRJLZGnbYseomYN5av4dOHocHolE=";
+    hash = "sha256-RZAvmlCbqfu+31e0WR7E/KmZBHtRDh6epIunfFTt1+4=";
   }).overrideAttrs {
     doCheck = false;
   }
