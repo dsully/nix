@@ -73,25 +73,32 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "258e063b4dc28f433c3e3a3ec490905a466513ae",
-    "narHash": "sha256-4b3ruDKTtkiwe87hAB37LqNFZ7850sPsMruqT4h7pFo=",
-    "lastModified": 1795940014
+    "rev": "e9bd83900ed60d13f70c85a69de5d7e39d2fe2bd",
+    "narHash": "sha256-ztHGYLB6srW8YYeEIFwNIkO5GxJb9gZnSoTh1c2t6d4=",
+    "lastModified": 1796023183,
+    "public": true
   },
   "mattpocock-skills": {
     "type": "github",
     "owner": "mattpocock",
     "repo": "skills",
-    "rev": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
-    "narHash": "sha256-zSTPPKKHqIUP6wuTnUIVAudiBkyABNVHiwRk3flawY8=",
-    "lastModified": 1795962716
+    "rev": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
+    "narHash": "sha256-d9dKRmnaJzyaeEU32gMf2VgZtfTu6vJ75nUtrxmxaLE=",
+    "lastModified": 1796046519,
+    "archive": {
+      "hash": "sha256-PlRtn4wprp6wBfoxa4IWZkUnEIZrRI7Q27H1M8qAne4=",
+      "outHash": "sha256-A2gzpmvEhdwdwGkMO1bphFDVzVvZtuq/lpj5pwHyvmc="
+    },
+    "public": true
   },
   "nix-auth": {
     "type": "github",
     "owner": "numtide",
     "repo": "nix-auth",
-    "rev": "1440f2cbc5f4e39f315a636f3a795c45db4f2104",
-    "narHash": "sha256-T15TxviCde2TXZvFO5rYbXGLLCqHn9Bp+MmAe2CATCA=",
-    "lastModified": 1795947077
+    "rev": "0d889acc18be7298c1b04eb0cda357dd292143cf",
+    "narHash": "sha256-4Zq9AcyxVx44/ACzZ5gxw6L+qikcoe+qnW2sFf6Dzbw=",
+    "lastModified": 1796038092,
+    "public": true
   },
   "nix-darwin": {
     "type": "github",
@@ -105,9 +112,10 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-index-database",
-    "rev": "c0407c1190fdae51c48d00ee363f04966700007d",
-    "narHash": "sha256-OWdmQ/qRxmV4mm77AD/uJapJo11rqtjVoB0IZKKG21U=",
-    "lastModified": 1795952626
+    "rev": "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5",
+    "narHash": "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4=",
+    "lastModified": 1796022594,
+    "public": true
   },
   "nix-wrapper-modules": {
     "type": "github",
@@ -151,9 +159,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2738.tar.gz",
-    "narHash": "sha256-QRWwFut1b/zkDvTy2pLAyix01M2mauMPN+AO4kCeBlk=",
-    "lastModified": 1795985259
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2756.tar.gz",
+    "narHash": "sha256-AgGb6hu5NLhryAidG9XwlbP/o5DYxIqO0XFgB7hyoZg=",
+    "lastModified": 1796052093
   },
   "system-manager": {
     "type": "github",
