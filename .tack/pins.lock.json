@@ -57,9 +57,10 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
-    "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
-    "lastModified": 1795827905
+    "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
+    "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
+    "lastModified": 1796066311,
+    "public": true
   },
   "improve": {
     "type": "github",
@@ -159,9 +160,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2756.tar.gz",
-    "narHash": "sha256-AgGb6hu5NLhryAidG9XwlbP/o5DYxIqO0XFgB7hyoZg=",
-    "lastModified": 1796052093
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2773.tar.gz",
+    "narHash": "sha256-9D4bs54Femlhf8/VjC0fm9ZNZljtSTiuoOOa/6vWGZQ=",
+    "lastModified": 1796067982
   },
   "system-manager": {
     "type": "github",
@@ -175,9 +176,10 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "056d382c19034d8f17035036da280d33b684319a",
-    "narHash": "sha256-/vlKLlNee7ZIw95mWvyNkEI7vtgykACFGlujcIGhn6o=",
-    "lastModified": 1795937355
+    "rev": "cf30607239a0d731da1dae82926d39bc5d210c60",
+    "narHash": "sha256-X7VJW0G+I2L3glAcbgDkzPgXSOMZ2KXo1Rdnm/w3ETk=",
+    "lastModified": 1796066984,
+    "public": true
   },
   "wshobson-agents": {
     "type": "github",

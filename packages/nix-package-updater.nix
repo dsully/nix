@@ -14,16 +14,16 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "nix-package-updater";
-  version = "0.8.0";
+  version = "0.8.1";
 
   src = fetchFromGitHub {
     owner = "dsully";
     repo = pname;
-    rev = "1c2c4f8021bb9e9ba301990ae5d8694ede76f932";
-    hash = "sha256-zHe199wmZdSADtp72ILv7CGMhFEWaDYh9TMXR77CZDw=";
+    rev = "b3469fbedbd95862034d9986de58ff3eb4b94d4d";
+    hash = "sha256-csbdgg27U1Vj4kiW1qoSLsmNEfVbnuNm3/vsvzGZMhE=";
   };
 
-  cargoHash = "sha256-4UER3zTWbYFbPZwg9UwSvJW3T893L1vEbJrI7E3hvJk=";
+  cargoHash = "sha256-WLFZW0Cp//RwVGIUSIlG3W/m56P+YgCnPqxKmnpMcig=";
   doCheck = false;
 
   nativeBuildInputs = [
