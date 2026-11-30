@@ -130,9 +130,10 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
-    "narHash": "sha256-HunDlGCH5bjca3BHwRWYAEysLtHazGhqteeKXWH04Pk=",
-    "lastModified": 1795959198
+    "rev": "7687e73ff4391c39d61e37f5628756e47bfb0cdf",
+    "narHash": "sha256-jUnXp3BS27F5TjsJ9xoY1wd+FWLFX8XU2AI+4c2gSBo=",
+    "lastModified": 1796020869,
+    "public": true
   },
   "no-ai-slop": {
     "type": "github",
@@ -160,9 +161,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2773.tar.gz",
-    "narHash": "sha256-9D4bs54Femlhf8/VjC0fm9ZNZljtSTiuoOOa/6vWGZQ=",
-    "lastModified": 1796067982
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2775.tar.gz",
+    "narHash": "sha256-IdXID2pWNlz7z0Vuu9NRyONhYJH8l5j8PBtk8FrVp68=",
+    "lastModified": 1796072245
   },
   "system-manager": {
     "type": "github",
