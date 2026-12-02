@@ -58,9 +58,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
-    "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
-    "lastModified": 1796066311,
+    "rev": "59203fe21486d6b9db18b5b1dcf6a3e6d5dac8b3",
+    "narHash": "sha256-l5CoMxw+zfj5FiLOXo+c1LdK2+1daO8CZo9dr8cc5ZE=",
+    "lastModified": 1796227281,
     "public": true
   },
   "improve": {
@@ -75,9 +75,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "557a17f7b72887c309f03487a8085bbf349127ba",
-    "narHash": "sha256-dE6W3rHyIkn/oT5z7aujEVHrGqbpWGHxXKN9x2GoFXk=",
-    "lastModified": 1796121528,
+    "rev": "70912fe4aa72b50450de99864540e3d526018c1f",
+    "narHash": "sha256-IrCHUvWVjTCmoe7yN7NJ3C9Z8eaCrQuvqwHxdtPY67Q=",
+    "lastModified": 1796227883,
     "public": true
   },
   "mattpocock-skills": {
@@ -133,9 +133,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "19160084b0cc42000496021458929aa1b5c34f81",
-    "narHash": "sha256-bUJQB423DC26pCIu4+DcBunRJwoyz7GZxKD/k/NKUjg=",
-    "lastModified": 1796052521,
+    "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+    "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
+    "lastModified": 1796090349,
     "public": true
   },
   "no-ai-slop": {
@@ -189,8 +189,13 @@
     "type": "github",
     "owner": "wshobson",
     "repo": "agents",
-    "rev": "c96b5f6552dba32e4492307493ee613581430715",
-    "narHash": "sha256-nDb41U9yPDz3uOMgTtqNLqbU+pfEjae1bp2lQjptBHE=",
-    "lastModified": 1795530745
+    "rev": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+    "narHash": "sha256-a93GXSTVZ95s6H7FROIwb4Uq86MLgTOn+yCUaKwTB/E=",
+    "lastModified": 1796223558,
+    "archive": {
+      "hash": "sha256-wceamjmGJnOJErF/57e1R/5+2BBAZCa3Sn+Sv36Ypdc=",
+      "outHash": "sha256-xsSf8jhN1p9xDcfHlk4PEmjIQcTFlIOhQaTWLWvMdgw="
+    },
+    "public": true
   }
 }
