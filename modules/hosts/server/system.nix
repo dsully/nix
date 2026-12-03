@@ -53,6 +53,12 @@
         hostname = "seerr.sully.org";
         service = "http://localhost:5055";
       }
+      {
+        hostname = "photos.sully.org";
+        service = "https://127.0.0.1:443";
+        # Caddy's default SNI is server.sully.org; ask for the photos cert so verification passes.
+        originRequest.originServerName = "photos.sully.org";
+      }
       {service = "http_status:404";}
     ];
   };

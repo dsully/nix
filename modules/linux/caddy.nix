@@ -80,11 +80,10 @@ in
       };
 
       systemd = {
-        tmpfiles.rules =
-          [
-            "d ${caddyDataDir} 0750 caddy caddy -"
-            "d ${caddyLogDir} 0750 caddy caddy -"
-          ];
+        tmpfiles.rules = [
+          "d ${caddyDataDir} 0750 caddy caddy -"
+          "d ${caddyLogDir} 0750 caddy caddy -"
+        ];
 
         services.caddy = {
           enable = true;
@@ -93,10 +92,10 @@ in
           documentation = ["https://caddyserver.com/docs/"];
           wants = ["network-online.target" "opnix-secrets.service"];
           after = ["network-online.target" "opnix-secrets.service"];
-          reloadTriggers = [config.environment.etc."caddy/Caddyfile".source];
+          restartTriggers = [config.environment.etc."caddy/Caddyfile".source];
+          # No ExecReload: system-manager applies unit changes with ReloadOrRestart, which would only reload.
           serviceConfig = {
             AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-            ExecReload = "${lib.getExe caddy-custom} reload --config ${caddyConfigDir}/Caddyfile --force";
             ExecStart = "${lib.getExe caddy-custom} run --config ${caddyConfigDir}/Caddyfile --environ";
             ExecStartPre = "${lib.getExe caddy-custom} validate --config ${caddyConfigDir}/Caddyfile";
             Group = "caddy";
