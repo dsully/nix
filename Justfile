@@ -153,7 +153,7 @@ fmt:
     @rumdl fmt .
     @oxfmt dotfiles/pi/extensions
     @oxlint dotfiles/pi/extensions
-    @swift format --in-place --recursive modules
+    @if command -v swift >/dev/null; then swift format --in-place --recursive modules; fi
 
 # Fetch a source using nix-init (via nurl)
 
