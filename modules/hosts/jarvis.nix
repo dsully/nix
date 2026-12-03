@@ -19,5 +19,8 @@ mkDarwinHost {
     ./jarvis/system.nix
   ];
 
-  extraHomeModules = [./jarvis/dsully.nix];
+  extraHomeModules = [
+    ./jarvis/dsully.nix
+    ./jarvis/rustic.nix
+  ];
 }
