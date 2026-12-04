@@ -33,6 +33,7 @@
       keep-weekly = 5;
       keep-monthly = 13;
       keep-yearly = 10;
+      prune = true;
     };
 
     backup = {
@@ -172,6 +173,7 @@
       IOSchedulingClass = "idle";
       KillSignal = "SIGINT";
       ExecStart = "${lib.getExe pkgs.rustic} ${command}";
+      Environment = ["RUSTIC_JSON_PROGRESS=true" "RUSTIC_PROGRESS_INTERVAL=30s"];
     };
   };
 
@@ -185,20 +187,39 @@
   darwinPrefix = ".config/rustic/";
   signedRustic = "${homeDir}/.local/libexec/rustic";
 
-  # TCC checks ProgramArguments[0], so it must be the signed binary (no wrapper, no wait4path).
+  darwinLogDir = "${homeDir}/Library/Logs/rustic";
+
+  # Per-run files, one previous run kept as *.1: stdout (JSON status + summary) to .jsonl, stderr (log + JSON errors) to .log.
+  darwinRun = pkgs.writeScript "rustic-run" ''
+    #!/bin/sh
+    set -eu
+    command=$1
+    dir=${lib.escapeShellArg darwinLogDir}
+    mkdir -p "$dir"
+    for f in "$dir/$command.jsonl" "$dir/$command.log"; do
+      if [ -e "$f" ]; then mv -f "$f" "$f.1"; fi
+    done
+    exec ${lib.escapeShellArg signedRustic} "$command" >"$dir/$command.jsonl" 2>"$dir/$command.log"
+  '';
+
+  # TCC attributes the agent to the exec'd signed binary, not the launcher scripts; grant it Full Disk Access.
   darwinAgent = command: interval: {
     enable = true;
     waitForNixStore = false;
     domain = lib.mkDefault "gui";
     config = {
       Label = "localhost.rustic-${command}";
-      ProgramArguments = [signedRustic command];
+      ProgramArguments = ["${darwinRun}" command];
       StartCalendarInterval = interval;
       ProcessType = "Background";
       LowPriorityIO = true;
       Nice = 19;
-      StandardOutPath = "${homeDir}/Library/Logs/rustic.log";
-      StandardErrorPath = "${homeDir}/Library/Logs/rustic.log";
+      StandardOutPath = "${homeDir}/Library/Logs/rustic-launchd.log";
+      StandardErrorPath = "${homeDir}/Library/Logs/rustic-launchd.log";
+      EnvironmentVariables = {
+        RUSTIC_JSON_PROGRESS = "true";
+        RUSTIC_PROGRESS_INTERVAL = "30s";
+      };
     };
   };
 in
@@ -300,7 +321,7 @@ in
         };
 
         programs.onepassword-secrets.secrets = lib.listToAttrs (map (field: {
-            name = "rustic-${field}";
+            name = "rustic" + lib.concatMapStrings (w: lib.toUpper (lib.substring 0 1 w) + lib.substring 1 (-1) w) (lib.splitString "_" field);
             value = {
               reference = reference field;
               path = darwinPrefix + field;
