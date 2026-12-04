@@ -41,7 +41,7 @@ mkUserModule {
             path = "${config.home.homeDirectory}/dev/home";
             devices = ["jarvis" "server" "zap"];
             rescanIntervalS = 86400;
-            ignorePatterns = ["#include .stglobalignore"];
+            ignorePatterns = ["#include .stglobalignore" "/fullframe/data/server"];
           };
         };
       };

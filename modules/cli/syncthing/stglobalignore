@@ -19,6 +19,7 @@ nohup.out
 *.crdownload
 *.part
 *.shm
+*-wal
 
 # Resilio Sync
 *.!Sync
