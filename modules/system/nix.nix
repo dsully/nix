@@ -136,7 +136,7 @@ in {
           http-connections = 128;
           keep-derivations = true;
           keep-going = true;
-          keep-outputs = false;
+          keep-outputs = true;
           max-jobs = "auto";
           max-substitution-jobs = 128;
           narinfo-cache-negative-ttl = 300;
