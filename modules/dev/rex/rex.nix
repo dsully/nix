@@ -20,10 +20,10 @@
 
   # The helper bundle's name changes between builds ("Rex Server.app", "Rex Server.rex").
   rexCli = pkgs.writeShellScriptBin "rex" ''
-    for rex in "/Applications/Rex Beta.app/Contents/Helpers/"*/Contents/MacOS/rex; do
+    for rex in "/Applications/Rex.app/Contents/Helpers/"*/Contents/MacOS/rex; do
       [ -x "$rex" ] && exec "$rex" "$@"
     done
-    echo "rex: Rex Beta.app is not installed in /Applications" >&2
+    echo "rex: Rex.app is not installed in /Applications" >&2
     exit 127
   '';
 

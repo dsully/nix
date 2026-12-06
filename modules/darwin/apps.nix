@@ -122,7 +122,6 @@ mkSystemModule {
               "Quicken"
               "Raycast"
               "Rex"
-              "Rex Beta"
               "Safari"
               "Screens 5"
               "Slack"
