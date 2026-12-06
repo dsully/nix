@@ -6,11 +6,11 @@
 # Output is a bundle archive for `octet extension install --path`, not a directory.
 stdenvNoCC.mkDerivation rec {
   pname = "octet-pi-compat";
-  version = "0.10.7";
+  version = "0.10.8";
 
   src = fetchurl {
     url = "https://github.com/skaft-software/octet/releases/download/v${version}/${pname}-${version}.tar.gz";
-    hash = "sha256-poWDqKtglenkHlQx++2KOvvtHabUDRQc2hzOwfRkAYI=";
+    hash = "sha256-x+Je3x/TlEwIgNRlqIXr8JonO3+Xw3UpxXTlhdbFZck=";
   };
 
   patches = [
