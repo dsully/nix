@@ -427,21 +427,13 @@ in
                 pkg = "@cortexkit/pi-magic-context";
                 patch = ./pi-magic-context-status-active-tool-defs.patch;
               }
-              {
-                pkg = "@cortexkit/pi-magic-context";
-                patch = ./pi-magic-context-drop-omp-loader.patch;
-              }
-              {
-                pkg = "@juicesharp/rpiv-ask-user-question";
-                patch = ./pi-ask-user-question-blocked-status.patch;
-              }
             ];
             # pi writes settings.json itself (model, theme, `pi install`); Nix values win on each switch.
             mutableSettings = true;
 
             magicContext = {
-              # Keep the 1M window as headroom, but reduce as if it were ~250K.
-              execute_threshold_tokens.${ai.models.large.model} = lib.mkDefault 250000;
+              # Keep the 1M window as headroom, but reduce as if it were ~150K; cache reads scale with context size.
+              execute_threshold_tokens.${ai.models.large.model} = lib.mkDefault 150000;
 
               historian.pi.model = lib.mkDefault "${ai.models.small.provider}/${ai.models.small.model}";
             };
