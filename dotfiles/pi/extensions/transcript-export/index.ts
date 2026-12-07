@@ -1,5 +1,6 @@
 /**
- * /export-md [path] and /export-html [path]: write the current branch of this session as a readable transcript.
+ * /export md|html [path]: write the current branch of this session as a readable transcript.
+ * pi's built-in /export runs before extension commands, so history.ts rewrites these forms with `exportAlias`.
  * Tool calls and thinking fold into collapsible blocks; the HTML is one self-contained file with no scripts.
  * The path defaults to `<session title>.<ext>` in the working directory.
  */
@@ -11,6 +12,7 @@ import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-c
 import { infoOf, toHtml, toMarkdown, turnsOf } from "./render.js";
 
 type Format = "md" | "html";
+const COMMAND = "export-transcript";
 
 export function defaultName(title: string, ext: Format): string {
   const base = title
@@ -19,6 +21,11 @@ export function defaultName(title: string, ext: Format): string {
     .trim()
     .slice(0, 80);
   return `${base || "session"}.${ext}`;
+}
+
+/** `/export md|html [path]` as this extension's command; other input unchanged. */
+export function exportAlias(text: string): string {
+  return text.replace(/^\s*\/export(?=\s+(?:md|html)(?:\s|$))/, `/${COMMAND}`);
 }
 
 async function exportSession(format: Format, args: string, ctx: ExtensionCommandContext): Promise<void> {
@@ -36,12 +43,12 @@ async function exportSession(format: Format, args: string, ctx: ExtensionCommand
 }
 
 export default function (pi: ExtensionAPI) {
-  pi.registerCommand("export-md", {
-    description: "Export this session as Markdown: /export-md [path]",
-    handler: (args, ctx) => exportSession("md", args, ctx),
-  });
-  pi.registerCommand("export-html", {
-    description: "Export this session as styled HTML: /export-html [path]",
-    handler: (args, ctx) => exportSession("html", args, ctx),
+  pi.registerCommand(COMMAND, {
+    description: "Export this session as Markdown or styled HTML: /export md|html [path]",
+    handler: async (args, ctx) => {
+      const [, format, path = ""] = /^\s*(md|html)(?:\s+(.*))?$/s.exec(args) ?? [];
+      if (format) await exportSession(format as Format, path, ctx);
+      else ctx.ui.notify("Usage: /export md|html [path]", "error");
+    },
   });
 }

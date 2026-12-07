@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { defaultName } from "./index.js";
+import { defaultName, exportAlias } from "./index.js";
 import { inline, markdownToHtml } from "./markdown.js";
 import { activityLabel, clip, fence, infoOf, segments, toHtml, toMarkdown, turnsOf } from "./render.js";
 
@@ -113,4 +113,13 @@ test("inline styles leave code and snake_case alone", () => {
 test("default file names drop path separators", () => {
   expect(defaultName("Fix a/b: now", "html")).toBe("Fix a-b- now.html");
   expect(defaultName("  ", "md")).toBe("session.md");
+});
+
+test("/export md|html routes to the extension; the built-in /export keeps its other forms", () => {
+  expect(exportAlias("/export md")).toBe("/export-transcript md");
+  expect(exportAlias(" /export html ~/out.html")).toBe("/export-transcript html ~/out.html");
+  expect(exportAlias("/export")).toBe("/export");
+  expect(exportAlias("/export session.jsonl")).toBe("/export session.jsonl");
+  expect(exportAlias("/export mdfile.html")).toBe("/export mdfile.html");
+  expect(exportAlias("please /export md")).toBe("please /export md");
 });

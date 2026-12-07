@@ -3,12 +3,13 @@
  *
  * - Up/Down: prompts from previous sessions are preloaded into the editor history.
  * - Ctrl+R: searchable picker above the editor; Enter puts the prompt in the editor.
- * - /resume opens pi-session-manager's /sessions. Pi matches built-in commands before extension commands,
- *   so a registered /resume never runs; the submitted text is rewritten instead.
+ * - /resume opens pi-session-manager's /sessions, and /export md|html goes to transcript-export. Pi matches
+ *   built-in commands before extension commands, so registering these never runs; the submitted text is rewritten.
  */
 
 import { relative } from "node:path";
 import { textOf } from "./lib/text.js";
+import { exportAlias } from "./transcript-export/index.js";
 import {
   CustomEditor,
   type ExtensionAPI,
@@ -57,7 +58,7 @@ export default function (pi: ExtensionAPI) {
       let submit: ((text: string) => void) | undefined;
       Object.defineProperty(editor, "onSubmit", {
         configurable: true,
-        get: () => submit && ((text: string) => submit?.(text.trim() === "/resume" ? "/sessions" : text)),
+        get: () => submit && ((text: string) => submit?.(text.trim() === "/resume" ? "/sessions" : exportAlias(text))),
         set: (fn) => {
           submit = fn;
         },
