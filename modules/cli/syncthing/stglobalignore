@@ -78,6 +78,8 @@ venv
 # git
 (?d).git/COMMIT_EDITMSG
 (?d)tmp_pack_.*
+(?d).worktree
+(?d).worktrees
 
 # Rust
 (?d)target
