@@ -165,7 +165,8 @@ export default function (pi: ExtensionAPI) {
   const wake = (content: string, details: WakeDetails, triggerTurn = true) =>
     pi.sendMessage(
       { customType: "background-job", content, display: true, details },
-      { triggerTurn, deliverAs: "followUp" },
+      // steer, not followUp: followUp holds the message until Pi stops, so it polls with bg_status and then gets a stale extra turn
+      { triggerTurn, deliverAs: "steer" },
     );
 
   // A success while jobs from its turn still run is added without waking Pi, for one answer at the end; GROUP_HOLD_MS caps the wait
