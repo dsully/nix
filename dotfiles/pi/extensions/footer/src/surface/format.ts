@@ -7,24 +7,6 @@ const SMART_NAME_MAX_SURFACE_WIDTH = 83;
 const SMART_PARENT_MAX_SURFACE_WIDTH = 139;
 const HOME_PATH = normalizePath(homedir());
 
-export function shortenModel(modelId: string | undefined, modelName?: string): string {
-  if (!modelId) return modelName?.trim() || "no-model";
-  const preferredName = modelName?.trim();
-  if (preferredName) return preferredName;
-  let id = modelId;
-  id = id.replace(/^claude-/, "");
-  id = id.replace(/^anthropic[/:]/, "");
-  id = id.replace(/-20\d{6,8}$/, "");
-  id = id.replace(/-latest$/, "");
-  id = id.replace(/-/g, " ");
-  id = id.replace(/\bsonnet\b/i, "Sonnet");
-  id = id.replace(/\bopus\b/i, "Opus");
-  id = id.replace(/\bhaiku\b/i, "Haiku");
-  id = id.replace(/\bgpt\b/i, "GPT");
-  id = id.replace(/\bglm\b/i, "GLM");
-  return id.trim() || modelId;
-}
-
 export function displayDirectory(cwd: string): string {
   if (!cwd) return "?";
   return basename(cwd) || cwd;

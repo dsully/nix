@@ -1,4 +1,5 @@
-import { displayDirectory, shortenModel } from "../surface/format.js";
+import { displayDirectory } from "../surface/format.js";
+import { shortenModel } from "../surface/model-name.js";
 import type { StateInputs } from "./snapshot.js";
 import type { FooterState, UsageTotals } from "../types.js";
 
