@@ -81,23 +81,12 @@ Output only the commit message as plain text, with no backticks or other formatt
         set msg (string join \n "$msg" "" "Fixes: $issue" | string collect)
     end
 
-    echo
-    set_color --bold
-    echo " Generated commit message:"
-    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-    echo ""
-    set_color normal
-    printf '%s\n' "$msg"
-    echo ""
-    set_color --bold
-    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-    echo ""
+    set -l editor_env
+    if test -n "$EDITOR"
+        set editor_env "GIT_EDITOR=$EDITOR"
+    end
 
-    set_color normal
-    read -P "Commit with this message? [y/N] " confirm
-
-    if string match -qi y $confirm
-        git commit -m "$msg"
+    if env $editor_env git commit --edit -m "$msg"
         set_color green
         echo "=> Committed successfully."
         set_color normal
@@ -106,5 +95,6 @@ Output only the commit message as plain text, with no backticks or other formatt
         echo "=> Commit aborted. Changes remain staged."
         set_color normal
         printf '%s' "$msg" | fish_clipboard_copy
+        return 1
     end
 end
