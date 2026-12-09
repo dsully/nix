@@ -58,9 +58,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
-    "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
-    "lastModified": 1796710576,
+    "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+    "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+    "lastModified": 1796790674,
     "public": true
   },
   "improve": {
@@ -75,21 +75,21 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "658b3c0a0f2b76e860dd2ba1c5ee6bd5798279c9",
-    "narHash": "sha256-47GMbeXoQMzpnc+NGPnngC6sNgTtn6A3cTB7PsDtgs0=",
-    "lastModified": 1796741889,
+    "rev": "c75f5c2152a177b8cc227a3e57c1b91801c6e059",
+    "narHash": "sha256-D8X7zelYHZVTN+2l/RFe+eOHBYYSGM8Ck//7vs7HU+Q=",
+    "lastModified": 1796814412,
     "public": true
   },
   "mattpocock-skills": {
     "type": "github",
     "owner": "mattpocock",
     "repo": "skills",
-    "rev": "9169c92c5e536f285f006f878095963b4afc675e",
-    "narHash": "sha256-s94/7q35fb6EYrElqOZpOhc2SgxzG1WYgCCIiya75yM=",
-    "lastModified": 1796721584,
+    "rev": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+    "narHash": "sha256-vgoOSkP9+dSqy/O9tmJw2JdtFRptEvM0/tXEK9A6J68=",
+    "lastModified": 1796808531,
     "archive": {
-      "hash": "sha256-Pij8tA5H2WBTocAYbrOiiSMEFHoADwGqtxDOzcK5Ioo=",
-      "outHash": "sha256-g0aMagJUbTapPhDW4O+oUEPjViMGa+KVgtBlvQojuZM="
+      "hash": "sha256-+Zxz85x8MlKWImYIrqD2RG2QwWGrY8fJXo3xb2wz/Uc=",
+      "outHash": "sha256-dh8IFd+vZoPvW7KzgWFz46diaKYjn4hwVMrc4PpTm4M="
     },
     "public": true
   },
@@ -97,18 +97,18 @@
     "type": "github",
     "owner": "numtide",
     "repo": "nix-auth",
-    "rev": "f9bd1601e10c81d07c6cf408cfe751daebb6b7c3",
-    "narHash": "sha256-WGfbb0gBBUB20WTNmXKU6ECi/7683OpKOPq58+gR7h8=",
-    "lastModified": 1796735083,
+    "rev": "513ab79b007a8ac472eb3a5dd3aac007b2856fd1",
+    "narHash": "sha256-jXcpyvlN4uhz3dBI0O1SrxqjUyaQ9MBSJ0x60fSvR5s=",
+    "lastModified": 1796827256,
     "public": true
   },
   "nix-darwin": {
     "type": "github",
     "owner": "nix-darwin",
     "repo": "nix-darwin",
-    "rev": "47d60cdb05938286ffaa99a5a8bdb88fff23b983",
-    "narHash": "sha256-IZQXVfDEH3uBVS77qbAltNd0Fjx832dkcCbbWFV4M3w=",
-    "lastModified": 1796591634,
+    "rev": "e87288a41938a084dc87b761627fcff734fe8eb1",
+    "narHash": "sha256-UDbZeGnNNjHPmTHEBTT4+g99kAHvrhlDXXa0uiOWQ3w=",
+    "lastModified": 1796818278,
     "public": true
   },
   "nix-index-database": {
@@ -133,9 +133,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "9166c1c574e359658c018c4a8a852ded7e553a18",
-    "narHash": "sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw=",
-    "lastModified": 1796307004,
+    "rev": "81aaf405385a4a2b475fa9983647adf5e057f87b",
+    "narHash": "sha256-AZFmkgxVzf8pAhn1IBXYyU2NJbHI5o0zg+6ptEIfHbA=",
+    "lastModified": 1796459985,
     "public": true
   },
   "no-ai-slop": {
@@ -164,9 +164,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3091.tar.gz",
-    "narHash": "sha256-K+xslF2gFmIvOMWey2a3aasoc1PM9VrMNBxrpXWfC1o=",
-    "lastModified": 1796708400
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3101.tar.gz",
+    "narHash": "sha256-DBDazGcDgoayRnYrgcnG6Mio9xrybLmsD6MrzEMkBsM=",
+    "lastModified": 1796814157
   },
   "system-manager": {
     "type": "github",
@@ -190,12 +190,12 @@
     "type": "github",
     "owner": "wshobson",
     "repo": "agents",
-    "rev": "9d52e668604840a521880eca430e4a6f1cf7b0e3",
-    "narHash": "sha256-Hbk9Hp5khO5fyle/MLGeGMXl4kXAHBKkiwGyajMurf0=",
-    "lastModified": 1796745888,
+    "rev": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+    "narHash": "sha256-MK/wekVnYDNTv/LwRn+KpUGDXevB+WsFRiqo3JOS73Q=",
+    "lastModified": 1796749149,
     "archive": {
-      "hash": "sha256-45SXGpskvP3qUazN2WVNIy31j0eHF/xKT6b+IZVhUyU=",
-      "outHash": "sha256-Xmg/feRwq5khQ/+orFfMxlLz9VizJBYvDdpXxpQqKyg="
+      "hash": "sha256-9+pM7xYnu2fEbAVQ8VEPeHawcL1zEj3VNIrL23bBOEg=",
+      "outHash": "sha256-R9EhD55Y47uvvCnwN4JtwZcD0rOJvHDohTCJtTpqg64="
     },
     "public": true
   }
