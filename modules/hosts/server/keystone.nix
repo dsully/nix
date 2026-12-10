@@ -57,7 +57,11 @@
       mgmt_port = aiportPort;
     };
 
-    inherit acceleration;
+    acceleration =
+      acceleration
+      // {
+        cpu_models = ["stt:whisper-base:encoder"];
+      };
 
     enhance.enabled = true;
     faces.enabled = true;
