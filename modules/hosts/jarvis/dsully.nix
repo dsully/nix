@@ -106,6 +106,7 @@
           only = [
             "brew_formula"
             "brew_cask"
+            "bun"
             "git_repos"
           ];
         };

@@ -129,7 +129,12 @@ in {
         };
 
         misc = {
-          only = ["deb_get" "system" "git_repos"];
+          only = [
+            "bun"
+            "deb_get"
+            "git_repos"
+            "system"
+          ];
         };
       };
     };

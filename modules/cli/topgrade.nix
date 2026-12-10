@@ -26,9 +26,9 @@ mkUserModule {
           assume_yes = true;
           cleanup = true;
           ignore_failures = ["git_repos"];
-          no_retry = true;
+          ask_retry = false;
+          notify_end = "never";
           run_in_tmux = false;
-          skip_notify = true;
         };
 
         git = {
