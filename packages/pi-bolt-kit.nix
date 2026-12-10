@@ -27,10 +27,15 @@ in
       inherit (source) hash;
     };
 
-    dontUnpack = true;
+    nativeBuildInputs = [pkgs.gnutar pkgs.gzip];
+    patches = [../overlays/patches/pi-bolt-kit/shorten-magnitude-model-labels.patch];
 
     installPhase = ''
-      install -Dm644 $src $out/archive.tar.gz
+      runHook preInstall
+      mkdir -p "$out"
+      tar --sort=name --mtime=@1 --owner=0 --group=0 --numeric-owner \
+        -czf "$out/archive.tar.gz" -C .. "pi-bolt-kit-${source.suffix}"
+      runHook postInstall
     '';
 
     meta = {
