@@ -115,10 +115,7 @@
 		}
 	}
 
-	@invoke host invoke.sully.org invokeai.sully.org
-	handle @invoke {
-		reverse_proxy 127.0.0.1:9092
-	}
+	# @invokeai@
 
 	@keystone host keystone.sully.org
 	handle @keystone {
@@ -156,10 +153,7 @@
 		reverse_proxy 127.0.0.1:8042
 	}
 
-	@comfy host comfy.sully.org comfyui.sully.org
-	handle @comfy {
-		reverse_proxy 127.0.0.1:8188
-	}
+	# @comfyui@
 
 	@beszel host beszel.sully.org
 	handle @beszel {

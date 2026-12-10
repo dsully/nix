@@ -5,6 +5,26 @@
   system-manager,
   ...
 }: let
+  inherit (config.modules.system) comfyui invokeai;
+
+  caddyfile = pkgs.writeText "Caddyfile" (lib.replaceStrings
+    ["# @invokeai@" "# @comfyui@"]
+    [
+      (lib.optionalString invokeai.enable ''
+        @invoke host invoke.sully.org invokeai.sully.org
+        handle @invoke {
+          reverse_proxy 127.0.0.1:9092
+        }
+      '')
+      (lib.optionalString comfyui.enable ''
+        @comfy host comfy.sully.org comfyui.sully.org
+        handle @comfy {
+          reverse_proxy 127.0.0.1:8188
+        }
+      '')
+    ]
+    (builtins.readFile ./files/Caddyfile));
+
   smService = attrs:
     lib.recursiveUpdate {
       enable = true;
@@ -63,6 +83,11 @@
     ];
   };
 in {
+  options.modules.system = {
+    comfyui.enable = lib.mkEnableOption "ComfyUI and its Caddy routes";
+    invokeai.enable = lib.mkEnableOption "InvokeAI and its Caddy routes";
+  };
+
   config = {
     modules.system = {
       opnix = {
@@ -77,7 +102,7 @@ in {
 
       caddy = {
         enable = true;
-        caddyfile = ./files/Caddyfile;
+        inherit caddyfile;
       };
 
       tailscale = {
@@ -284,7 +309,7 @@ in {
       # Runs from the uv-managed .venv symlink (not the cache-hash path, which
       # changes on `uv sync`). Must run as ${config.system.userName} since the
       # venv lives in that user's ~/.cache/uv.
-      comfyui = smService {
+      comfyui = lib.mkIf comfyui.enable (smService {
         description = "ComfyUI";
         wants = ["network-online.target"];
         after = ["network-online.target"];
@@ -305,14 +330,14 @@ in {
             "PATH=/run/system-manager/sw/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
           ];
         };
-      };
+      });
 
       # invokeai-web resolves its root via INVOKEAI_ROOT, else the VIRTUAL_ENV
       # parent, else ~/invokeai. Launching the venv binary directly sets neither
       # env var, so without INVOKEAI_ROOT it would default to ~/invokeai and
       # ignore /ai/apps/InvokeAI/invokeai.yaml. Pin the root explicitly. Same
       # user/venv-symlink rationale as comfyui above.
-      invokeai = smService {
+      invokeai = lib.mkIf invokeai.enable (smService {
         description = "InvokeAI";
         wants = ["network-online.target"];
         after = ["network-online.target"];
@@ -329,7 +354,7 @@ in {
             "PATH=/run/system-manager/sw/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
           ];
         };
-      };
+      });
     };
 
     systemd.paths.vopono-netns-hosts = {
