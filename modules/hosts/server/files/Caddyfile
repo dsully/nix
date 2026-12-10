@@ -131,6 +131,26 @@
 		}
 	}
 
+	@magnitude host magnitude.sully.org
+	handle @magnitude {
+		@lan remote_ip 10.0.0.0/24
+		handle @lan {
+			# Magnitude trusts its loopback peer, so Caddy checks the inference key.
+			@unauthorizedInference {
+				path /inference /inference/*
+				not expression `ph(req, "file./run/secrets/caddy/magnitude-api-key") != "" && {http.request.header.Authorization} == "Bearer " + ph(req, "file./run/secrets/caddy/magnitude-api-key")`
+			}
+			respond @unauthorizedInference 401
+			reverse_proxy 127.0.0.1:10100 {
+				header_up Host {upstream_hostport}
+				header_up Origin ^https://magnitude[.]sully[.]org$ http://127.0.0.1:10100
+			}
+		}
+		handle {
+			respond 403
+		}
+	}
+
 	@network-optimizer host network-optimizer.sully.org
 	handle @network-optimizer {
 		reverse_proxy 127.0.0.1:8042

@@ -17,6 +17,7 @@ mkSystemManagerHost {
     ./server/fullframe.nix
     ./server/homebridge.nix
     ./server/keystone.nix
+    ./server/magnitude.nix
     ./server/rustic.nix
     ./server/system.nix
   ];

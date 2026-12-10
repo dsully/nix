@@ -91,10 +91,12 @@
       trustedDependencies = config.programs.pi-coding-agent.npmTrustedDependencies;
     });
 
+  magnitudeEnabled = lib.elem config.system.hostName ["server" "jarvis"];
   piExtensions =
     lib.filterAttrs (
       name: type:
         (type == "directory" || type == "regular" && lib.hasSuffix ".ts" name)
+        && (name != "magnitude" || magnitudeEnabled)
         && !lib.elem name config.programs.pi-coding-agent.excludeExtensions
     )
     (builtins.readDir ../../../dotfiles/pi/extensions);
@@ -189,6 +191,7 @@ in
 
     home = lib.mkMerge [
       (import ./theme.nix {inherit config lib pkgs piPath;}).config
+      (lib.mkIf (config.programs.pi-coding-agent.enable && (piExtensions ? magnitude)) (import ./magnitude.nix {inherit config lib pkgs piPath;}))
       {
         _module.args.piPath = piPath;
         programs.pi-coding-agent.enable = lib.mkDefault true;

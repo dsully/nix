@@ -1,10 +1,11 @@
 {
   lib,
+  magnitudeServer,
   my,
   pkgs,
   ...
 }: let
-  inherit (my.pkgs) keystone magnitude;
+  inherit (my.pkgs) keystone;
 
   address = "10.0.0.103";
   unifiAiportAddress = "10.0.0.104";
@@ -12,35 +13,8 @@
   aiportPort = 8443;
   controller = "10.0.0.2";
 
-  model = "hf:unsloth/Qwen3.5-4B-MTP-GGUF/Qwen3.5-4B-UD-Q4_K_XL.gguf";
-  magnitudeUrl = "http://127.0.0.1:10100";
-
-  magnitudeConfig = (pkgs.formats.json {}).generate "magnitude.json" {
-    autoDownloadUpdates = false;
-    network.enabled = false;
-  };
-
-  provisionModel = pkgs.writeShellApplication {
-    name = "magnitude-provision-keystone-model";
-    runtimeInputs = [pkgs.curl pkgs.jq magnitude];
-
-    text =
-      # bash
-      ''
-        curl -fsS --max-time 5 --retry 60 --retry-all-errors --retry-delay 1 '${magnitudeUrl}/health' |
-          jq -e '.state.hardware.backend == "cuda"' >/dev/null
-
-        model_ready() {
-          curl -fsS --max-time 5 '${magnitudeUrl}/inference/v1/models' |
-            jq -e --arg id '${model}' 'any(.data[]; .id == $id and (.architecture.input_modalities | index("image") != null))' >/dev/null
-        }
-
-        if ! model_ready; then
-          magnitude models pull '${model}' --context 16k
-          until model_ready; do sleep 2; done
-        fi
-      '';
-  };
+  inherit (magnitudeServer) model;
+  magnitudeUrl = magnitudeServer.url;
 
   acceleration = {
     provider = "openvino";
@@ -148,8 +122,8 @@
   '';
 in {
   users = {
-    groups = lib.genAttrs ["keystone" "keystone-db" "magnitude" unifiAiportName] (_: {});
-    users = lib.genAttrs ["keystone" "keystone-db" "magnitude" unifiAiportName] (name: {
+    groups = lib.genAttrs ["keystone" "keystone-db" unifiAiportName] (_: {});
+    users = lib.genAttrs ["keystone" "keystone-db" unifiAiportName] (name: {
       group = name;
       isSystemUser = true;
     });
@@ -174,32 +148,6 @@ in {
     };
 
     keystone-db = import ./keystone-db.nix {inherit lib pkgs keystone address controller;};
-
-    magnitude = {
-      enable = true;
-      description = "Magnitude CUDA inference server for Keystone";
-      wantedBy = ["system-manager.target"];
-      wants = ["network-online.target"];
-      after = ["network-online.target"];
-      serviceConfig = {
-        User = "magnitude";
-        Group = "magnitude";
-        StateDirectory = "magnitude";
-        StateDirectoryMode = "0700";
-        Environment = "HOME=/var/lib/magnitude";
-        WorkingDirectory = "/var/lib/magnitude";
-        ExecStartPre = [
-          "${pkgs.coreutils}/bin/mkdir -p /var/lib/magnitude/.magnitude"
-          "${pkgs.coreutils}/bin/ln -sfn ${magnitudeConfig} /var/lib/magnitude/.magnitude/config.json"
-        ];
-        ExecStart = "${lib.getExe magnitude} serve";
-        ExecStartPost = lib.getExe provisionModel;
-        TimeoutStartSec = "20min";
-        Restart = "on-failure";
-        RestartSec = 10;
-        NoNewPrivileges = true;
-      };
-    };
 
     keystone = {
       enable = true;
