@@ -59,6 +59,11 @@
 
     inherit acceleration;
 
+    enhance.enabled = true;
+    faces.enabled = true;
+    lpr.enabled = true;
+    stt.enabled = true;
+
     embeddings = {
       enabled = true;
       backend = "clip";
