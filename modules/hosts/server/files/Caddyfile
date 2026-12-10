@@ -120,6 +120,17 @@
 		reverse_proxy 127.0.0.1:9092
 	}
 
+	@keystone host keystone.sully.org
+	handle @keystone {
+		@lan remote_ip 10.0.0.0/24
+		handle @lan {
+			reverse_proxy 127.0.0.1:8088
+		}
+		handle {
+			respond 403
+		}
+	}
+
 	@network-optimizer host network-optimizer.sully.org
 	handle @network-optimizer {
 		reverse_proxy 127.0.0.1:8042
