@@ -1,5 +1,6 @@
 {
   lib,
+  aws-lc,
   buildPackages,
   rustPlatform,
   fetchFromGitHub,
@@ -14,16 +15,16 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "nix-package-updater";
-  version = "0.8.2";
+  version = "0.8.3";
 
   src = fetchFromGitHub {
     owner = "dsully";
     repo = pname;
-    rev = "f07077b27a27d7217c275f10b591b820f89fb117";
-    hash = "sha256-hMhkk1E05mQvEdBMrCsTDz8gilyXNB292kw0XwRyulY=";
+    rev = "438849d1434a2fc3a202f4a5eba15b9bdac427cc";
+    hash = "sha256-ImcFWI8u1aIpzuq4mtSA+QxFt0yuRPi+/bDL1Dj6UWY=";
   };
 
-  cargoHash = "sha256-xLkRCIANpjpmRCKr7CT2dHRN/lFSeplNHt31LXFFtjY=";
+  cargoHash = "sha256-pq2MMzACsSA1kQ9uS0FlsZK5rlwUnda32uYBT5KZh4s=";
   doCheck = false;
 
   nativeBuildInputs = [
@@ -32,6 +33,7 @@ rustPlatform.buildRustPackage rec {
   ];
 
   buildInputs = [
+    aws-lc
     libgit2
     openssl
     sqlite
