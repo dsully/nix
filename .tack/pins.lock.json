@@ -33,9 +33,14 @@
     "type": "github",
     "owner": "morganlinton",
     "repo": "BeautifulRust",
-    "rev": "b9718436d77ee7bcf17cdcb6aa27628feb95d97a",
-    "narHash": "sha256-wXqdHFZ1BgdoVminLY0NvUAKwu1qLol+5bsAGWcggiU=",
-    "lastModified": 1794158470
+    "rev": "355776404b0a115df476401f86e3cbe2bc9cd15d",
+    "narHash": "sha256-VEuIlw5rYDgtOh8+Hhuds7dtnj8NB8HV8VyPBb09YY4=",
+    "lastModified": 1796954683,
+    "archive": {
+      "hash": "sha256-iwKYKgS5oPc3KF7HSElReruQW88/8YKzcuRsWzFEVZ0=",
+      "outHash": "sha256-T4QiGLV7CYJIGraeKuRe7UDPl/caaXvWSMBwovGdPzM="
+    },
+    "public": true
   },
   "devshell": {
     "type": "github",
@@ -75,9 +80,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "e641f80b4ed274d2eafaadef87d9fa8590edd6a0",
-    "narHash": "sha256-wXvZDH4OY4dFYOuGhD0nlzorXDypJL15cLWxl8DyA7U=",
-    "lastModified": 1796892309,
+    "rev": "3c86edb22294daf3848ca9a86b0577276c52abb1",
+    "narHash": "sha256-0ThEGATk7lA6i6XuNk+7shuDdQKscnc73Q73aaS7zh0=",
+    "lastModified": 1796951918,
     "public": true
   },
   "mattpocock-skills": {
@@ -158,20 +163,20 @@
     "type": "github",
     "owner": "DietrichGebert",
     "repo": "ponytail",
-    "rev": "025dd5eee267e68e46ea0ef5cfdfe55b8f8c2f60",
-    "narHash": "sha256-+dsL3EoAC4iLVBM39GBIgfFy77tww1nJ8HsMLMlQlH8=",
-    "lastModified": 1796915182,
+    "rev": "14f133a35df6c6e629faaec19135c0aa79d05665",
+    "narHash": "sha256-d1sCTXWlJdKwUk5BwWA9oWDKb+MFMjPcEmYw3LActIA=",
+    "lastModified": 1796951044,
     "archive": {
-      "hash": "sha256-VjRPKgGwTAIZo/xmJUWHWqWVoq8y0EzTqPP9wVSuCS4=",
-      "outHash": "sha256-E0jjciBFX6sr0ct8hRUqQ6Kp05lmibXO3xZ7adyJxxM="
+      "hash": "sha256-DViCTS3rc3YN0/vZOYTqFEfp5ynz51mosuuS7z5qUqo=",
+      "outHash": "sha256-jr87fu4g1F7DZN/v8RFThEUzGzKMGipf/V3Qx7BH8X4="
     },
     "public": true
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3117.tar.gz",
-    "narHash": "sha256-Wny5ZOjN7vxZ7WN9esP6kwKgQ1Q8/6NVwAueVVrlixE=",
-    "lastModified": 1796879446
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3133.tar.gz",
+    "narHash": "sha256-KsOwNKgwyN/2gPp7ucww8malXXGE/hk6cSiOkctJdao=",
+    "lastModified": 1796942982
   },
   "system-manager": {
     "type": "github",
