@@ -2,13 +2,11 @@
   lib,
   pkgs,
   stdenv,
-}: let
+  emptyFile,
+}:
+if stdenv.hostPlatform.isLinux
+then let
   packages = {
-    aarch64-darwin = {
-      asset = "magnitude-acn-darwin-arm64";
-      executable = "magnitude";
-      hash = "sha256-q1Nohdpy0M43tn3fHRiSac6M3so0+ee2Uxw8P0Qq+X4=";
-    };
     x86_64-linux = {
       asset = "magnitude-cli-only-linux-x64-gnu";
       hash = "sha256-xtCzfT5TVoxfrkczAgfkpjRDT4OiEgeyWax8ok0/pmU=";
@@ -68,3 +66,4 @@ in
       platforms = builtins.attrNames packages;
     };
   }
+else emptyFile
