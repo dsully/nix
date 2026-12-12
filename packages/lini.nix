@@ -6,14 +6,14 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "lini";
-  version = "1.1.1";
+  version = "1.2.0";
 
   src = fetchCrate {
     inherit pname version;
-    hash = "sha256-wl5ZM2fonqz47Hg2TFHZPVLLhKuF0Q7bJqncVp5tb/s=";
+    hash = "sha256-A4JGezmZvxVxoEj7KLr2YcYYL3laIZ75457E8WFo/JU=";
   };
 
-  cargoHash = "sha256-MgSNSz7/sTsGKC9kAELbDaVq6/VOIT1QPv/E9ILoIbQ=";
+  cargoHash = "sha256-dYD+gf9C9NqNRQnr+Z3bS8F+m9csmmjubas555wySyw=";
   doCheck = false;
 
   passthru.updateScript = nix-update-script {};

@@ -6,11 +6,11 @@
   packages = {
     aarch64-darwin = {
       suffix = "aarch64-apple-darwin";
-      hash = "sha256-2Vgk1PQ7TPhMN5qXHH81U25Kv/viEJZtGNgbRSgclmY=";
+      hash = "sha256-DqnZE4OE74kTcF2L7IKaUVcc/bSlVZiQQad1aX8dKSg=";
     };
     x86_64-linux = {
       suffix = "x86_64-unknown-linux-gnu";
-      hash = "sha256-q6D0ncpHZWtXMRZFjWVNBpx0OCph0n0CxYg/xkBtHio=";
+      hash = "sha256-R3lbBz3B2bEVBlkqTImmMFovl03dM+ks9WjybJrk4hI=";
     };
   };
   source =
@@ -19,7 +19,7 @@
 in
   pkgs.stdenv.mkDerivation rec {
     pname = "octet";
-    version = "0.10.8";
+    version = "0.10.9";
 
     src = pkgs.fetchurl {
       url = "https://github.com/skaft-software/octet/releases/download/v${version}/octet-${version}-${source.suffix}.tar.gz";

@@ -63,9 +63,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
-    "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
-    "lastModified": 1796790674,
+    "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
+    "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
+    "lastModified": 1797038586,
     "public": true
   },
   "improve": {
@@ -80,21 +80,21 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "2bc8d3a15ef31587a65e7e3804a087eac103b169",
-    "narHash": "sha256-Y/M9Gz/HSZfmsW3wlGARfJe+W9x+XY3osBjzOyGcAtw=",
-    "lastModified": 1796993132,
+    "rev": "58a16a31ac76f5b75393c8351f836236ea570650",
+    "narHash": "sha256-/B+y7dI1eHfbuZ7MEiYqpQCgeBhGR4QiaCD9+ceXsrM=",
+    "lastModified": 1797070823,
     "public": true
   },
   "mattpocock-skills": {
     "type": "github",
     "owner": "mattpocock",
     "repo": "skills",
-    "rev": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-    "narHash": "sha256-RPcdUwGU7SzAYaHYAIeFCTlageKF7TOx17rVgL659bE=",
-    "lastModified": 1796996986,
+    "rev": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+    "narHash": "sha256-bP71OFKDmF7CRKS2glHeLjGwFMB/+DvgpOgayekyYTA=",
+    "lastModified": 1797067257,
     "archive": {
-      "hash": "sha256-sL1sB8S2x/xen5DiGcPeguMiU5sMZnywjy3alcGWMjU=",
-      "outHash": "sha256-lOWPjWBLGiK70TZVt2XCGqw4NEHc24NXOem2B+emNLE="
+      "hash": "sha256-j2efZcSp8jQJWDqqtvXi9h8gNw8W9AZ0gaf4Z1qUICQ=",
+      "outHash": "sha256-cuDuCXNGDnENVXh3CLKs/k4wJzsTANm6o0TtLPzLSBU="
     },
     "public": true
   },
@@ -111,9 +111,9 @@
     "type": "github",
     "owner": "nix-darwin",
     "repo": "nix-darwin",
-    "rev": "6aeca6d08f214472307be8f701f398307e2d0567",
-    "narHash": "sha256-XcOK2DSuA0mAGNEpVyW9cffzc0SqEN7YtWn+FU0zV3A=",
-    "lastModified": 1796864769,
+    "rev": "7204741c725648d4b954553c856139a7569a379f",
+    "narHash": "sha256-/yr7V0tJzNGnTlTKwgC9R4iTCGrxPJGntqD9C9vg/Qw=",
+    "lastModified": 1797049287,
     "public": true
   },
   "nix-index-database": {
@@ -163,20 +163,20 @@
     "type": "github",
     "owner": "DietrichGebert",
     "repo": "ponytail",
-    "rev": "14f133a35df6c6e629faaec19135c0aa79d05665",
-    "narHash": "sha256-d1sCTXWlJdKwUk5BwWA9oWDKb+MFMjPcEmYw3LActIA=",
-    "lastModified": 1796951044,
+    "rev": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+    "narHash": "sha256-kNRJM+H0I8UQxFu32lFKUZIgwU7jwZzi5vlVH7XzuAg=",
+    "lastModified": 1797049097,
     "archive": {
-      "hash": "sha256-DViCTS3rc3YN0/vZOYTqFEfp5ynz51mosuuS7z5qUqo=",
-      "outHash": "sha256-jr87fu4g1F7DZN/v8RFThEUzGzKMGipf/V3Qx7BH8X4="
+      "hash": "sha256-4ruFpFdhoPXSuRD14myUR7hShl5HdJHK+6xvGeU302k=",
+      "outHash": "sha256-0n4/XAAyVNyRQ/JG3bPdSVj/g+fpbIr5elm6gSBY2Z4="
     },
     "public": true
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3133.tar.gz",
-    "narHash": "sha256-KsOwNKgwyN/2gPp7ucww8malXXGE/hk6cSiOkctJdao=",
-    "lastModified": 1796942982
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3201.tar.gz",
+    "narHash": "sha256-X7IhPP16agPB7DubLhxZU9xEAYADXlZYYg7GAXy1ZqY=",
+    "lastModified": 1797055795
   },
   "system-manager": {
     "type": "github",
@@ -200,12 +200,12 @@
     "type": "github",
     "owner": "wshobson",
     "repo": "agents",
-    "rev": "31c8c6b062bfdd68486c5af0792d050ea0157213",
-    "narHash": "sha256-MK/wekVnYDNTv/LwRn+KpUGDXevB+WsFRiqo3JOS73Q=",
-    "lastModified": 1796749149,
+    "rev": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+    "narHash": "sha256-d5Ktu6ZuueZRGGR7RrFVQQP6PqwtpBh2MdgTJkSVgxw=",
+    "lastModified": 1797090124,
     "archive": {
-      "hash": "sha256-9+pM7xYnu2fEbAVQ8VEPeHawcL1zEj3VNIrL23bBOEg=",
-      "outHash": "sha256-R9EhD55Y47uvvCnwN4JtwZcD0rOJvHDohTCJtTpqg64="
+      "hash": "sha256-Lj5e+jpBEOlWXKvfBj7gdsMxGtfqGr/eayFgQY2+HGc=",
+      "outHash": "sha256-UG588/v9umC32cwPdfJyV0L6qYDx0nySgYp4gkY70u0="
     },
     "public": true
   }

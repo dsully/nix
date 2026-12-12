@@ -6,11 +6,11 @@
   packages = {
     aarch64-darwin = {
       suffix = "darwin_arm64";
-      hash = "sha256-xgO446Nf48WoKDAH2GPxOP9SSWVdGq5htY8KCsFqCQE=";
+      hash = "sha256-yZHaMyc68xUMKusp+mPWzGNPPBYjXI21CP63ayl/zP4=";
     };
     x86_64-linux = {
       suffix = "linux_amd64";
-      hash = "sha256-Z2Z74JgwwubscytXLwjXg6VhMyGILb8lJxnd0L9ZLbw=";
+      hash = "sha256-2fgiT880rpo06vFutisb3LF89N2njbxGq4/IMCU1u9w=";
     };
   };
   source =
@@ -19,7 +19,7 @@
 in
   pkgs.stdenv.mkDerivation rec {
     pname = "tripsy";
-    version = "2.2.2";
+    version = "2.3.0";
 
     src = pkgs.fetchurl {
       url = "https://github.com/tripsyapp/cli/releases/download/v${version}/tripsy_${version}_${source.suffix}.tar.gz";
