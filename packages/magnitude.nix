@@ -7,11 +7,11 @@
     aarch64-darwin = {
       asset = "magnitude-acn-darwin-arm64";
       executable = "magnitude";
-      hash = "sha256-B2vTOYzPOgHDRJ0pKNZCvKh4XvkWtH6QpnjoiwRsgH4=";
+      hash = "sha256-q1Nohdpy0M43tn3fHRiSac6M3so0+ee2Uxw8P0Qq+X4=";
     };
     x86_64-linux = {
       asset = "magnitude-cli-only-linux-x64-gnu";
-      hash = "sha256-u6iHVPT7CzXe/qFhBZJq2I9hxgU4H4Oe9MRGdO/HA84=";
+      hash = "sha256-xtCzfT5TVoxfrkczAgfkpjRDT4OiEgeyWax8ok0/pmU=";
     };
   };
   source =
@@ -20,10 +20,10 @@
 in
   pkgs.stdenv.mkDerivation rec {
     pname = "magnitude";
-    version = "cli@0.3.25";
+    version = "cli@0.3.28";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/cli%400.3.25/${source.asset}.tar.gz";
+      url = "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/${version}/${source.asset}.tar.gz";
       inherit (source) hash;
     };
 
