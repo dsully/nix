@@ -6,7 +6,9 @@ describe("shortenModel", () => {
     expect(shortenModel("x", "Claude Opus 4.6 (Floodgate · $15 in / $75 out)")).toBe("Claude Opus 4.6 (Floodgate)");
     expect(shortenModel("x", "M (F · <$0.001 in / $1 out)")).toBe("M (F)");
     expect(shortenModel("x", "some-model ($15 in / $75 out)")).toBe("some-model");
-    expect(shortenModel("x", "Gemini 3.5 Flash (GenAI Bridge · $0.075 in / $0.3 out)")).toBe("Gemini 3.5 Flash (GenAI Bridge)");
+    expect(shortenModel("x", "Gemini 3.5 Flash (GenAI Bridge · $0.075 in / $0.3 out)")).toBe(
+      "Gemini 3.5 Flash (GenAI Bridge)",
+    );
   });
 
   test("keeps names without a price tag", () => {
