@@ -340,7 +340,7 @@ in
 
                 rm -rf "$_base/next"
 
-                if env -u PIBOLT_NPM PATH="${lib.makeBinPath [pkgs.gnutar pkgs.gzip]}:$PATH" PI_PACKAGE_DIR="$_src" PI_CODING_AGENT_DIR="${piPath}" "$_src/pi" compile --kit ${my.pkgs.pi-bolt-kit}/archive.tar.gz --runtime ${my.pkgs.pi-bolt-runtime}/archive.tar.gz --out "$_base/next"; then
+                if env -u PIBOLT_NPM PATH="${lib.makeBinPath [pkgs.gnutar pkgs.gzip]}:$PATH" PI_PACKAGE_DIR="$_src" PI_CODING_AGENT_DIR="${piPath}" "$_src/pi" compile --kit ${my.pkgs.pi-bolt-kit}/archive.tar.gz --runtime ${my.pkgs.pi-bolt-runtime}/archive.tar.gz --out "$_base/next" >"$_base/compile.log" 2>&1; then
 
                   echo "$_pkg" > "$_base/next/.nix-source"
                   _new="$_base/build-$(date +%s)"
@@ -358,7 +358,7 @@ in
                   done
 
                 else
-                  echo "pi compile failed; see $_base/next.compile.log. pi keeps the previous build or the store binary."
+                  echo "pi compile failed; see $_base/compile.log and, for build errors, $_base/next.compile.log. pi keeps the previous build or the store binary."
                 fi
               fi
             '';
