@@ -7,6 +7,7 @@
   inherit (my.pkgs) magnitude;
 
   model = "hf:unsloth/Qwen3.5-4B-MTP-GGUF/Qwen3.5-4B-UD-Q4_K_XL.gguf";
+  # model = "hf:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/Qwen4-35B-A3B-Uncensored-AD-IQ4_XS-00001-of-00002.gguf";
   modelsDirectory = "/ai/magnitude/models";
   magnitudeUrl = "http://127.0.0.1:10100";
 
@@ -43,9 +44,11 @@
         }
 
         if ! model_ready; then
-          magnitude models pull '${model}' --context 16k
-          until model_ready; do sleep 2; done
+          magnitude models pull '${model}' --context 32k
         fi
+        magnitude models context '${model}' 32k
+        magnitude models load '${model}'
+        until model_ready; do sleep 2; done
       '';
   };
 in {

@@ -115,7 +115,7 @@ in {
 
     pi-coding-agent = {
       settings.packages = [
-        "git:github.com/paoloanzn/pi-black@v0.84.1-cc2.1.258.1"
+        "npm:@gotgenes/pi-anthropic-auth"
       ];
     };
 
