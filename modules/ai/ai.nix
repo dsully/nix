@@ -39,12 +39,17 @@ in
               ]
           )
           ++ (with my.pkgs; [
+            filesnap
             git-remote-mcp
             just-mcp
             mcp-mux
             mcp-server-git-rs
             mcptools
           ]);
+
+        sessionVariables = {
+          FILESNAP_BIN = lib.getExe my.pkgs.filesnap;
+        };
       };
 
       programs = {
