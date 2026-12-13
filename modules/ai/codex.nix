@@ -73,7 +73,7 @@ in
 
               hooks = ai.hooks.codex;
               mcp_servers = mcpServersAutoApprove;
-              model = "gpt-5.5";
+              model = "GPT-6.3-Astra";
 
               model_reasoning_effort = "medium";
               model_reasoning_summary = "none";
