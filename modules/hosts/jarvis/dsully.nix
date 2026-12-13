@@ -85,8 +85,11 @@
     };
 
     pi-coding-agent = {
+      excludeExtensions = ["bash-guard"];
+
       settings.packages = [
         "npm:@gotgenes/pi-anthropic-auth"
+        "npm:@ssk_dev/pi-web-access-lean"
       ];
     };
 
