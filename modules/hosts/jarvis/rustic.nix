@@ -3,6 +3,7 @@
 in {
   modules.users.dsully.rustic = {
     enable = true;
+    browseHosts = ["server"];
 
     settings.backup.snapshots = [
       {

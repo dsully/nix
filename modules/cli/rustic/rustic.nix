@@ -145,15 +145,25 @@
         trap 'rm -f "$2.tmp"' EXIT
         {
           echo "[repository.options]"
+
           for field in bucket bucket_id application_key_id application_key; do
-            value=$(<"$1$field")
+            prefix=$1
+
+            if [[ $field == bucket || $field == bucket_id ]]; then
+              prefix=''${3:-$1}
+            fi
+
+            value=$(<"$prefix$field")
+
             case "$value" in *[\"\\]*)
               echo "rustic-secrets: $field contains a quote or backslash" >&2
               exit 1
               ;;
             esac
+
             printf '%s = "%s"\n' "$field" "$value"
           done
+
         } >"$2.tmp"
 
         mv "$2.tmp" "$2"
@@ -189,18 +199,58 @@
 
   darwinLogDir = "${homeDir}/Library/Logs/rustic";
 
-  # Per-run files, one previous run kept as *.1: stdout (JSON status + summary) to .jsonl, stderr (log + JSON errors) to .log.
-  darwinRun = pkgs.writeScript "rustic-run" ''
-    #!/bin/sh
-    set -eu
-    command=$1
-    dir=${lib.escapeShellArg darwinLogDir}
-    mkdir -p "$dir"
-    for f in "$dir/$command.jsonl" "$dir/$command.log"; do
-      if [ -e "$f" ]; then mv -f "$f" "$f.1"; fi
-    done
-    exec ${lib.escapeShellArg signedRustic} "$command" >"$dir/$command.jsonl" 2>"$dir/$command.log"
-  '';
+  # Rustic timestamps only its file logger. Marty also reads stderr for structured errors.
+  darwinRun =
+    pkgs.writeScript "rustic-run"
+    # bash
+    ''
+      #!/bin/sh
+      set -eu
+      command=$1
+      dir=${lib.escapeShellArg darwinLogDir}
+      umask 077
+      mkdir -p "$dir/history"
+      archive=
+
+      for f in "$dir/$command.log.1" "$dir/$command.jsonl.1" "$dir/$command.timestamped.log.1"; do
+        if [ -f "$f" ]; then
+
+          if [ -z "$archive" ]; then
+            archive="$dir/history/$(/usr/bin/stat -f %m "$f")"
+            mkdir -p "$archive"
+          fi
+
+          mv "$f" "$archive/$(basename "$f" .1)"
+        fi
+      done
+
+      cutoff=$(( $(date +%s) - 30 * 86400 ))
+
+      for run in "$dir/history/"[0-9]*; do
+        [ -d "$run" ] && [ ! -L "$run" ] || continue
+
+        stamp=$(basename "$run")
+
+        case "$stamp" in *[!0-9]*) continue ;; esac
+
+        if [ "$stamp" -lt "$cutoff" ]; then
+
+          for job in backup forget; do
+            rm -f "$run/$job.log" "$run/$job.jsonl" "$run/$job.timestamped.log"
+          done
+
+          rmdir "$run" 2>/dev/null || true
+        fi
+      done
+
+      for f in "$dir/$command.jsonl" "$dir/$command.log" "$dir/$command.timestamped.log"; do
+        if [ -e "$f" ]; then mv -f "$f" "$f.1"; fi
+      done
+
+      exec ${lib.escapeShellArg signedRustic} \
+        --log-file "$dir/$command.timestamped.log" --log-level-logfile info \
+        "$command" >"$dir/$command.jsonl" 2>"$dir/$command.log"
+    '';
 
   # TCC attributes the agent to the exec'd signed binary, not the launcher scripts; grant it Full Disk Access.
   darwinAgent = command: interval: {
@@ -228,6 +278,12 @@ in
     default = false;
 
     extraOptions = {
+      browseHosts = lib.mkOption {
+        type = lib.types.listOf (lib.types.strMatching "[a-z0-9][a-z0-9-]*");
+        default = [];
+        description = "Other hosts whose B2 repositories should have browsing profiles on macOS.";
+      };
+
       settings = lib.mkOption {
         inherit (toml) type;
         default = {};
@@ -289,15 +345,42 @@ in
         };
       };
 
-    home = {cfg, ...}:
+    home = {cfg, ...}: let
+      hosts = lib.unique (lib.remove hostName cfg.browseHosts);
+      hostPrefix = host: "${darwinPrefix}hosts/${host}/";
+      bucketFields = ["bucket" "bucket_id"];
+      hostSecrets = host:
+        lib.listToAttrs (map (field: {
+            name = lib.toCamelCase "rustic-${host}-${field}";
+            value = {
+              reference = "op://Services/B2 ${lib.toSentenceCase host}/${field}";
+              path = hostPrefix host + field;
+            };
+          })
+          bucketFields);
+    in
       lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         home = {
           packages = [pkgs.rustic];
 
-          file."Library/Application Support/rustic/rustic.toml".source = configFile cfg {
-            prefix = "${homeDir}/${darwinPrefix}";
-            sqliteDir = "${homeDir}/.local/state/rustic/sqlite";
-          };
+          file =
+            {
+              "Library/Application Support/rustic/rustic.toml".source = configFile cfg {
+                prefix = "${homeDir}/${darwinPrefix}";
+                sqliteDir = "${homeDir}/.local/state/rustic/sqlite";
+              };
+            }
+            // lib.listToAttrs (map (host: {
+                name = hostPrefix host + "rustic.toml";
+                value.source = toml.generate "rustic-${host}.toml" {
+                  global.use-profiles = ["${homeDir}/${hostPrefix host}secrets.toml"];
+                  repository = {
+                    inherit (common.repository) repository;
+                    password-file = "${homeDir}/${darwinPrefix}password";
+                  };
+                };
+              })
+              hosts);
 
           activation = {
             rusticSign = lib.hm.dag.entryAfter ["writeBoundary"] (import ../../../lib/signedCopy.nix {
@@ -316,18 +399,27 @@ in
                 if ${lib.concatMapStringsSep " && " (field: ''[ -f "''${prefix}${field}" ]'') fields}; then
                   run ${renderSecrets} "$prefix" "''${prefix}secrets.toml"
                 fi
+                ${lib.concatMapStringsSep "\n" (host: ''
+                    remote=${lib.escapeShellArg "${homeDir}/${hostPrefix host}"}
+                    if [[ -f "$remote"bucket && -f "$remote"bucket_id && -f "$prefix"application_key_id && -f "$prefix"application_key ]]; then
+                      run ${renderSecrets} "$prefix" "''${remote}secrets.toml" "$remote"
+                    fi
+                  '')
+                  hosts}
               '';
           };
         };
 
-        programs.onepassword-secrets.secrets = lib.listToAttrs (map (field: {
-            name = "rustic" + lib.concatMapStrings (w: lib.toUpper (lib.substring 0 1 w) + lib.substring 1 (-1) w) (lib.splitString "_" field);
-            value = {
-              reference = reference field;
-              path = darwinPrefix + field;
-            };
-          })
-          fields);
+        programs.onepassword-secrets.secrets =
+          lib.mergeAttrsList (map hostSecrets hosts)
+          // lib.listToAttrs (map (field: {
+              name = "rustic" + lib.concatMapStrings (w: lib.toUpper (lib.substring 0 1 w) + lib.substring 1 (-1) w) (lib.splitString "_" field);
+              value = {
+                reference = reference field;
+                path = darwinPrefix + field;
+              };
+            })
+            fields);
 
         launchd.agents = {
           rustic-backup = darwinAgent "backup" [
