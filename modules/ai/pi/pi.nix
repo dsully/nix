@@ -43,6 +43,7 @@
     # Its tools stay inactive until `/autoresearch <goal>`; `/autoresearch off` removes them.
     "npm:pi-autoresearch"
     "npm:pi-away"
+    "npm:pi-better-rewind-redo"
     "npm:pi-context-view"
     "npm:pi-hashline-edit-pro-lean"
     "npm:pi-heads-up"
