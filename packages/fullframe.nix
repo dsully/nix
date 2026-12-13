@@ -9,13 +9,13 @@ rustPlatform.buildRustPackage rec {
 
   src = fetchGit {
     url = "git+ssh://git@github.com/dsully/fullframe";
-    rev = "dea6a409f9069030753787432264ce20fd35d604";
+    rev = "cb929d69db56f5dfe593eaffa98373a459132b67";
   };
 
   cargoRoot = "server";
   buildAndTestSubdir = "server";
 
-  cargoHash = "sha256-Yi8PBoRsPDdeP5JAbH1uJWkAT3UaOwXkFcDxuqZ5Hq0=";
+  cargoHash = "sha256-0afZ+kC2Vj3x1NJwFZD77fp6knxVM9kXUcCSf+ovEb0=";
   doCheck = false;
 
   buildInputs = [sqlite];
