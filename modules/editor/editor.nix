@@ -50,7 +50,6 @@ in
             typescript
             typos-lsp
             vimdoc-language-server
-            vscode-langservers-extracted
             yaml-language-server
             yamllint
           ]
@@ -62,6 +61,8 @@ in
             dockerfile-language-server
           ]
           ++ (with my.pkgs; [
+            csskit
+            json-lsp
             neovim
             rust-markdown-lsp-server
             shell-lsp
