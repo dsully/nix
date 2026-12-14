@@ -29,7 +29,6 @@ in
 
     nativeBuildInputs = [pkgs.gnutar pkgs.gzip];
     patches = [
-      ../overlays/patches/pi-bolt-kit/add-gpt-6.3-astra.patch
       ../overlays/patches/pi-bolt-kit/shorten-magnitude-model-labels.patch
     ];
 
