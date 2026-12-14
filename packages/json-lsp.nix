@@ -5,14 +5,14 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "json-lsp";
-  version = "0.1.0";
+  version = "0.1.1";
 
   src = fetchGit {
     url = "git+ssh://git@github.com/dsully/json-lsp";
-    rev = "bd7460f2070ec7bd17d99b28d562a51576fd2e30";
+    rev = "ff7c3d6f0a4f0eb35846d8672c3637b0bb1d861b";
   };
 
-  cargoHash = "sha256-AePYjpMTYDXGOzfqfXcRggJNEYM9LMsyKDUj5lUKhQA=";
+  cargoHash = "sha256-SqrAJbK7M/sOFNiR1aMcNNFUs1tqs9PG2+TSCX5rL3I=";
   doCheck = false;
 
   nativeBuildInputs = [pkg-config];
