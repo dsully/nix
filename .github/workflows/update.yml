@@ -18,7 +18,7 @@ jobs:
     outputs:
       sha: ${{ steps.commit.outputs.commit_hash || github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: cachix/install-nix-action@v32
         with:
@@ -32,7 +32,7 @@ jobs:
 
       - name: Commit pins.lock.json
         id: commit
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: update lockfile and versions"
           file_pattern: .tack/pins.lock.json
@@ -45,13 +45,13 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.update-lock.outputs.sha }}
 
       - uses: cachix/install-nix-action@v32
 
-      - uses: cachix/cachix-action@v15
+      - uses: cachix/cachix-action@v18
         with:
           name: dsully
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -62,7 +62,7 @@ jobs:
       - name: Capture package diff
         run: git diff HEAD -- packages/ > packages.patch
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: packages-${{ matrix.os }}
           path: packages.patch
@@ -72,11 +72,11 @@ jobs:
     needs: [update-lock, update-packages]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.update-lock.outputs.sha }}
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: patches
 
@@ -94,7 +94,7 @@ jobs:
 
       - name: Commit package bumps
         if: env.applied == '1'
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: update lockfile and versions"
           file_pattern: packages/
