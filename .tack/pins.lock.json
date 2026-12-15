@@ -89,12 +89,12 @@
     "type": "github",
     "owner": "mattpocock",
     "repo": "skills",
-    "rev": "1320975ca8826bf14b81e57e8368199f49b639f0",
-    "narHash": "sha256-VaCx9tXooktUUgJFZQXLh+42HWsvO/6FYGf7eDiVreg=",
-    "lastModified": 1797266132,
+    "rev": "665a2d04a818b88e57e5f535f958794134857c25",
+    "narHash": "sha256-XxZJxw/ZTwsyE2tGZcrIAKC0RB3VWcmFxRe2nCW5Bro=",
+    "lastModified": 1797266246,
     "archive": {
-      "hash": "sha256-C86XeaQ2UKIDqiRu5TKgurfwzeu66pGb5uRTltjU6dY=",
-      "outHash": "sha256-J1j0GVQG8L7+5JrKSHKIt1WZbuOSyRKP3XZf3pbECOw="
+      "hash": "sha256-lcXwmxfF0jr1b4YCDSliuPyh5QcIe2unGeP3sTXke8s=",
+      "outHash": "sha256-ORU/eGhPU389IayeLENpiTHwO8WBfvOZzuZIAN/emgw="
     },
     "public": true
   },
@@ -111,9 +111,9 @@
     "type": "github",
     "owner": "nix-darwin",
     "repo": "nix-darwin",
-    "rev": "d49c4bc6b6e59b49a0096e8b3c53346c9d9af18a",
-    "narHash": "sha256-22TZjBtGy9roGhrz1kd/8Q8opk70P/y2jgX/uFmaJ30=",
-    "lastModified": 1797252359,
+    "rev": "ae70586711ad0be3f5a17b542809c9bc190f207a",
+    "narHash": "sha256-7KdsVYT/7OLM3q+UHeRBkc1SDps+5JZVy4s41kUjAI4=",
+    "lastModified": 1797294600,
     "public": true
   },
   "nix-index-database": {
@@ -129,9 +129,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "7883c429e1e74337a9c7ff6b6faf417064b4b89e",
-    "narHash": "sha256-CDnqy7SmyAzZdzgSt9Bud0O9ISxVJtiyAtX33EpET0k=",
-    "lastModified": 1797199512,
+    "rev": "34433c435e5612dd8f1fdf1479cd8050950b4714",
+    "narHash": "sha256-RsXfeHvnVUZ9XQQvyZPno2/OpIA8uoZCo6k/rZ9YEd0=",
+    "lastModified": 1797282968,
     "public": true
   },
   "nixpkgs": {
@@ -163,12 +163,12 @@
     "type": "github",
     "owner": "DietrichGebert",
     "repo": "ponytail",
-    "rev": "5cc61361772831d090f2f4c37129580d3be692ff",
-    "narHash": "sha256-W8ZTj0LUwS7uv8r2GUtgIO2d1Hiy4k73jCicv8aNMQE=",
-    "lastModified": 1797137919,
+    "rev": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "narHash": "sha256-HEOaEVuNmyjMYNSpZwHJxjfgYRbBqvaqqzYOs4zl7g8=",
+    "lastModified": 1797270297,
     "archive": {
-      "hash": "sha256-AD9fm7K+qIOUQFXgaLhaY6cQGzXMGDDRfrX4WbPZRlY=",
-      "outHash": "sha256-90H55YDmtKtsVsP3lu1KoCxW0IK28Ck0TAeUbhsYYHk="
+      "hash": "sha256-RzyrOVpiutlhNkwtY7uixKIPMpnai7Wbv5logi4vJgg=",
+      "outHash": "sha256-bXmTQAABzRqBAmOufsHG9Z7PKV/deXINTIcJg+z1CPA="
     },
     "public": true
   },
@@ -200,12 +200,12 @@
     "type": "github",
     "owner": "wshobson",
     "repo": "agents",
-    "rev": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
-    "narHash": "sha256-d5Ktu6ZuueZRGGR7RrFVQQP6PqwtpBh2MdgTJkSVgxw=",
-    "lastModified": 1797090124,
+    "rev": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+    "narHash": "sha256-gva8Zc1N6qYBo73RaIx7JVMYnUEW6ogxVYCEfrWf+og=",
+    "lastModified": 1797269686,
     "archive": {
-      "hash": "sha256-Lj5e+jpBEOlWXKvfBj7gdsMxGtfqGr/eayFgQY2+HGc=",
-      "outHash": "sha256-UG588/v9umC32cwPdfJyV0L6qYDx0nySgYp4gkY70u0="
+      "hash": "sha256-PmZZnVFyeNHhtfW2Nipl8SZm+0Uz30nkeuQTODGIDYo=",
+      "outHash": "sha256-oQiu/e9mAVBuyT4PJa5bgiTW6fkQBiQmhlyhGQ34xp8="
     },
     "public": true
   }
