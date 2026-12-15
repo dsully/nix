@@ -1,4 +1,5 @@
 {
+  lib,
   rustPlatform,
   sqlite,
   ...
@@ -23,5 +24,6 @@ rustPlatform.buildRustPackage rec {
   meta = {
     homepage = "https://github.com/dsully/fullframe";
     mainProgram = pname;
+    platforms = lib.platforms.linux;
   };
 }
