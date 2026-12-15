@@ -20,15 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: cachix/install-nix-action@v32
         with:
-          extra-conf: |
+          extra_nix_config: |
             extra-substituters = https://cache.manic.systems
             extra-trusted-public-keys = cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=
 
       # rex needs a netrc token that CI does not have; update it locally.
       - name: Update tack pins
-        run: nix develop -c tack update $(jq -r 'keys[] | select(. != "rex")' .tack/pins.lock.json)
+        run: nix develop -c tack update --exclude rex
 
       - name: Commit pins.lock.json
         id: commit
@@ -49,7 +49,7 @@ jobs:
         with:
           ref: ${{ needs.update-lock.outputs.sha }}
 
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: cachix/install-nix-action@v32
 
       - uses: cachix/cachix-action@v15
         with:
