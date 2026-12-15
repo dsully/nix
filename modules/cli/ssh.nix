@@ -35,7 +35,7 @@
   # itself as "udm-pro" but its tailnet DNS name is "gateway.<tailnet>".
   tsPeerOnline = pkgs.writeShellScript "ssh-ts-peer-online" ''
     ${tailscaleBin} status --json 2>/dev/null \
-      | ${pkgs.jq}/bin/jq -e --arg h "$1" \
+      | ${lib.getExe pkgs.jq} -e --arg h "$1" \
           'any(.Peer[]?; (.DNSName | startswith($h + ".")) and .Online == true)' \
           >/dev/null 2>&1
   '';

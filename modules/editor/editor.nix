@@ -74,7 +74,6 @@ in
         "pyproject-fmt"
         "pytest-language-server"
         "python-code-splitter"
-        "xmlformatter"
       ];
 
       xdg.configFile = {

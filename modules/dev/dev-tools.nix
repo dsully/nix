@@ -26,6 +26,7 @@ mkUserModule {
           scc
           sqlite
           typos
+          xq-xml
         ]
         ++ (with my.pkgs; [
           debtmap
