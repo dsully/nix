@@ -10,16 +10,16 @@
 }:
 buildNpmPackage rec {
   pname = "safari-mcp";
-  version = "2.23.0-85a45cf6";
+  version = "2.23.0-6e0d379b";
 
   src = fetchFromGitHub {
     owner = "achiya-automation";
     repo = "safari-mcp";
-    rev = "85a45cf6892f377fb3b0583bb1e44557273391d7";
-    hash = "sha256-htMZGwuj4u4p618GxT1oFv0w7N0h27J/MmQt0MLp7Mg=";
+    rev = "6e0d379b18b8b519c913622c4d22ed8f05f5566e";
+    hash = "sha256-vJPdQEyIhUbetah82fvOL/9/d7hXX0j3FG8LqZnXqOQ=";
   };
 
-  npmDepsHash = "sha256-kX6LcScQgGKOIMlsrogkmjdS/8OkSOkmIyNflFg1L5c=";
+  npmDepsHash = "sha256-3gfdeHW0aKhxkVQ4N2j0+5kSbfubVI1bK66/dTXKXTs=";
   dontNpmBuild = true;
   npmFlags = ["--ignore-scripts"];
   nativeBuildInputs = [makeWrapper removeReferencesTo];
