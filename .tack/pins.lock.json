@@ -14,6 +14,7 @@
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable",
     "no-ai-slop": "github:petergyang/no-ai-slop",
+    "open-computer-use": "github:iFurySt/open-computer-use",
     "opnix": "github:brizzbuzz/opnix",
     "ponytail": "github:DietrichGebert/ponytail",
     "rex": "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz",
@@ -150,6 +151,19 @@
     "rev": "000650b156983f5159695b441477f4e63b25dc85",
     "narHash": "sha256-l/BZaNnPvFKTUN7jVs5p5aEtRvOUbwMElu37cnP+k8E=",
     "lastModified": 1788322740
+  },
+  "open-computer-use": {
+    "type": "github",
+    "owner": "iFurySt",
+    "repo": "open-computer-use",
+    "rev": "9cd68cdb86abdf65b547783f0c4255f154ea5d45",
+    "narHash": "sha256-8blQ65P0Bbton1FJi7igTB7csLtF499LQ6JgFtDdKqQ=",
+    "lastModified": 1797059969,
+    "archive": {
+      "hash": "sha256-Z93B/CBxVZw1AIYeH5RRP7zpFIHkQpO+qgUAQkZhV2M=",
+      "outHash": "sha256-f35Yka/8X1HFCzV4phdcuB8Z5J17vgrLkRVoa09OSf0="
+    },
+    "public": true
   },
   "opnix": {
     "type": "github",

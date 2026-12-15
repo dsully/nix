@@ -120,6 +120,10 @@
         enabled = false;
         stateless = true;
       };
+      open-computer-use = {
+        command = "open-computer-use";
+        args = ["mcp"];
+      };
       safari-mcp = {
         command = lib.getExe my.pkgs.safari-mcp;
         enabled = false;

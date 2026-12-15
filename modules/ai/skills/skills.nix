@@ -125,6 +125,11 @@ in
             path = import ../../../packages/impeccable-skill.nix {inherit pkgs;};
             ids = ["impeccable"];
           };
+          open-computer-use = {
+            input = "open-computer-use";
+            subdir = "skills";
+            ids = ["open-computer-use"];
+          };
           essentials = {
             enable = lib.mkDefault false;
             input = "wshobson-agents";
@@ -243,18 +248,19 @@ in
             enable = lib.concatMap (g: lib.optionals (g.manual != true) g.ids) (lib.attrValues enabled);
             enableAll = lib.mapAttrsToList srcName (lib.filterAttrs (_: g: g.all && g.manual != true) enabled);
             # Allowlisted skills can't be transformed, so manual ones go in as explicit entries.
-            explicit = lib.concatMapAttrs (key: g:
-              lib.genAttrs (manualIds key g) (id: let
-                skill = catalog.${id} or (throw "programs.ai.skills.${key}: manual skill `${id}` is not in source `${srcName key g}`.");
-              in {
-                from = skill.source;
-                path =
-                  if skill.relPath == ""
-                  then "."
-                  else skill.relPath;
-                transform = hideFromModel;
-              }))
-            enabled;
+            explicit =
+              lib.concatMapAttrs (key: g:
+                lib.genAttrs (manualIds key g) (id: let
+                  skill = catalog.${id} or (throw "programs.ai.skills.${key}: manual skill `${id}` is not in source `${srcName key g}`.");
+                in {
+                  from = skill.source;
+                  path =
+                    if skill.relPath == ""
+                    then "."
+                    else skill.relPath;
+                  transform = hideFromModel;
+                }))
+              enabled;
           };
         };
       })

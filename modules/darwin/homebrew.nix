@@ -39,6 +39,7 @@ mkSystemModule {
         "font-sf-pro"
         "font-sf-mono"
         "font-sf-mono-for-powerline"
+        "ifuryst/open-computer-use/open-computer-use"
         "jithin-sabu/tap/purge"
         "little-snitch"
         "monodraw"
@@ -98,6 +99,10 @@ mkSystemModule {
       taps = [
         {
           name = "fayazara/tap";
+          trusted = true;
+        }
+        {
+          name = "ifuryst/open-computer-use";
           trusted = true;
         }
         {
