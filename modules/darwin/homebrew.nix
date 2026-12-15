@@ -33,6 +33,7 @@ mkSystemModule {
         "daisydisk"
         "dash"
         "fastmail"
+        "fayazara/tap/screendrop"
         "font-monaspace"
         "font-sf-compact"
         "font-sf-pro"
@@ -46,7 +47,6 @@ mkSystemModule {
         "rocket"
         "screendrop"
         "skulkworks/tap/riffle"
-        "snapzy"
         "stay"
         "suspicious-package"
         "syntax-highlight"
@@ -61,7 +61,6 @@ mkSystemModule {
         "1Password for Safari" = 1569813296;
         "AdGap" = 6818434016;
         "Amphetamine" = 937984704;
-        "Classycal" = 6821351089;
         "CleanMyKeyboard" = 6468120888;
         "Color Picker" = 1545870783;
         "CotEditor" = 1024640650;
@@ -79,7 +78,6 @@ mkSystemModule {
         "Patterns" = 429449079;
         "Protego" = 6737959724;
         "Refined GitHub" = 1519867270;
-        "Save to Raindrop.io" = 1549370672;
         "Slack" = 803453959;
         "Soulver" = 1508732804;
         "TabLinker" = 6758283574;
@@ -98,6 +96,10 @@ mkSystemModule {
       };
 
       taps = [
+        {
+          name = "fayazara/tap";
+          trusted = true;
+        }
         {
           name = "jithin-sabu/tap";
           trusted = true;
