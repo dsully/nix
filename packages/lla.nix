@@ -10,13 +10,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lla";
-  version = "0.6.6";
+  version = "0.9.2";
 
   src = fetchFromGitHub {
     owner = "chaqchase";
     repo = "lla";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zLPAEaRQhh0BIVfasGz7kATQdZrvP6spdMh54+ZY8+A=";
+    hash = "sha256-9R+5bd0VkLmnrrtkelyf9Zwb7p5u/cDA00CCGiRvWSI=";
   };
 
   nativeBuildInputs = [
@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.RUSTONIG_SYSTEM_LIBONIG = true;
 
-  cargoHash = "sha256-3utHmX52WIPDWM/T76zi15UhwHczBwgIPAg8tO10M2Y=";
+  cargoHash = "sha256-TKECUusM1iskaD8bkAlAG5oiPA1dH53WjcWCoffQpnw=";
   cargoBuildFlags = ["--workspace"];
   doCheck = false;
 

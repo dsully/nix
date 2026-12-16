@@ -7,16 +7,16 @@
 }:
 buildNpmPackage rec {
   pname = "quicken-mac-mcp";
-  version = "0-0d15c7b6";
+  version = "0-119e2724";
 
   src = fetchFromGitHub {
     owner = "dsully";
     repo = "quicken-mac-mcp";
-    rev = "0d15c7b6d97b8b679b3dee45ee96cd2d7eeb0205";
-    hash = "sha256-CLA4/KwCqDlOY/+liwmLx4zIXcekNJUjUXJ12FJyPsk=";
+    rev = "119e2724a3cb0eab8729147d70b0d25f49326f2c";
+    hash = "sha256-OW3eCI43/DErmngdvPirg0IB5au48Judw3HxViQBQBQ=";
   };
 
-  npmDepsHash = "sha256-WXO9/6uCFr3bilBuk5Wh5EIQ3NidlFFLp4dwr/2xh9k=";
+  npmDepsHash = "sha256-5MxeO6gq6jkx/vblvPCF0m38Zgmuh86vLr0BdwnoI3U=";
   doCheck = false;
 
   nativeBuildInputs = [python3];
