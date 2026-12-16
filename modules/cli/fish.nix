@@ -146,7 +146,7 @@ in
                 set -f ext (string split "." -- $argv[1])[-1]
 
                 if contains $ext $markdown_extensions;
-                    ${lib.getExe my.pkgs.tkmp} $argv[1]
+                    ${lib.getExe my.pkgs.mddog} $argv[1]
 
                 else if contains $ext $image_extensions;
                     ${lib.getExe pkgs.viu} $argv
