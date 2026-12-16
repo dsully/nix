@@ -20,11 +20,11 @@ rustPlatform.buildRustPackage rec {
   src = fetchFromGitHub {
     owner = "dsully";
     repo = pname;
-    rev = "19175297a87875eddbb4653b17e77a778e0072c1";
-    hash = "sha256-nzuDFfIU/N5cNZ4d612kb03WiQ8aLnsRATrnu1Iwf5U=";
+    rev = "b60fa4497ac42baf467212cf08603f9336450552";
+    hash = "sha256-NA2mlTdHjJ4jF9D743p/JtvP1Yq5qfMkg4oPXF1YXRA=";
   };
 
-  cargoHash = "sha256-SSP3lcOtsVAl+QFFtTXxlfBoojPpEl0WbIMZjZo3IBc=";
+  cargoHash = "sha256-YSaAOjz9lsIgDi4+NCAB4VZcj1rqF1NAuRBe5FvJEpg=";
   doCheck = false;
 
   nativeBuildInputs = [
