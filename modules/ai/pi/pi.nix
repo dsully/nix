@@ -16,13 +16,14 @@
   # Normalize via lib.hm.mcp.transformMcpServer to drop the typed schema's null
   # and empty-default fields. Exposure stays at pi's default "codemode": "deferred"
   # tools loaded by tool_search change the declared tool list and reset the prompt cache.
-  piMcpServers = lib.mapAttrs (name: server:
-    lib.hm.mcp.transformMcpServer {inherit server;}
-    // lib.optionalAttrs (server.enabled == false) {disabled = true;}
-    // lib.optionalAttrs (config.programs.pi-coding-agent.mcpDescriptions ? ${name}) {
-      description = config.programs.pi-coding-agent.mcpDescriptions.${name};
-    })
-  config.programs.mcp.servers;
+  piMcpServers =
+    lib.mapAttrs (name: server:
+      lib.hm.mcp.transformMcpServer {inherit server;}
+      // lib.optionalAttrs (server.enabled == false) {disabled = true;}
+      // lib.optionalAttrs (config.programs.pi-coding-agent.mcpDescriptions ? ${name}) {
+        description = config.programs.pi-coding-agent.mcpDescriptions.${name};
+      })
+    config.programs.mcp.servers;
 
   piDefaultPackages = lib.unique [
     # The extension injects core ponytail from its SKILL.md path; audit + review come
@@ -64,11 +65,12 @@
 
   # Package entries may be a source string or an attrset with one; other modules
   # append to settings.packages, so read the merged option, not piDefaultPackages.
-  declaredPackageSources = map (p:
-    if builtins.isString p
-    then p
-    else p.source)
-  config.programs.pi-coding-agent.settings.packages;
+  declaredPackageSources =
+    map (p:
+      if builtins.isString p
+      then p
+      else p.source)
+    config.programs.pi-coding-agent.settings.packages;
 
   piNpmDependencies = lib.listToAttrs (map (src: let
     m = builtins.match "npm:(@?[^@]+)(@(.+))?" src;
@@ -341,9 +343,20 @@ in
 
                 rm -rf "$_base/next"
 
-                if env -u PIBOLT_NPM PATH="${lib.makeBinPath [pkgs.gnutar pkgs.gzip]}:$PATH" PI_PACKAGE_DIR="$_src" PI_CODING_AGENT_DIR="${piPath}" "$_src/pi" compile --kit ${my.pkgs.pi-bolt-kit}/archive.tar.gz --runtime ${my.pkgs.pi-bolt-runtime}/archive.tar.gz --out "$_base/next" >"$_base/compile.log" 2>&1; then
+                # Recompile only when an input changed: the store builds, patches, settings, resolved npm versions or local extension sources.
+                _fp=$({
+                  echo ${lib.escapeShellArg "${my.pkgs.pi-bolt} ${my.pkgs.pi-bolt-kit} ${my.pkgs.pi-bolt-runtime} ${lib.concatMapStringsSep " " (p: "${p.patch}") config.programs.pi-coding-agent.extensionPatches}"}
+                  ${lib.getExe pkgs.jq} -c '[.packages, .extensions, .piBolt]' "${piPath}/settings.json"
+                  cat "${piPath}/npm/bun.lock"
+                  find -L "${piPath}/extensions" -type f -not -path '*/node_modules/*' -print0 | sort -z | xargs -0 cksum
+                } 2>/dev/null | cksum)
+
+                if { read -r _old < "$_base/current/.nix-fingerprint"; } 2>/dev/null && [[ $_old == "$_fp" ]]; then
+                  :
+                elif env -u PIBOLT_NPM PATH="${lib.makeBinPath [pkgs.gnutar pkgs.gzip]}:$PATH" PI_PACKAGE_DIR="$_src" PI_CODING_AGENT_DIR="${piPath}" "$_src/pi" compile --kit ${my.pkgs.pi-bolt-kit}/archive.tar.gz --runtime ${my.pkgs.pi-bolt-runtime}/archive.tar.gz --out "$_base/next" >"$_base/compile.log" 2>&1; then
 
                   echo "$_pkg" > "$_base/next/.nix-source"
+                  echo "$_fp" > "$_base/next/.nix-fingerprint"
                   _new="$_base/build-$(date +%s)"
 
                   mv "$_base/next" "$_new"
