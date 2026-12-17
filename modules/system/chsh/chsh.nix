@@ -5,7 +5,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   wrapperPath = "/usr/local/bin/shell-wrapper";
 
   # The same path normalization as performed by the nix-darwin system/shells module.

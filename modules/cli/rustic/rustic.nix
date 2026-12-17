@@ -52,13 +52,14 @@
   in {
     inherit globs;
     exclude-if-present = present;
-    snapshots = map (snapshot:
-      snapshot
-      // {
-        globs = concat "globs" globs snapshot;
-        exclude-if-present = concat "exclude-if-present" present snapshot;
-      })
-    backup.snapshots or [];
+    snapshots =
+      map (snapshot:
+        snapshot
+        // {
+          globs = concat "globs" globs snapshot;
+          exclude-if-present = concat "exclude-if-present" present snapshot;
+        })
+      backup.snapshots or [];
   };
 
   # A live SQLite file read mid-write can be torn; snapshot each DB with VACUUM INTO instead.
