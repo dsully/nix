@@ -1,5 +1,3 @@
-set allow-duplicate-variables
-
 import "swift.just"
 
 export DEVELOPER_DIR := env("DEVELOPER_DIR", "/Applications/Xcode.app/Contents/Developer")
@@ -7,9 +5,6 @@ executable := app
 entitlements := "Bundle" / (executable + ".entitlements")
 _bundle_path := justfile_directory() / "build" / (app + ".app")
 _installed := "/Applications" / (app + ".app")
-
-run:
-    @swift run {{quote(executable)}}
 
 bundle: _validate release (_bundle "release")
 
@@ -32,7 +27,7 @@ _bundle config: (_assemble config) (_resources config)
 _assemble config: _validate
     @rm -rf {{quote(_bundle_path)}}
     @mkdir -p {{quote(_bundle_path)}}/Contents/MacOS {{quote(_bundle_path)}}/Contents/Resources
-    @cp .build/{{config}}/{{quote(executable)}} {{quote(_bundle_path)}}/Contents/MacOS/
+    @cp {{quote(_xcode_products / capitalize(config) / executable)}} {{quote(_bundle_path)}}/Contents/MacOS/
     @cp Bundle/Info.plist {{quote(_bundle_path)}}/Contents/
 
 _resources config:
