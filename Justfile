@@ -16,9 +16,9 @@ NH_ARGS := "--keep-going"
 NH_CLEAN_ARGS := "clean all --optimise --keep-one --cross-filesystems"
 USER_HOME := home_directory()
 
-# This list
-default:
-    @just --list
+import "modules/dev/just/recipes/aliases.just"
+
+import "modules/dev/just/recipes/default.just"
 
 # Install Nix using the Determinate Systems installer
 [group('nix')]
@@ -140,11 +140,6 @@ gc:
 gc:
     @{{ NH }} {{ NH_CLEAN_ARGS }}
 
-# Format and lint the nix, markdown, and pi extension files in this repo
-
-alias format := fmt
-alias lint := fmt
-
 [group('nix')]
 fmt:
     @alejandra --exclude ./.tack .
@@ -154,6 +149,16 @@ fmt:
     @oxfmt dotfiles/pi/extensions
     @oxlint dotfiles/pi/extensions
     @if command -v swift >/dev/null; then swift format --in-place --recursive modules; fi
+
+[group('nix')]
+lint:
+    @alejandra --check --exclude ./.tack .
+    @deadnix --fail --exclude .tack/default.nix -- .
+    @statix check --ignore '.tack/*'
+    @rumdl check .
+    @oxfmt --check dotfiles/pi/extensions
+    @oxlint dotfiles/pi/extensions
+    @if command -v swift >/dev/null; then swift format lint --strict --recursive modules; fi
 
 # Fetch a source using nix-init (via nurl)
 

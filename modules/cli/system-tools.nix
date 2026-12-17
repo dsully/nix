@@ -24,7 +24,6 @@ mkUserModule {
           gnutar
           iperf3
           ipmitool
-          just
           mdterm
           moor
           p7zip

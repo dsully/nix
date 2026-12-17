@@ -12,7 +12,7 @@ All day-to-day operations go through the `Justfile` (run `just` for the list):
 - `just system [args]` — build/activate the host system config. On macOS uses `nh darwin switch`; on Linux uses `system-manager switch`.
 - `just switch [args]` — activate the standalone home-manager config (`nh home switch -b backup`). On `server` it adds `--impure --refresh`.
 - `just switch-root [args]` (Linux) — build `root@<host>` as the invoking user (eval needs their SSH key for private repos) and run its activation under `sudo`, backing up conflicts to `*.bak`.
-- `just fmt` (aka `just format` / `just lint`) — run `alejandra .`, `deadnix .`, `statix check`. Always run before committing Nix changes.
+- `just fmt` (aka `just format`) — format Nix, Markdown, Pi extensions and Swift. Run before committing Nix changes. `just lint` (aka `just check`) checks without rewriting files.
 - `just up` — `tack update` (update all pins in `.tack/pins.lock.json`).
 - `just gc` / `just clean` — garbage collect via `nh clean`.
 - `just push-cache` — build every package in `packages/` and push to the `dsully` cachix cache.
