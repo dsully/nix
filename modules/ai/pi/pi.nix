@@ -81,6 +81,8 @@
       else builtins.elemAt m 2
     )) (lib.filter (lib.hasPrefix "npm:") declaredPackageSources));
 
+  piPackagesJson = jsonFormat.generate "pi-packages.json" config.programs.pi-coding-agent.settings.packages;
+
   # Nix owns the whole file; bun.lock holds the resolved versions behind "latest".
   piNpmPackageJson = jsonFormat.generate "pi-npm-package.json" ({
       name = "pi-extensions";
@@ -245,38 +247,29 @@ in
             };
 
           activation = {
-            # Removing a package from Nix is not enough: pi's mutable settings.json
-            # keeps the entry, and pi reinstalls it at startup. Diff the declared list
-            # against the copy the last activation wrote, and let `pi remove` drop it.
-            # Then write npm/package.json; `bun install` prunes what it no longer lists.
+            # Upstream's mutable-settings merge unions `packages`, so a package removed
+            # from Nix would stay in settings.json and pi would reinstall it. Nix owns
+            # the list: overwrite it, then write npm/package.json and let `bun install`
+            # prune what it no longer lists. Hand `pi install`s are dropped on switch.
             # Retry a few times to ride out transient registry failures.
             # Non-fatal: a persistent failure warns, never aborts the switch.
             piUpdateExtensions =
               lib.hm.dag.entryAfter ["onFilesChange" "piCodingAgentMutableSettings"]
               # bash
               ''
-                export PATH="${lib.makeBinPath [bunRuntime pkgs.diffutils pkgs.git pkgs.gnugrep pkgs.jq]}:$PATH"
+                export PATH="${lib.makeBinPath [bunRuntime pkgs.diffutils pkgs.git pkgs.jq]}:$PATH"
                 export PI_CODING_AGENT_DIR="${piPath}"
 
-                _state="${piPath}/.nix-packages"
-                _cur=${lib.escapeShellArg (lib.concatStringsSep "\n" declaredPackageSources)}
+                _settings="${piPath}/settings.json"
 
-                _stale=0
-                if [[ -f $_state && ! -v DRY_RUN ]]; then
-                  while IFS= read -r _src; do
-                    [[ -n $_src ]] || continue
+                if [[ ! -v DRY_RUN && -f $_settings ]]; then
+                  _tmp=$(mktemp)
 
-                    grep -qxF -- "$_src" <<< "$_cur" && continue
+                  jq --slurpfile p ${piPackagesJson} '.packages = $p[0]' "$_settings" > "$_tmp" \
+                    && install -m600 "$_tmp" "$_settings" \
+                    || echo "failed to set packages in $_settings"
 
-                    # `pi remove` exits 1 for an entry settings.json no longer lists, which would pin it here forever.
-                    jq -e --arg s "$_src" 'any(.packages[]?; (.source? // .) == $s)' "${piPath}/settings.json" >/dev/null 2>&1 || continue
-
-                    run ${config.programs.pi-coding-agent.package}/bin/pi remove "$_src" </dev/null || {
-                      echo "pi remove $_src failed; keeping it in $_state to retry"
-                      _stale=1
-                    }
-
-                  done < "$_state"
+                  rm -f "$_tmp"
                 fi
 
                 _npm="${piPath}/npm"
@@ -301,11 +294,6 @@ in
 
                   [[ -v DRY_RUN ]] || sleep 1
                   run ${config.programs.pi-coding-agent.package}/bin/pi update --extensions </dev/null || echo "pi update --extensions (retry) failed"
-                fi
-
-                # Only advance the baseline once the removals stuck, so a failure is retried on the next switch.
-                if [[ ! -v DRY_RUN ]] && [[ -n $_ok ]] && [[ $_stale = 0 ]]; then
-                  printf '%s\n' "$_cur" > "$_state"
                 fi
               '';
 
