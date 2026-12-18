@@ -6,6 +6,7 @@ import "aliases.just"
 
 executable := file_name(justfile_directory())
 scheme := executable
+xcode_flags := ""
 _xcode_products := ".build/xcode/Build/Products"
 _debug := _xcode_products / "Debug"
 _release := _xcode_products / "Release"
@@ -20,6 +21,7 @@ _xcode config:
         -destination "platform=macOS,arch=$(uname -m),variant=macos" \
         -derivedDataPath .build/xcode -skipPackageUpdates \
         {{if path_exists(justfile_directory() / "Package.resolved") == "true" { "-onlyUsePackageVersionsFromResolvedFile" } else { "" } }} \
+        {{xcode_flags}} \
         CLANG_ENABLE_COMPILE_CACHE=YES SWIFT_ENABLE_COMPILE_CACHE=YES \
         CLANG_ENABLE_PREFIX_MAPPING=YES CLANG_ENABLE_PROJECT_PREFIX_MAPPING=YES \
         SWIFT_ENABLE_PREFIX_MAPPING=YES SWIFT_ENABLE_PROJECT_PREFIX_MAPPING=YES \
