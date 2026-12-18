@@ -9,7 +9,7 @@ then let
   packages = {
     x86_64-linux = {
       asset = "magnitude-cli-only-linux-x64-gnu";
-      hash = "sha256-tR6gWB8ydgC988ItprLUDL8+SoFSCjB66iqb9wGJJqg=";
+      hash = "sha256-6cN7Rh2qu3f0lbrkTY5bksIvelZPBKtFVKscxX9LIa4=";
     };
   };
   source =
@@ -18,7 +18,7 @@ then let
 in
   pkgs.stdenv.mkDerivation rec {
     pname = "magnitude";
-    version = "cli@0.3.36";
+    version = "cli@0.3.38";
 
     src = pkgs.fetchurl {
       url = "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/${version}/${source.asset}.tar.gz";
