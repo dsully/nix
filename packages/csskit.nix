@@ -27,6 +27,7 @@ in
     };
 
     nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [pkgs.autoPatchelfHook];
+    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [stdenv.cc.cc.lib];
 
     dontUnpack = true;
     dontConfigure = true;
