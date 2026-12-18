@@ -46,7 +46,19 @@ in
         };
 
         programs = {
-          agent-skills.targets.codex.enable = true;
+          agent-skills = {
+            targets.codex.enable = true;
+
+            sources.codex-autoresearch = {
+              input = "codex-autoresearch";
+            };
+
+            skills.explicit.codex-autoresearch = {
+              from = "codex-autoresearch";
+              path = ".";
+              agents = ["codex"];
+            };
+          };
 
           codex = {
             package = pkgs.llm-agents.codex;

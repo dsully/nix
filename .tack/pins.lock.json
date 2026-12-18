@@ -2,6 +2,7 @@
   "$declared": {
     "agent-skills": "github:Kyure-A/agent-skills-nix",
     "beautiful-rust": "github:morganlinton/BeautifulRust",
+    "codex-autoresearch": "github:leo-lilinxiao/codex-autoresearch",
     "devshell": "github:numtide/devshell",
     "flake-parts": "github:hercules-ci/flake-parts",
     "home-manager": "github:nix-community/home-manager",
@@ -40,6 +41,19 @@
     "archive": {
       "hash": "sha256-iwKYKgS5oPc3KF7HSElReruQW88/8YKzcuRsWzFEVZ0=",
       "outHash": "sha256-T4QiGLV7CYJIGraeKuRe7UDPl/caaXvWSMBwovGdPzM="
+    },
+    "public": true
+  },
+  "codex-autoresearch": {
+    "type": "github",
+    "owner": "leo-lilinxiao",
+    "repo": "codex-autoresearch",
+    "rev": "0089369d803a2f3fa2a804aaf854c194cbc00241",
+    "narHash": "sha256-NSDElfpaTBPCYcjE7qtvRtqH4hky3pD1cHPVhCBnz7M=",
+    "lastModified": 1795029284,
+    "archive": {
+      "hash": "sha256-oeR45VW1IO4c5k82U9RySuZ7WEHdBI7itNCWu7U92eA=",
+      "outHash": "sha256-Dng1BMeTdKgrRqK/rRkr5lDG7cZQabt9P8YmUBl0+JA="
     },
     "public": true
   },

@@ -132,3 +132,7 @@ type = "fetch"
 [inputs.open-computer-use]
 url = "github:iFurySt/open-computer-use"
 type = "fetch"
+
+[inputs.codex-autoresearch]
+url = "github:leo-lilinxiao/codex-autoresearch"
+type = "fetch"
