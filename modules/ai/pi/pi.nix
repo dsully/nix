@@ -50,6 +50,7 @@
     "npm:pi-heads-up"
     # "npm:@pi-kaush/pi-browser"
     "npm:@cortexkit/pi-magic-context"
+    # "npm:pi-observational-memory"
     # Snapshots per turn: hashline replace/insert carry no path, so edit/write-hooked checkpointers miss them.
     "npm:pi-rewind-hook"
     "npm:@ssk_dev/pi-docs-slim"
@@ -420,8 +421,9 @@ in
 
             configDir = piPath;
 
-            # Its postinstall installs the macOS helper app.
-            npmTrustedDependencies = lib.optional (piNpmDependencies ? "@injaneity/pi-computer-use") "@injaneity/pi-computer-use";
+            npmTrustedDependencies =
+              lib.optional (piNpmDependencies ? "@injaneity/pi-computer-use") "@injaneity/pi-computer-use"
+              ++ lib.optional (piNpmDependencies ? "@cortexkit/pi-magic-context") "onnxruntime-node";
 
             extensionPatches = [
               {
