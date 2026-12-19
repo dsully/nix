@@ -37,9 +37,8 @@ nohup.out
 *.o
 *.dylib
 *.a
-(?d).build
-(?d).build-debug
-(?d).build-release
+(?d).build*
+(?d)decompiled
 (?d)dist
 (?d)out
 
