@@ -95,9 +95,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "bfe74da20fa698ebb90d96d03f95f0b5bde38aa6",
-    "narHash": "sha256-SrTYhKfntOEq93VdF9YdgLVpBRyDWJFQPmggNW9ZSgI=",
-    "lastModified": 1797789803,
+    "rev": "5b92bc907118ce7bc2fac232ee13d80f041e03aa",
+    "narHash": "sha256-nAQKDXM22qZdqkR85s1OJLFnn2d/IdQ78Mn8GfF/cHE=",
+    "lastModified": 1797801363,
     "public": true
   },
   "mattpocock-skills": {
@@ -202,9 +202,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3539.tar.gz",
-    "narHash": "sha256-b6S+/v9wCMcCpPxt8NGyciadMlAljQPvS7YaLjOwMrY=",
-    "lastModified": 1797742684
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3550.tar.gz",
+    "narHash": "sha256-ICCpqUy+Fs2QRAXq3NYQIHJv+WgVaGX3A45duT5SQOM=",
+    "lastModified": 1797808868
   },
   "system-manager": {
     "type": "github",
