@@ -2,7 +2,6 @@
   config,
   lib,
   mkUserModule,
-  forPlatform,
   pkgs,
   ...
 }: let
@@ -11,10 +10,6 @@
 in
   mkUserModule {
     name = "syncthing";
-
-    system = forPlatform {
-      darwin.system.defaults.CustomUserPreferences."com.github.xor-gate.syncthing-macosx".Arguments = deleteRetention;
-    };
 
     home = lib.mkMerge [
       {
@@ -27,6 +22,10 @@ in
           done
         '';
       }
+
+      (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+        targets.darwin.defaults."com.github.xor-gate.syncthing-macosx".Arguments = deleteRetention;
+      })
 
       (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         home.packages = [pkgs.syncthing];
