@@ -6,7 +6,8 @@ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM := "1"
 export NH_PRESERVE_ENV := "1"
 
 # Boehm GC grows the heap in small steps; starting larger cuts ~15% eval CPU.
-export GC_INITIAL_HEAP_SIZE := "4G"
+# Capped at a quarter of RAM: zap (2G RAM) can't start Lix with a 4G heap.
+export GC_INITIAL_HEAP_SIZE := `if [ -r /proc/meminfo ]; then kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo); else kb=$(( $(sysctl -n hw.memsize) / 1024 )); fi; q=$((kb / 4)); echo "$((q < 4194304 ? q : 4194304))K"`
 
 #
 

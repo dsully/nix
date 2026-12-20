@@ -1,4 +1,4 @@
-_: {
+{lib, ...}: {
   modules.system = {
     caddy = {
       enable = true;
@@ -16,6 +16,9 @@ _: {
       listen = "100.127.204.51:45876";
     };
   };
+
+  # 128 parallel substitutions dropped the daemon connection on zap (2G RAM).
+  nix.settings.max-substitution-jobs = lib.mkForce 8;
 
   # eth0 gets no DNS from the network; tailscaled adds 100.100.100.100 on tailscale0 itself.
   environment.etc."systemd/resolved.conf.d/upstream.conf".text = ''
