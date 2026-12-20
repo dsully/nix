@@ -3,6 +3,7 @@ mkDarwinHost {
   hostName = "jarvis";
 
   userConfig = {
+    cachix.enable = true;
     octet.enable = false;
     paste.enable = true;
     pi.enable = true;
