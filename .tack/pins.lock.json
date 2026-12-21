@@ -95,10 +95,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "0514d242fe44cc40c30fc344e2084b05e8ec04fc",
-    "narHash": "sha256-kH3yOaAsoMD9OuveGpuv0q1bkbr73Rfu18eJtKN04ws=",
-    "lastModified": 1797827212,
-    "public": true
+    "rev": "f740d716ab38d02dad1859acb6651581acf1b861",
+    "narHash": "sha256-6ftYdHFzzwbOXtFf+W6SkzoKixMfJo7+ReRvgvuC1Ao=",
+    "lastModified": 1797889543
   },
   "mattpocock-skills": {
     "type": "github",
@@ -202,9 +201,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3562.tar.gz",
-    "narHash": "sha256-jMAPtsTfQC9SxTPfK0KGCq3mlYGptJo6WGKCKP+RVLA=",
-    "lastModified": 1797831977
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3640.tar.gz",
+    "narHash": "sha256-+T9bbUBbdv4bfNhdy2KH/9TGBFhmQWr4OnleQezXz4M=",
+    "lastModified": 1797887632
   },
   "system-manager": {
     "type": "github",
@@ -219,22 +218,17 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "9c920dc8906f9601065ee43f28672a4c16635b70",
-    "narHash": "sha256-U/CPLXRS5vsNLKGJz1OxwtF5lL1FtoL8Z7S4/agvSRU=",
-    "lastModified": 1797781091,
-    "public": true
+    "rev": "1b6636b17927411eb72786824c9af72eccc380fc",
+    "narHash": "sha256-t7rEsteYsjubqro0/5aRFT97Ny4NQu4LDlp8VP88oLs=",
+    "lastModified": 1797867960
   },
   "wshobson-agents": {
     "type": "github",
     "owner": "wshobson",
     "repo": "agents",
-    "rev": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
-    "narHash": "sha256-gva8Zc1N6qYBo73RaIx7JVMYnUEW6ogxVYCEfrWf+og=",
-    "lastModified": 1797269686,
-    "archive": {
-      "hash": "sha256-PmZZnVFyeNHhtfW2Nipl8SZm+0Uz30nkeuQTODGIDYo=",
-      "outHash": "sha256-oQiu/e9mAVBuyT4PJa5bgiTW6fkQBiQmhlyhGQ34xp8="
-    },
-    "public": true
+    "rev": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97",
+    "narHash": "sha256-EWZjwOzvrqdAjBlZ8dYTEzs+Dn0uDTMPzKzJVA199Qw=",
+    "lastModified": 1797885728,
+    "archive": null
   }
 }
