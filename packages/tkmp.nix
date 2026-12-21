@@ -6,13 +6,13 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "tkmp";
-  version = "0-unstable-2026-10-30";
+  version = "0.1.0";
 
   src = fetchFromGitHub {
     owner = "tfcace";
     repo = "tkmp";
-    rev = "1c7cb9942da839f3b06de320429b45345989a5a5";
-    hash = "sha256-KQOg/4tJ9iynXCGnwNbZuIhqpkcfUonjgoxtRtpi/aw=";
+    rev = "6a810557c8d5f2721c2b50e7d1b020bbd0b54d13";
+    hash = "sha256-upk2S5JIgC7jbvsDl6Dp4xLH29TVepxrZYvycuLR+Cs=";
   };
 
   cargoHash = "sha256-kpLz9KOYtVp9flgL7aUnyQYGTe1LUorG1HYgFt0d1Jc=";

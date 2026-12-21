@@ -23,16 +23,16 @@
 in
   rustPlatform.buildRustPackage {
     pname = "mddog";
-    version = "1.16.0";
+    version = "1.18.0";
 
     src = fetchFromGitHub {
       owner = "qu8n";
       repo = "mddog";
-      rev = "e7c5437cefc9f1eec8b8595453b6cd6fd8142f4d";
-      hash = "sha256-GX0661YB6QL7d/3xiHzGUBfX5+nYj5BR93n5T7r3aI8=";
+      rev = "16766d5888689aada0af039e4ede42a348e984e2";
+      hash = "sha256-sO35b0jO2yCRTvCVZUceLqby+F29ArqFt5uUft0BKic=";
     };
 
-    cargoHash = "sha256-GEocd76hGna4YdyaUNgnBvT6Aq4sGA8v9Pfjz1PJcNo=";
+    cargoHash = "sha256-pSt59+ZdZiR7yHDRCHRQnZKa5/YD9VmnIvfu3SbMbjc=";
 
     nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [makeWrapper];
 
