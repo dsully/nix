@@ -28,8 +28,8 @@ in
     src = fetchFromGitHub {
       owner = "qu8n";
       repo = "mddog";
-      rev = "5a3121ae528e7ed6e76a26f6e48af56bab71d8cd";
-      hash = "sha256-1Ao0W3S/ao+SSIVRzNq2fN66Yhu4uMikLGyBXREc3yE=";
+      rev = "a68c648df28ee3dd9dcc7d3656f2764b63bdae58";
+      hash = "sha256-udFirTwCqG5IY7sqr9dBoFXeuJ4w9iBd8l+GZyyBncw=";
     };
 
     cargoHash = "sha256-0JAyoZPju8ML3yhFw1O7+XCYa8X+Y9kg0RvelsJC+QQ=";

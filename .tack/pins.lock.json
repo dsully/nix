@@ -78,9 +78,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
-    "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
-    "lastModified": 1797815796,
+    "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
+    "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
+    "lastModified": 1797947730,
     "public": true
   },
   "improve": {
@@ -95,9 +95,10 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "f740d716ab38d02dad1859acb6651581acf1b861",
-    "narHash": "sha256-6ftYdHFzzwbOXtFf+W6SkzoKixMfJo7+ReRvgvuC1Ao=",
-    "lastModified": 1797889543
+    "rev": "e74d995463b46319bf3099c232e768a1316e562c",
+    "narHash": "sha256-GfnyDbRNTTvoq4JnLSy+d3jRMTDyklHALmmctLYRoto=",
+    "lastModified": 1797914558,
+    "public": true
   },
   "mattpocock-skills": {
     "type": "github",
@@ -201,9 +202,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3640.tar.gz",
-    "narHash": "sha256-+T9bbUBbdv4bfNhdy2KH/9TGBFhmQWr4OnleQezXz4M=",
-    "lastModified": 1797887632
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3648.tar.gz",
+    "narHash": "sha256-rOCUojpmdxzOQWJk3tOws6CJMI1DrTiEDQCiZ776ZBU=",
+    "lastModified": 1797956954
   },
   "system-manager": {
     "type": "github",
@@ -226,9 +227,13 @@
     "type": "github",
     "owner": "wshobson",
     "repo": "agents",
-    "rev": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97",
-    "narHash": "sha256-EWZjwOzvrqdAjBlZ8dYTEzs+Dn0uDTMPzKzJVA199Qw=",
-    "lastModified": 1797885728,
-    "archive": null
+    "rev": "ff6f98527df6232608e6915b089f762b289b39d1",
+    "narHash": "sha256-S2ay9nCyZBbLvEAvt+ovvzjHslOzfuFyNRVk5tj4NQA=",
+    "lastModified": 1797956002,
+    "archive": {
+      "hash": "sha256-whDRYkAdGEe4PvIZOxOjJGH66Miyw5K9N1is9J2vYJw=",
+      "outHash": "sha256-kwS4nV9fw7gjWBbxMoOno+ry6izEyMupTnWM71HniX0="
+    },
+    "public": true
   }
 }
