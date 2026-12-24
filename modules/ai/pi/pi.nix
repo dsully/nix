@@ -434,6 +434,10 @@ in
                 pkg = "@cortexkit/pi-magic-context";
                 patch = ./pi-magic-context-status-active-tool-defs.patch;
               }
+              {
+                pkg = "@cortexkit/pi-magic-context";
+                patch = ./pi-magic-context-embedding-worker-bun.patch;
+              }
             ];
             # pi writes settings.json itself (model, theme, `pi install`); Nix values win on each switch.
             mutableSettings = true;

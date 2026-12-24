@@ -1,0 +1,11 @@
+--- a/dist/index-nhrkyf0s.js
++++ b/dist/index-nhrkyf0s.js
+@@ -259,6 +259,8 @@
+         ORT_DISABLE_TELEMETRY: "1",
+         ...process.versions.bun ? { BUN_BE_BUN: "1" } : {}
+       },
++      // Pi-Bolt's trimmed binary has no SharedArrayBuffer under BUN_BE_BUN.
++      ...compiledBun ? { execPath: Bun.which("bun") ?? process.execPath } : {},
+       execArgv: [],
+       serialization: "json",
+       ...{ windowsHide: true },
