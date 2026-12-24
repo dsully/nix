@@ -20,6 +20,7 @@ _xcode config:
     @xcodebuild build -scheme {{quote(scheme)}} -configuration {{quote(config)}} \
         -destination "platform=macOS,arch=$(uname -m),variant=macos" \
         -derivedDataPath .build/xcode -skipPackageUpdates \
+        CLANG_ENABLE_CODE_COVERAGE=NO CLANG_COVERAGE_MAPPING=NO \
         {{if path_exists(justfile_directory() / "Package.resolved") == "true" { "-onlyUsePackageVersionsFromResolvedFile" } else { "" } }} \
         {{xcode_flags}} \
         CLANG_ENABLE_COMPILE_CACHE=YES SWIFT_ENABLE_COMPILE_CACHE=YES \

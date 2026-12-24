@@ -478,6 +478,17 @@ in
                 "+tool_search"
               ];
 
+              enabledModels = [
+                "anthropic/claude-opus-5-6"
+                "anthropic/claude-sonnet-5-6"
+                "anthropic/claude-haiku-5-5"
+                "anthropic/claude-fable-5-2"
+                "openai-codex/gpt-6.3-astra"
+                "openai-codex/gpt-6.1-terra"
+                "openai-codex/gpt-6.2-sol"
+                "openai-codex/gpt-6-luna"
+              ];
+
               enableInstallTelemetry = false;
               enableSkillCommands = false;
 

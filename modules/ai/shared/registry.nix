@@ -136,25 +136,25 @@
 
   models = {
     large-high = {
-      model = "claude-opus-5-5";
+      model = "claude-opus-5-6";
       provider = "anthropic";
       max_tokens = 1000000;
       reasoning_effort = "high";
     };
     large = {
-      model = "claude-opus-5-5";
+      model = "claude-opus-5-6";
       provider = "anthropic";
       max_tokens = 1000000;
       reasoning_effort = "medium";
     };
     medium = {
-      model = "claude-sonnet-5-5";
+      model = "claude-sonnet-5-6";
       provider = "anthropic";
       max_tokens = 200000;
       reasoning_effort = "medium";
     };
     small = {
-      model = "claude-haiku-4-5-20251001";
+      model = "claude-haiku-4-5";
       provider = "anthropic";
       max_tokens = 200000;
       reasoning_effort = "low";
