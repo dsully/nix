@@ -6,11 +6,11 @@
   packages = {
     aarch64-darwin = {
       suffix = "darwin-arm64";
-      hash = "sha256-izQBJWeXmZgAF7dNmmXmPQVz8Q0gLPNnpmfw2hx/9MA=";
+      hash = "sha256-z6te6a1mml1nAbvK/jv6ZPIPtyM0H4TT0ipzypmijR4=";
     };
     x86_64-linux = {
       suffix = "linux-x64";
-      hash = "sha256-NpWUjBfRCjZuT+TMiCdgA7Hpdt4xrc7AGsr51xDFgkM=";
+      hash = "sha256-6cqDOYdCyBqX9/wGR0frdox36LOpaBJy11CGniR2Wq0=";
     };
   };
   source =
@@ -19,7 +19,7 @@
 in
   pkgs.stdenv.mkDerivation rec {
     pname = "pi-bolt";
-    version = "1.6.0";
+    version = "1.7.1";
 
     src = pkgs.fetchurl {
       url = "https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v${version}/${pname}-${source.suffix}.tar.xz";
