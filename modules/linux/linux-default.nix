@@ -34,6 +34,30 @@ mkSystemModule {
       replaceExisting = true;
     };
 
+    systemd = {
+      services.nh-clean = {
+        description = "Delete old Nix generations and collect garbage";
+        startAt = "weekly";
+        restartIfChanged = false;
+        path = [config.nix.package];
+        # A symlinked /etc/nix is a leftover from older system-manager releases;
+        # nix.conf then lives in a store path that only old generations keep alive.
+        unitConfig.ConditionPathIsSymbolicLink = "!/etc/nix";
+        serviceConfig = {
+          Type = "oneshot";
+          Nice = 19;
+          IOSchedulingClass = "idle";
+          ExecStart = [
+            # `nh clean all` does not look inside system-manager-profiles.
+            "${lib.getExe pkgs.nh} clean profile /nix/var/nix/profiles/system-manager-profiles/system-manager --no-gc"
+            "${lib.getExe pkgs.nh} clean all --keep-one --cross-filesystems"
+          ];
+        };
+      };
+
+      timers.nh-clean.timerConfig.Persistent = true;
+    };
+
     # Enabling the vendored NixOS security.sudo module replaces the host's
     # /etc/sudoers (adapter sets replaceExisting). The generated file still ends
     # with `@includedir /etc/sudoers.d`, so the existing per-host drop-ins keep

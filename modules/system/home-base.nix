@@ -82,10 +82,6 @@ in
         nh = {
           enable = true;
 
-          # On darwin, nix-darwin's programs.nh runs `nh clean all` as root instead.
-          clean = {
-            enable = pkgs.stdenv.hostPlatform.isLinux;
-          };
 
           flake = lib.mkDefault "${config.xdg.configHome}/nix";
         };
@@ -102,10 +98,6 @@ in
         nix-index-database.comma.enable = false;
       };
 
-      # nh shells out to `nix`, which isn't on the systemd user PATH.
-      systemd.user.services.nh-clean = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-        Service.Environment = ["PATH=/run/system-manager/sw/bin:${homeDir}/.nix-profile/bin:/usr/bin:/bin"];
-      };
 
       targets.darwin.linkApps.enable = false;
       xdg = {
