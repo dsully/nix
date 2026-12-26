@@ -9,8 +9,8 @@
   port = 7337;
 
   # Tailscale addresses, because Tailscale names don't resolve on the server.
-  # Print a host's `id` there with `syncinator id`.
-  hosts = {
+  # Print a host's `id` there with `syncinator id`. A host without one is left out.
+  hosts = lib.filterAttrs (_: host: host.id != "") {
     jarvis = {
       address = "100.89.240.74";
       id = "948138473c5ea3c6192954f7aa2a33193d2e687b928a01e54ad973b8a6a9e0c7";
@@ -72,7 +72,7 @@ in
     home = lib.mkMerge [
       {home.packages = [my.pkgs.syncinator];}
 
-      (lib.mkIf (lib.all (host: host.id != "") (lib.attrValues hosts)) (lib.mkMerge [
+      (lib.mkIf (hosts ? ${name}) (lib.mkMerge [
         {xdg.configFile."syncinator/config.toml".source = configFile;}
 
         (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
