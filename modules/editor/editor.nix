@@ -29,7 +29,6 @@ in
             fish-lsp
             gofumpt
             gopls
-            harper
             jinja-lsp
             just-lsp
             mbake
