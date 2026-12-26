@@ -18,4 +18,14 @@
   (_: prev:
     prev.lib.genAttrs ["cargo-clone" "samply" "syswatch" "ttl"] (name:
       prev.${name}.overrideAttrs {dontCargoUseSystemLibs = true;}))
+
+  # rea's build scripts need stripTypeScriptTypes' transform mode, which Node 26 removed.
+  (final: prev: {rea = prev.rea.override {nodejs = final.nodejs_24;};})
+
+  # Cargo 1.100 nests OUT_DIR one level deeper, so build.rs writes assets inside the release directory.
+  (_: prev: {
+    git-ignore = prev.git-ignore.overrideAttrs (old: {
+      postInstall = prev.lib.replaceStrings ["$releaseDir/../assets"] ["$releaseDir/assets"] old.postInstall;
+    });
+  })
 ]

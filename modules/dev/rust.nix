@@ -42,7 +42,6 @@ in
           cargo-run-bin
           cargo-shear
           cargo-sort
-          cargo-sweep
           cargo-tarpaulin
           cargo-udeps
           cargo-unused-features
