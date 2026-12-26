@@ -85,13 +85,17 @@ mkSystemModule {
           # Passwordless `nh clean` for `just gc`. SETENV lets
           # sudo --preserve-env=HOME through so nh finds the home-manager
           # profile; nix is on secure_path below. Keep the args in sync with
-          # NH_CLEAN_ARGS in the Justfile.
+          # the `gc` recipe and NH_CLEAN_ARGS in the Justfile.
           {
             users = [config.system.userName];
             runAs = "root";
             commands = [
               {
-                command = "/nix/store/*/bin/nh clean all --no-gcroots --no-direnv --optimise --keep-one --cross-filesystems";
+                command = "/nix/store/*/bin/nh clean profile /nix/var/nix/profiles/system-manager-profiles/system-manager --no-gc";
+                options = ["NOPASSWD" "SETENV"];
+              }
+              {
+                command = "/nix/store/*/bin/nh clean all --optimise --keep-one --cross-filesystems";
                 options = ["NOPASSWD" "SETENV"];
               }
             ];

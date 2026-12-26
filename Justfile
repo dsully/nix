@@ -134,7 +134,20 @@ alias clean := gc
 [group('nix')]
 [linux]
 gc:
-    @sudo --preserve-env=HOME "$(realpath {{ USER_HOME }}/.local/state/nix/profile/bin/nh)" {{ NH_CLEAN_ARGS }}
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    if [ -L /etc/nix ]; then
+        echo "/etc/nix is a stale system-manager symlink; cleaning could delete nix.conf." >&2
+        echo "Fix: sudo rm /etc/nix /etc/.system-manager-static && just system" >&2
+        exit 1
+    fi
+
+    nh=$(realpath "{{ USER_HOME }}/.local/state/nix/profile/bin/nh")
+
+    # `nh clean all` does not look inside system-manager-profiles.
+    sudo --preserve-env=HOME "$nh" clean profile /nix/var/nix/profiles/system-manager-profiles/system-manager --no-gc
+    sudo --preserve-env=HOME "$nh" {{ NH_CLEAN_ARGS }}
 
 [group('nix')]
 [macos]
