@@ -78,9 +78,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "46141248e1f027240150fe3c140c25ec66523efa",
-    "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
-    "lastModified": 1798081427,
+    "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
+    "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
+    "lastModified": 1798249372,
     "public": true
   },
   "improve": {
@@ -95,9 +95,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "a83a6b434d3ab1083723be6a6da99790f0fcf6bd",
-    "narHash": "sha256-3A6wskfuXU1Dugv+0Gszlv8JIgfxgqEwDyc6IuLw0X8=",
-    "lastModified": 1798245302,
+    "rev": "45e671b5e57bf058ad326399fb0d4ce017494d03",
+    "narHash": "sha256-Kkm+fvNEN2YD9tlV47km9i1/Z8gh3kL16UU4VViWo8A=",
+    "lastModified": 1798278433,
     "public": true
   },
   "mattpocock-skills": {
@@ -203,9 +203,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3872.tar.gz",
-    "narHash": "sha256-t7dBQDHc7VVcLy7kbaqUVOa16YQiXUKhCDeqzZ86IfE=",
-    "lastModified": 1798241113
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3905.tar.gz",
+    "narHash": "sha256-O0siSt1nnQgUnIa2/jnMSwPJMM4a1PsCpTMqIA9u3MA=",
+    "lastModified": 1798264833
   },
   "system-manager": {
     "type": "github",
