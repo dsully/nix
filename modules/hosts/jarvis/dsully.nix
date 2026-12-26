@@ -85,7 +85,7 @@
     };
 
     pi-coding-agent = {
-      excludeExtensions = ["bash-guard"];
+      excludeExtensions = ["bash-guard" "todo"];
 
       settings.packages = [
         "npm:@gotgenes/pi-anthropic-auth"

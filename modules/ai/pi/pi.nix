@@ -450,16 +450,26 @@ in
               {
                 pkg = "@cortexkit/pi-magic-context";
                 patch = ./pi-magic-context-embedding-worker-bun.patch;
+                distFileContaining = "BUN_BE_BUN";
               }
             ];
+
             # pi writes settings.json itself (model, theme, `pi install`); Nix values win on each switch.
             mutableSettings = true;
 
             magicContext = {
+              allow_home_project = lib.mkDefault true;
+
+              dreamer = {
+                disable = lib.mkDefault false;
+                pi.model = lib.mkDefault "${ai.models.medium.provider}/${ai.models.medium.model}";
+              };
+
               # Keep the 1M window as headroom, but reduce as if it were ~150K; cache reads scale with context size.
               execute_threshold_tokens.${ai.models.large.model} = lib.mkDefault 150000;
 
-              historian.pi.model = lib.mkDefault "${ai.models.small.provider}/${ai.models.small.model}";
+              historian.pi.model = lib.mkDefault "${ai.models.medium.provider}/${ai.models.medium.model}";
+              todowrite.enabled = lib.mkDefault true;
             };
 
             # pi has no output styles; append the shared default's body, minus its Claude Code frontmatter.
