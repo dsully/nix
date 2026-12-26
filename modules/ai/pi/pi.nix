@@ -170,6 +170,11 @@ in
               type = lib.types.path;
               description = "Patch applied with -p1 from the package root.";
             };
+            distFileContaining = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = null;
+              description = "Apply the patch to the one dist/*.js file containing this string, ignoring the patch's file name. For bundles whose chunk names carry a content hash.";
+            };
           };
         });
         default = [];
@@ -304,11 +309,19 @@ in
               ${lib.concatMapStrings ({
                   pkg,
                   patch,
+                  distFileContaining,
                 }: ''
                   _d="${piPath}/npm/node_modules/${pkg}"
-                  if [ -d "$_d" ] && ! $_patch -d "$_d" -p1 -R -s -f --dry-run < ${patch} >/dev/null 2>&1; then
-                    if ! run $_patch -d "$_d" -p1 -N -s --no-backup-if-mismatch -r - < ${patch}; then
-                      echo "piPatchExtensions: ${baseNameOf patch} did not apply to $_d"
+                  if [ -d "$_d" ]; then
+                    _target=()
+                    ${lib.optionalString (distFileContaining != null) ''
+                    _target=("$(cd "$_d" && grep -lF -- ${lib.escapeShellArg distFileContaining} dist/*.js || true)")
+                  ''}
+                    # -f: a missing target must fail instead of prompting on the terminal.
+                    if ! $_patch -d "$_d" -p1 -R -s -f --dry-run "''${_target[@]}" < ${patch} >/dev/null 2>&1; then
+                      if ! run $_patch -d "$_d" -p1 -N -s -f --no-backup-if-mismatch -r - "''${_target[@]}" < ${patch}; then
+                        echo "piPatchExtensions: ${baseNameOf patch} did not apply to $_d"
+                      fi
                     fi
                   fi
                 '')
