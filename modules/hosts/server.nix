@@ -9,6 +9,7 @@ mkSystemManagerHost {
     pi.enable = true;
     rex.enable = true;
     rumdl.enable = true;
+    syncinator.enable = true;
     unifi.enable = true;
   };
 

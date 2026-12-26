@@ -1,0 +1,120 @@
+{
+  config,
+  lib,
+  mkUserModule,
+  my,
+  pkgs,
+  ...
+}: let
+  port = 7337;
+
+  # Tailscale addresses, because Tailscale names don't resolve on the server.
+  # Print a host's `id` there with `syncinator id`.
+  hosts = {
+    jarvis = {
+      address = "100.89.240.74";
+      id = "948138473c5ea3c6192954f7aa2a33193d2e687b928a01e54ad973b8a6a9e0c7";
+    };
+    server = {
+      address = "100.64.249.64";
+      id = "2e6f1eafa7aecb04fcd77136c53b07d3b32022bf4c75e3c103f638cf05786f68";
+    };
+    zap = {
+      address = "100.127.204.51";
+      id = "";
+    };
+  };
+
+  ignore = [
+    "decompiled/"
+    ".worktree/"
+    ".worktrees/"
+    ".DS_Store"
+    "*.sync-conflict-*"
+    ".stfolder/"
+    ".stversions/"
+    ".stignore"
+    ".stglobalignore"
+  ];
+
+  paths.test = {
+    path = "~/syncinator-test";
+    modes = lib.genAttrs (lib.attrNames hosts) (_: "both");
+  };
+
+  name = config.system.hostName;
+  ownPaths = lib.filterAttrs (_: path: path.modes ? ${name}) paths;
+  peersOf = path: lib.remove name (lib.attrNames path.modes);
+
+  configFile = (pkgs.formats.toml {}).generate "syncinator-config" {
+    inherit name ignore;
+
+    peers = lib.mapAttrs (_: host: {
+      inherit (host) id;
+      address = "${host.address}:${toString port}";
+    }) (lib.getAttrs (lib.unique (lib.concatMap peersOf (lib.attrValues ownPaths))) hosts);
+
+    paths =
+      lib.mapAttrs (_: path: {
+        inherit (path) path;
+        mode = path.modes.${name};
+        peers = peersOf path;
+      })
+      ownPaths;
+  };
+
+  exe = lib.getExe my.pkgs.syncinator;
+in
+  mkUserModule {
+    name = "syncinator";
+    default = false;
+
+    home = lib.mkMerge [
+      {home.packages = [my.pkgs.syncinator];}
+
+      (lib.mkIf (lib.all (host: host.id != "") (lib.attrValues hosts)) (lib.mkMerge [
+        {xdg.configFile."syncinator/config.toml".source = configFile;}
+
+        (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+          launchd.agents.syncinator = {
+            enable = true;
+            config = {
+              Label = "localhost.syncinator";
+              ProgramArguments = [exe "run"];
+
+              EnvironmentVariables = {
+                PATH = "${lib.makeBinPath [pkgs.git]}:/usr/bin:/bin";
+                # Restarts the daemon when only the config changes.
+                CONFIG = "${configFile}";
+              };
+
+              KeepAlive = true;
+              RunAtLoad = true;
+              StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/syncinator.log";
+            };
+            domain = lib.mkDefault "gui";
+          };
+        })
+
+        (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+          systemd.user.services.syncinator = {
+            Unit = {
+              Description = "Keep folders the same on several hosts";
+              StartLimitIntervalSec = 0;
+              X-Restart-Triggers = ["${configFile}"];
+            };
+
+            Service = {
+              ExecStart = "${exe} run";
+              Environment = ["PATH=${lib.makeBinPath [pkgs.git]}"];
+              Restart = "always";
+              RestartSec = 5;
+              Nice = 10;
+            };
+
+            Install.WantedBy = ["default.target"];
+          };
+        })
+      ]))
+    ];
+  }

@@ -4,6 +4,7 @@ mkSystemManagerHost {
 
   userConfig = {
     copypaste.enable = true;
+    syncinator.enable = true;
 
     ai.enable = false;
   };

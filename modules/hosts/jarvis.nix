@@ -11,6 +11,7 @@ mkDarwinHost {
     rex.enable = true;
     rumdl.enable = true;
     ssh.opnixKey.enable = true;
+    syncinator.enable = true;
     unifi.enable = true;
     xdg-open-svc.enable = true;
   };
