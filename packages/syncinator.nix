@@ -1,14 +1,14 @@
 {rustPlatform, ...}:
 rustPlatform.buildRustPackage {
   pname = "syncinator";
-  version = "0.0.1";
+  version = "0.0.2";
 
   src = fetchGit {
     url = "git+ssh://git@github.com/dsully/syncinator";
-    rev = "d07a7e4b2602c08d51461cb76f9528e86da9001b";
+    rev = "4042463909b36cb2ef744a8ba79b5c631e70f605";
   };
 
-  cargoHash = "sha256-y6gvw16pL+Qvike38DZM99vFF6yett+cEdwASMQoGjk=";
+  cargoHash = "sha256-c8jm3uHjj23nii2wXW32J3OWye74SJ7i4OpdtRqW3j8=";
 
   # nixpkgs' cargo-setup-hook sets this, which overrides rusqlite's `bundled` feature.
   preBuild = "unset LIBSQLITE3_SYS_USE_PKG_CONFIG";
