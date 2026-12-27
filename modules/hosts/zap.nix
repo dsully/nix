@@ -17,6 +17,7 @@ mkSystemManagerHost {
     just.enable = true;
     lla.enable = true;
     pager.enable = true;
+    rex.enable = true;
     ripgrep.enable = true;
     ssh.enable = true;
     syncinator.enable = true;
@@ -28,7 +29,14 @@ mkSystemManagerHost {
   extraModules = [./zap/system.nix];
 
   extraHomeModules = [
-    # The fish `rm` wrapper deletes permanently when `rip` is missing.
-    ({pkgs, ...}: {home.packages = [pkgs.rip2];})
+    ./server/rex.nix
+    ({pkgs, ...}: {
+      home.packages = with pkgs; [
+        deadnix
+        # The fish `rm` wrapper deletes permanently when `rip` is missing.
+        rip2
+        statix
+      ];
+    })
   ];
 }

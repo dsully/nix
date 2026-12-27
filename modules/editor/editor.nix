@@ -20,6 +20,9 @@ in
           fi
         '';
 
+        # Live-symlinked so Neovim's `zg` can add words without a rebuild.
+        file.".typos.toml".source = config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.dir}/typos/typos.toml";
+
         packages = with pkgs;
           [
             commitlint-rs
@@ -47,6 +50,7 @@ in
             ts_query_ls
             ty
             typescript
+            typos
             typos-lsp
             vimdoc-language-server
             yaml-language-server

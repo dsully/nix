@@ -1,6 +1,5 @@
 {
   mkUserModule,
-  config,
   my,
   pkgs,
   ...
@@ -10,11 +9,6 @@ mkUserModule {
 
   home = {
     home = {
-      file = {
-        # Live-symlinked so Neovim's `zg` can add words without a rebuild.
-        ".typos.toml".source = config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.dir}/typos/typos.toml";
-      };
-
       packages = with pkgs;
         [
           ast-grep
@@ -25,7 +19,6 @@ mkUserModule {
           resvg
           scc
           sqlite
-          typos
           xq-xml
         ]
         ++ (with my.pkgs; [
