@@ -30,9 +30,10 @@ mkSystemManagerHost {
 
   extraHomeModules = [
     ./server/rex.nix
-    ({pkgs, ...}: {
-      home.packages = with pkgs; [
+    ({my, ...}: {
+      home.packages = with my.pkgs; [
         deadnix
+        nix-package-updater
         # The fish `rm` wrapper deletes permanently when `rip` is missing.
         rip2
         statix
