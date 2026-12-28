@@ -97,7 +97,8 @@
       trustedDependencies = config.programs.pi-coding-agent.npmTrustedDependencies;
     });
 
-  magnitudeEnabled = lib.elem config.system.hostName ["server" "jarvis"];
+  magnitudeEnabled = config.system.hostName == "server";
+
   piExtensions =
     lib.filterAttrs (
       name: type:
@@ -496,7 +497,7 @@ in
 
               defaultModel = ai.models.large.model;
               defaultProvider = ai.models.large.provider;
-              defaultThinkingLevel = ai.models.large.reasoning_effort;
+              defaultThinkingLevel = ai.models.large-high.reasoning_effort;
               defaultTools = [
                 "+codemode"
                 "+grep"
