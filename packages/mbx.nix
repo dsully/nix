@@ -16,11 +16,11 @@ rustPlatform.buildRustPackage rec {
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mr-boxington";
-    rev = "f7584a2da5b5da547f71292d0bb29f6d88bd495d";
-    hash = "sha256-OZt1JQ7eRSCrKOZormGRYagDYR2CSvOams7x/7D8I0w=";
+    rev = "fe7a5e154aff11cb23e4a2c928609c8f334d5f3a";
+    hash = "sha256-8HO51qQmfwtL6OPr+Hum3BUo9DiNuxzo2ouiJ0O+C0g=";
   };
 
-  cargoHash = "sha256-vxIF9J2oUyNXrbfcyY+JbK9YJW1Somuczw51cJFbP54=";
+  cargoHash = "sha256-HmCxi0Qth4YWVWKePw0iFHsbS99pSftIVg9fG6e5ZvQ=";
   cargoBuildFlags = ["--package" pname];
   doCheck = false;
 

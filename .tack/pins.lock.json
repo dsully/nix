@@ -104,12 +104,12 @@
     "type": "github",
     "owner": "mattpocock",
     "repo": "skills",
-    "rev": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
-    "narHash": "sha256-eypp4zpMWzfbE2vC3VZoNG/eOM4QcpPye50PMTPE6L4=",
-    "lastModified": 1798407219,
+    "rev": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "narHash": "sha256-pMzH5b/Cli220SwAfGRBClUT2EsShgoivC1O+0XPbrA=",
+    "lastModified": 1798474392,
     "archive": {
-      "hash": "sha256-gaAdtiaVouDf6BhFhmUWT/bOZx63ZgGGHbkIybJmO/M=",
-      "outHash": "sha256-if0zLyuJa6uI508MRI9uPCEmezTjsWNiH8zj4lJ9QDA="
+      "hash": "sha256-UnjZZefQfTdB5CTKWfqlmTUsaz3asF4OQaK8X6QNsZI=",
+      "outHash": "sha256-j1gdvsyt5huZAy6W1zUiyMAxN+Eg7EcOE4ScTnKfNU4="
     },
     "public": true
   },
