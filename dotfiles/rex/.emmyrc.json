@@ -3,6 +3,6 @@
     "version": "LuaJIT"
   },
   "workspace": {
-    "library": ["$XDG_DATA_HOME/rex/types"]
+    "library": ["../../modules/dev/rex/types"]
   }
 }
