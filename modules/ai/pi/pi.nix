@@ -32,28 +32,15 @@
       source = "npm:@dietrichgebert/ponytail";
       skills = [];
     }
-    # "npm:@ff-labs/pi-fff"
-    # Installed but loads nothing: its 11 UI tools cost ~3k prompt tokens every turn.
-    # Enable per repo with the `pi-computer-use` fish function, which adds an
-    # autoload=false delta to <repo>/.pi/settings.json that reuses this install.
-    {
-      source = "npm:@injaneity/pi-computer-use";
-      extensions = [];
-    }
-    # "npm:pi-agent-browser-native"
     # Its tools stay inactive until `/autoresearch <goal>`; `/autoresearch off` removes them.
     "npm:pi-autoresearch"
-    "npm:pi-away"
     "npm:pi-better-rewind-redo"
-    "npm:pi-context-view"
+    # "npm:pi-context-view"
     "npm:pi-hashline-edit-pro-lean"
-    "npm:pi-heads-up"
-    # "npm:@pi-kaush/pi-browser"
     "npm:@cortexkit/pi-magic-context"
     # "npm:pi-observational-memory"
     # Snapshots per turn: hashline replace/insert carry no path, so edit/write-hooked checkpointers miss them.
     "npm:pi-rewind-hook"
-    "npm:@ssk_dev/pi-docs-slim"
     # The subagents engine, loaded by the facade in extensions/subagents and pinned to the version it was adapted against.
     {
       source = "npm:@tintinweb/pi-subagents@0.26.2";
