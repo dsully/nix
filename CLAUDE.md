@@ -93,5 +93,5 @@ Every `mkUserModule` is on by default; host-specific ones declare `default = fal
 
 - Nix files are 2-space indent, formatted by **alejandra**, dead-code-checked by **deadnix**, linted by **statix**. CI (`formatter.nix` check, Linux-only) fails on any unformatted file.
 - New packages: prefer `rustPlatform.buildRustPackage` with a pinned `fetchFromGitHub` `rev`/`hash` + `cargoHash`, `doCheck = false`, and a `meta` block with `mainProgram`. Scaffold with `just init-from-url`. Most existing packages follow this exact shape.
-- `scripts/check_upstream_packages.py` (entry point `check-upstream-packages`, Python 3.14, managed by `uv`/`pyproject.toml`) checks whether pinned package versions are behind upstream.
+- `scripts/check_upstream_packages.py` (entry point `check-upstream-packages`, Python 3.15, managed by `uv`/`pyproject.toml`) checks whether pinned package versions are behind upstream.
 - Bootstrap a new machine with `scripts/bootstrap.sh --host <name>`.

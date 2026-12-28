@@ -37,7 +37,7 @@ end
 
 function M.cwd_of(block_id)
     local ok, r = pcall(rex.block.call, M.TERMINAL, "pwd", { block_id = block_id })
-    local url = ok and r and (r.pwd or r.url)
+    local url = ok and r and r.pwd
 
     return type(url) == "string" and url:gsub("^file://[^/]*", "") or nil
 end

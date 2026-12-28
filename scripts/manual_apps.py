@@ -39,7 +39,7 @@ class BrewInventory:
                     apps.add(Path(artifact["target"]).resolve())
 
                 for stanza in artifact.get("uninstall", []):
-                    pkgutil = stanza.get("pkgutil", []) if isinstance(stanza, dict) else []
+                    pkgutil: str | list[str] = stanza.get("pkgutil", []) if isinstance(stanza, dict) else []
 
                     for pattern in [pkgutil] if isinstance(pkgutil, str) else pkgutil:
                         apps.update(BrewInventory.pkg_apps(pattern))
@@ -74,7 +74,9 @@ class App:
 
         try:
             with plist.open("rb") as handle:
-                return plistlib.load(handle)
+                info: dict[str, object] = plistlib.load(handle)
+                return info
+
         except OSError, plistlib.InvalidFileException:
             return {}
 
@@ -119,6 +121,7 @@ class App:
 
 def main() -> None:
     """Print apps in /Applications that no package manager owns."""
+
     brew = BrewInventory.load()
     manual = [app for app in App.discover(APPLICATIONS) if app.source(brew) is None]
 

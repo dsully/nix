@@ -6,14 +6,10 @@
 
 local TERMINAL = "com.superlogical.terminal"
 local HOME = os.getenv("HOME")
-local ARGS = assert(rex.args)
-
-local function call(method, args)
-    return assert(rex.call(method, args))
-end
+local ARGS = rex.args
 
 -- Session methods fail with "not attached" on sessions other than the one rex do targets.
-call("session.attach_all", { event_scope = "session" })
+assert(rex.call("session.attach_all", { event_scope = "session" }))
 
 local function say(msg)
     io.stderr:write("rex-nvim: " .. msg .. "\n")
@@ -38,7 +34,7 @@ end
 local function project_session(file, exclude)
     local best, best_dir = nil, "" ---@type string?, string
 
-    for _, s in ipairs(call("session.list").sessions) do
+    for _, s in ipairs(assert(rex.call("session.list")).sessions or {}) do
         if s.session_id ~= exclude then
             for _, b in ipairs((rex.call("session.list_blocks", { session_id = s.session_id }) or {}).blocks or {}) do
                 if b.flavor:find(TERMINAL, 1, true) == 1 then
@@ -63,14 +59,14 @@ local function open_tab(sid, dir, f)
         rex.layout.block({ flavor = TERMINAL .. ".shell", label = name(f[1]), options = { command = cmd, cwd = dir } })
 
     if sid then
-        call("session.new_window", { session_id = sid, layout = layout, window_label = name(f[1]) })
+        assert(rex.call("session.new_window", { session_id = sid, layout = layout, window_label = name(f[1]) }))
         return sid
     end
 
-    return call(
-        "session.create",
-        { label = "files", initial_windows = { { layout = layout, window_label = name(f[1]) } } }
-    ).session_id
+    return assert(rex.call("session.create", {
+        label = "files",
+        initial_windows = { { layout = layout, window_label = name(f[1]) } },
+    })).session_id
 end
 
 ---@return string session_id
@@ -81,7 +77,7 @@ local function route(f)
 
     local files_sid
 
-    for _, s in ipairs(call("session.list").sessions) do
+    for _, s in ipairs(assert(rex.call("session.list")).sessions or {}) do
         if s.label == "files" then
             files_sid = s.session_id
         end
@@ -97,7 +93,7 @@ local function route(f)
 end
 
 local function app_connected()
-    for _, c in ipairs(call("client.list").clients) do
+    for _, c in ipairs(assert(rex.call("client.list")).clients or {}) do
         if c.info.kind == "app" and c.connection_state == "connected" then
             return true
         end
@@ -107,7 +103,7 @@ end
 local shown, failed ---@type string?, boolean?
 
 for _, p in ipairs(ARGS.focus or {}) do
-    pcall(rex.call, "session.focus_block", { session_id = p[1], block_id = p[2] })
+    rex.call("session.focus_block", { session_id = p[1], block_id = p[2] })
     shown = p[1]
 end
 

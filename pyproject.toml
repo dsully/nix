@@ -7,17 +7,22 @@ name = "nix"
 version = "0.1.0"
 description = "Nix Package Upstream Checker"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 classifiers = [
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
 ]
 dependencies = [ "rich", "typer" ]
 scripts.check-upstream-packages = "scripts.check_upstream_packages:main"
 scripts.manual-apps = "scripts.manual_apps:main"
+scripts.rex-types = "scripts.rex_types:app"
 scripts.safaricloudtabs = "scripts.safaricloudtabs:app"
 
+[dependency-groups]
+dev = [ "pytest" ]
+
+[tool.mypy]
+python_executable = ".venv/bin/python"
 [tool.uv]
 index = [ { name = "pypi", url = "https://pypi.org/simple", default = true } ]
 package = true

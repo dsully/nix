@@ -1,7 +1,7 @@
 local util = require("util")
 
 local SCRATCH = { cols = 120, rows = 30, max_w = 0.6, max_h = 0.5 }
-local scratch = {} -- window_id -> block_id
+local scratch = {} ---@type table<string, string> window_id -> block_id
 
 -- Layer bounds are window fractions, so derive the window's size in cells
 -- from the focused pane's size and its share of the window.
@@ -78,7 +78,7 @@ rex.action({
             error(nerr, 0)
         end
 
-        if r ~= nil then
+        if r and r.block_ids then
             scratch[win.window_id] = r.block_ids[1]
         end
     end,

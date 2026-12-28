@@ -205,6 +205,14 @@ unused-packages:
 commit:
     @git commit -m "chore: update lockfile and versions"
 
+# Regenerate the Rex Lua types from the running Rex app
+[group('nix')]
+[macos]
+rex-types *args:
+    uv run rex-types {{ args }}
+    git add --intent-to-add modules/dev/rex/types
+    git diff --stat -- modules/dev/rex/types
+
 # Build all nix packages and push to cachix
 [group('cachix')]
 push-cache:
