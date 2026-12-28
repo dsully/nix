@@ -22,6 +22,14 @@
   # rea's build scripts need stripTypeScriptTypes' transform mode, which Node 26 removed.
   (final: prev: {rea = prev.rea.override {nodejs = final.nodejs_24;};})
 
+  # Rex titles tabs from the kernel's process path, which can resolve to any hard link of fish.
+  (_: prev:
+    prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+      fish = prev.fish.overrideAttrs (old: {
+        postFixup = (old.postFixup or "") + "\nrm $out/bin/fish_key_reader\n";
+      });
+    })
+
   # Cargo 1.100 nests OUT_DIR one level deeper, so build.rs writes assets inside the release directory.
   (_: prev: {
     git-ignore = prev.git-ignore.overrideAttrs (old: {

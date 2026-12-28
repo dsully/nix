@@ -245,6 +245,9 @@ in
           })
 
           (lib.mkIf (hostName == "jarvis") {
+            # known_hosts here has the key under this name, not under the one with the trailing dot.
+            "0-ts-server".HostKeyAlias = "server";
+
             "travel" = {
               HostName = "192.168.8.1";
               User = "root";

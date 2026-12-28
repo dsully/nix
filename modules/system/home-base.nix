@@ -82,7 +82,6 @@ in
         nh = {
           enable = true;
 
-
           flake = lib.mkDefault "${config.xdg.configHome}/nix";
         };
 
@@ -97,7 +96,6 @@ in
 
         nix-index-database.comma.enable = false;
       };
-
 
       targets.darwin.linkApps.enable = false;
       xdg = {
