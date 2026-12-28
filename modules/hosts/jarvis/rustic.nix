@@ -5,6 +5,8 @@ in {
     enable = true;
     browseHosts = ["server"];
 
+    # com.apple.data-container-personality xattrs make ~/Library/Containers a 1.2 GB tree blob, rewritten by every snapshot.
+    settings.backup.set-xattrs = "no";
     settings.backup.snapshots = [
       {
         sources = ["${homeDir}"];
@@ -15,6 +17,9 @@ in {
           "!**/*.photoslibrary/resources/caches/"
           "!.TemporaryItems/"
           "!.Trash/"
+          "!${homeDir}/.local/share/ubuntu-zfs/kernel/"
+          "!${homeDir}/.local/share/ubuntu-zfs/vminit-*.tar.gz"
+          "!${homeDir}/.tart/"
           "!${homeDir}/Documents/huggingface/models/"
           "!${homeDir}/Library/Android/sdk/"
           "!${homeDir}/Library/Application Support/**/Cache/"
@@ -28,7 +33,9 @@ in {
           "!${homeDir}/Library/Application Support/**/Service Worker/CacheStorage/"
           "!${homeDir}/Library/Application Support/Adobe/Common/Media Cache Files/"
           "!${homeDir}/Library/Application Support/Adobe/Common/Media Cache/"
+          "!${homeDir}/Library/Application Support/Signal/update-cache/"
           "!${homeDir}/Library/Application Support/app.cotypist.Cotypist/Models/"
+          "!${homeDir}/Library/Application Support/com.apple.container/"
           "!${homeDir}/Library/Application Support/com.apple.idleassetsd/Customer/"
           "!${homeDir}/Library/Application Support/com.apple.wallpaper/aerials/videos/"
           "!${homeDir}/Library/Application Support/com.raycast.macos/node/"
@@ -45,10 +52,13 @@ in {
           "!${homeDir}/Library/Application Support/Syncthing/index-v2/"
           "!${homeDir}/Library/Application Support/Typhoonminigen/Models"
           "!${homeDir}/Library/Biome/"
+          "!${homeDir}/Library/Caches/"
           "!${homeDir}/Library/Containers/*/Data/Library/Application Support/**/Cache/"
           "!${homeDir}/Library/Containers/*/Data/Library/Application Support/**/Service Worker/CacheStorage/"
           "!${homeDir}/Library/Containers/*/Data/tmp/"
+          "!${homeDir}/Library/Containers/com.amazon.aiv.AIVApp/Data/Library/Saved Application State/com.amazon.aiv.AIVApp~iosmac.savedState/data.data"
           "!${homeDir}/Library/Containers/com.apple.AMPArtworkAgent/Data/Documents/"
+          "!${homeDir}/Library/Containers/com.apple.Maps/Data/Maps/ReviewedPlaceCache-wal"
           "!${homeDir}/Library/Containers/com.apple.mail/Data/Library/Mail Downloads/"
           "!${homeDir}/Library/Containers/com.citruslab.Dreamland/Data/Library/Application Support/sd-models/"
           "!${homeDir}/Library/Containers/com.liuliu.draw-things/Data/Documents/Models/"
@@ -76,6 +86,7 @@ in {
           "!${homeDir}/Library/Mobile Documents/"
           "!${homeDir}/Library/pnpm/store/"
           "!${homeDir}/Library/Saved Application State/"
+          "!${homeDir}/Movies/Infuse/"
           "!${homeDir}/Pictures/Photos Library.photoslibrary/"
           "!${homeDir}/Stuff/"
           "!${homeDir}/Virtual Machines.localized"
