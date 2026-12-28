@@ -5,16 +5,16 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "lolcate-rs";
-  version = "0.3.2";
+  version = "0.3.3";
 
   src = fetchFromGitHub {
     owner = "dsully";
     repo = pname;
-    rev = "507b9f0b1d52ad56f22a38c26ad790619fa94e78";
-    hash = "sha256-7uB7ygNB4kwt4mIM8amB+6buji/lQGk1xPWQRxThy4E=";
+    rev = "a4086ef8d0b0ecb00b72cc8b7fcd2d799725c8cf";
+    hash = "sha256-Xiubml5MJEdEA6/qI/FwVSlPweFz8cIyftDyamLg4+Q=";
   };
 
-  cargoHash = "sha256-3tAmcfNiXe+dmoq6S2yx6pgYvHmrq2t8e/r51hKjySs=";
+  cargoHash = "sha256-H+raqbI8xInYeObfK4m2GY0yxJap9yOmvZz5ldYLLwI=";
   doCheck = false;
 
   meta = {

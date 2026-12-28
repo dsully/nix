@@ -5,16 +5,16 @@
 }:
 buildGo127Module rec {
   pname = "shell-lsp";
-  version = "0.5.31";
+  version = "0.5.38";
 
   src = fetchFromGitHub {
     owner = "stubbedev";
     repo = "shell-lsp";
-    rev = "402f8c100688465496c9651837ffeac30159da3f";
-    hash = "sha256-5QN9gZ55aporWJ7/a92O6hpUQmjJ4XuuzjcCJEE6i3Q=";
+    rev = "90e9a558ce17b54f6ca2687d64484d9f6bd20da5";
+    hash = "sha256-CWo1oq6CLlx3WauxcA9T9OFFqnQYXCDWwIvVg2M1plc=";
   };
 
-  vendorHash = "sha256-dEBxZtE1oDGY+sVSFo/B86pcfTZEgcSvb7EKKG7Zq6g=";
+  vendorHash = "sha256-PkILE63+GugL/GFu7NPMUPHH2hOAwdHwrFqdLojWWow=";
   doCheck = false;
 
   subPackages = ["."];

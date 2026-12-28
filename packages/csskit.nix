@@ -6,11 +6,11 @@
   packages = {
     aarch64-darwin = {
       suffix = "darwin-arm64";
-      hash = "sha256-+PU3LMnRRgx2ZC6h8+Ufq/Fymx6hsO8B7GCpA7/BqzQ=";
+      hash = "sha256-LgPeaAVDajh8U2GQevWHCBfjh3sBiCjdXOn0Q7eNpa0=";
     };
     x86_64-linux = {
       suffix = "linux-x64";
-      hash = "sha256-KJfdNhoLR+fddFHJ1nZ49CNI2u4/HECrP3mnuMXUarY=";
+      hash = "sha256-3sQPvykI91n3uHO6vuRB3gmwmuYq4l8jsCCT/xz7O6I=";
     };
   };
   source =
@@ -19,7 +19,7 @@
 in
   pkgs.stdenv.mkDerivation rec {
     pname = "csskit";
-    version = "0.0.43";
+    version = "0.0.44";
 
     src = pkgs.fetchurl {
       url = "https://github.com/csskit/csskit/releases/download/v${version}/csskit-${source.suffix}";

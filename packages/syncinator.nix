@@ -5,14 +5,14 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "syncinator";
-  version = "0.0.3";
+  version = "0.0.4";
 
   src = fetchGit {
     url = "git+ssh://git@github.com/dsully/syncinator";
-    rev = "e2ddf726ec3643e813a44de445939b0cf460730c";
+    rev = "a8550f76610078e8e9bbe4c0e683d4c05694c95f";
   };
 
-  cargoHash = "sha256-KxWUjEVW6Ep/eQYqK9mrwmSaNBup23Ud6GNCLCDxVYw=";
+  cargoHash = "sha256-0EAgAR+O9ewm7x43MMA0iJgq5RijRbzf60P1nq0W+P4=";
 
   nativeBuildInputs = [installShellFiles];
 

@@ -5,14 +5,14 @@
 # A Pi release laid out as <agent dir>/install/releases/<version>, which octet-pi-compat loads for Pi's own provider streams.
 buildNpmPackage {
   pname = "pi-release";
-  version = "1.11.0";
+  version = "1.12.0";
 
   src = lib.fileset.toSource {
     root = ./.;
     fileset = lib.fileset.unions [./package.json ./package-lock.json];
   };
 
-  npmDepsHash = "sha256-hLpdEfWtDqOY10GOthYV81VCpDRREUgmk4gPjQoRXhg=";
+  npmDepsHash = "sha256-Oc2srqoMKzPlNrwALBF2QJm9E18pzQPO5+gUGsrEhEw=";
   npmFlags = ["--ignore-scripts"];
   dontNpmBuild = true;
 
