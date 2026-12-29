@@ -55,18 +55,28 @@ in
         # mbx's cargo shim must precede rustup's ~/.cargo/bin/cargo; it drops itself from PATH to find the real one.
         sessionPath = lib.mkBefore [cargoShimDir];
 
-        # Mirrors what `mbx setup` writes, so editor checks share mbx's cache without touching terminal builds' target dir.
+        # What `mbx setup` writes plus low priority, clippy and all features, so editor checks share mbx's cache without touching terminal builds' target dir or starving them.
         file.${rustAnalyzerConfig}.source = (pkgs.formats.toml {}).generate "rust-analyzer.toml" {
           check.overrideCommand = [
+            "/usr/bin/env"
+            "MBX_SCHEDULER_PRIORITY=low"
             "${cargoShimDir}/cargo"
-            "check"
+            "clippy"
             "--workspace"
             "--all-targets"
+            "--all-features"
             "--target-dir"
             "target/rust-analyzer"
             "--message-format=json"
           ];
         };
+      };
+
+      xdg.configFile."mbx/config.toml".source = (pkgs.formats.toml {}).generate "mbx-config" {
+        gc.max_total_size = "40GiB";
+        savings = "plain";
+        scheduler.reserve_cpus = 2;
+        target.max_age = "7d";
       };
     };
   }
