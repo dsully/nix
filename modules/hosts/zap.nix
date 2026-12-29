@@ -21,7 +21,6 @@ mkSystemManagerHost {
     ripgrep.enable = true;
     ssh.enable = true;
     syncinator.enable = true;
-    syncthing.enable = true;
     vivid.enable = true;
     zoxide.enable = true;
   };

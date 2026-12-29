@@ -32,7 +32,6 @@
       "signal"
       "superduper"
       "swiftcord"
-      "syncthing-app"
       "tailscale-app"
       "telegram"
       "unifi-identity-endpoint"

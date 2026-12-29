@@ -62,11 +62,6 @@
       };
     };
 
-    test = {
-      path = "~/syncinator-test";
-      modes = everywhere;
-    };
-
     userscripts = {
       path = "~/dev/userscripts";
       modes = {

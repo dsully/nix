@@ -10,6 +10,7 @@
 in
   mkUserModule {
     name = "syncthing";
+    default = false;
 
     home = lib.mkMerge [
       {
