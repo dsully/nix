@@ -81,6 +81,7 @@ export interface FooterEditor extends EditorComponent {}
  * extensions (prompt history, keymaps) keep working regardless of load order.
  * Every field needs an initializer: the proxy routes a property to the frame only if it exists here.
  */
+// oxlint-disable-next-line typescript/no-unsafe-declaration-merging
 export class FooterEditor implements Component {
   readonly embedWorkingStatus = true;
   private disposed = false;
