@@ -95,9 +95,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "9380e09375d8979d0f10c3f59be29fc4bc6ce946",
-    "narHash": "sha256-J2tTnOhIxEk021mAranxNY6mC247Y0NgMwEJjRXYt94=",
-    "lastModified": 1798431584,
+    "rev": "b3cc846e0d331e00d2a7294833f8cf73fe9ef99d",
+    "narHash": "sha256-u3AJXY6+vilDe6PNYBFXppW2q9AsB6ElNRh7Ch/HGZw=",
+    "lastModified": 1798506668,
     "public": true
   },
   "mattpocock-skills": {
