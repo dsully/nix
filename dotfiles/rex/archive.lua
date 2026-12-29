@@ -264,66 +264,70 @@ local function attached(ctx, session_id, fn)
     return first, second
 end
 
+-- Saves and closes the sessions, after asking if that would end programs that cannot be resumed.
+local function archive(ctx, session_ids)
+    local entries, losses = {}, {}
+
+    for _, session_id in ipairs(session_ids) do
+        local entry, lost = attached(ctx, session_id, M.snapshot)
+
+        -- The session the action runs in closes last.
+        table.insert(entries, session_id == ctx.session_id and #entries + 1 or 1, entry)
+
+        for _, loss in ipairs(lost) do
+            losses[#losses + 1] = loss
+        end
+    end
+
+    if #losses > 0 then
+        local answer = rex.ui.pick({
+            title = "Archiving will end running programs",
+            items = {
+                { id = "cancel", title = "Cancel" },
+                { id = "archive", title = "Archive Anyway", subtitle = table.concat(losses, ", ") },
+            },
+        })
+
+        if answer ~= "archive" then
+            return
+        end
+    end
+
+    for _, entry in ipairs(entries) do
+        M.add(entry)
+
+        local ok, err = pcall(attached, ctx, entry.id, function()
+            check(rex.call("session.destroy", { session_id = entry.id }))
+        end)
+
+        if not ok then
+            M.remove(entry.id)
+            error(err, 0)
+        end
+    end
+end
+
+rex.action({
+    name = "archive_session",
+    title = "Archive This Session",
+    keywords = "close hide project save current",
+    run = function(ctx, _args)
+        archive(ctx, { ctx.session_id })
+    end,
+})
+
 rex.action({
     name = "archive_sessions",
     title = "Archive Sessions…",
-    keywords = "close hide project save",
+    keywords = "close hide project save multiple",
     run = function(ctx, _args)
         local items = {}
 
         for _, session in ipairs(check(rex.call("session.list")).sessions or {}) do
-            items[#items + 1] = {
-                id = session.session_id,
-                title = session.label,
-                selected = session.session_id == ctx.session_id,
-            }
+            items[#items + 1] = { id = session.session_id, title = session.label }
         end
 
-        local picked = rex.ui.pick({ title = "Archive sessions", items = items, multiple = true })
-
-        if not picked or #picked == 0 then
-            return
-        end
-
-        local entries, losses = {}, {}
-
-        for _, session_id in ipairs(picked) do
-            local entry, lost = attached(ctx, session_id, M.snapshot)
-
-            -- The session the action runs in closes last.
-            table.insert(entries, session_id == ctx.session_id and #entries + 1 or 1, entry)
-
-            for _, loss in ipairs(lost) do
-                losses[#losses + 1] = loss
-            end
-        end
-
-        if #losses > 0 then
-            local answer = rex.ui.pick({
-                title = "Archiving will end running programs",
-                items = {
-                    { id = "cancel", title = "Cancel" },
-                    { id = "archive", title = "Archive Anyway", subtitle = table.concat(losses, ", ") },
-                },
-            })
-
-            if answer ~= "archive" then
-                return
-            end
-        end
-
-        for _, entry in ipairs(entries) do
-            M.add(entry)
-
-            local ok, err = pcall(attached, ctx, entry.id, function()
-                check(rex.call("session.destroy", { session_id = entry.id }))
-            end)
-
-            if not ok then
-                M.remove(entry.id)
-                error(err, 0)
-            end
-        end
+        archive(ctx, rex.ui.pick({ title = "Archive sessions", items = items, multiple = true }) or {})
     end,
 })
 
@@ -372,7 +376,7 @@ rex.action({
     end,
 })
 
-rex.bind("ctrl+cmd+a", "archive_sessions")
+rex.bind("ctrl+cmd+a", "archive_session")
 rex.bind("ctrl+cmd+r", "restore_session")
 
 return M
