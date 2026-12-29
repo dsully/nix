@@ -1,3 +1,4 @@
+require("archive")
 require("scratch")
 require("tabs")
 
@@ -60,9 +61,3 @@ rex.bind("ctrl+cmd+g", "gitui_float")
 rex.set("resume.trust.nvim", {
     command = { "nvim", "-c", rex.match.id({ prefix = "RexResume " }) },
 })
-
--- require("projects").setup({
---     key = "alt+cmd+n", -- false to bind nothing
---     worktrees = "~/.rex/worktrees", -- where new worktrees are made
---     roots = { "~/Code" }, -- folders whose repositories are listed without being added
--- })

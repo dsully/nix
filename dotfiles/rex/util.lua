@@ -35,11 +35,26 @@ function M.active_window(view)
     end
 end
 
+function M.path_of(url)
+    if type(url) ~= "string" then
+        return nil
+    end
+
+    local path = url:match("^file://[^/]*(/.*)$")
+
+    if path == nil then
+        return url
+    end
+
+    return (path:gsub("%%(%x%x)", function(hex)
+        return string.char(tonumber(hex, 16) or 0)
+    end))
+end
+
 function M.cwd_of(block_id)
     local ok, r = pcall(rex.block.call, M.TERMINAL, "pwd", { block_id = block_id })
-    local url = ok and r and r.pwd
 
-    return type(url) == "string" and url:gsub("^file://[^/]*", "") or nil
+    return M.path_of(ok and r and r.pwd)
 end
 
 return M

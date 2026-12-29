@@ -1,7 +1,2 @@
 # ~/.config/rex links here, and Rex writes its own files (ssh_config, terminfo-hosts) into it.
-*
-!.emmyrc.json
-!.gitignore
-!init.lua
-!scratch.lua
-!util.lua
+ssh_config

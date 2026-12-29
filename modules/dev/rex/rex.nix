@@ -43,8 +43,6 @@
 
   rexHints = fishScript "rex-hints" [rexCli pkgs.fzf pkgs.gawk pkgs.ripgrep] (builtins.readFile ./hints.fish);
 
-  rexProjectPicker = fishScript "rex-project-picker" (with pkgs; [rexCli coreutils fd fzf gawk jq]) (builtins.readFile ./project-picker.fish);
-
   nvimOpen = import ./nvim-open/nvim-open.nix {inherit config lib my pkgs rexCli;};
 
   nordThemeId = "custom-93EEFE7D-B004-481D-AE29-BE2E029C3E99";
@@ -201,7 +199,7 @@ in
         };
 
         # On Linux, the rex flake's programs.rex installs the CLI, terminfo and ssh fallback.
-        packages = lib.optionals isDarwin ([rexCli rexHints rexProjectPicker] ++ nvimOpen.packages);
+        packages = lib.optionals isDarwin ([rexCli rexHints] ++ nvimOpen.packages);
       };
 
       packageTools.javascript = [

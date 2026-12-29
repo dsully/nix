@@ -90,7 +90,7 @@ in
                 'comma,f,j' ',fj' \
                 'comma,f,k' ',fk' \
                 'comma,f,p' ',fp' \
-                'comma,f,r' ',fr'
+                'comma,f,r' ',fr' ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin "'comma,f,s' ',fs'"}
 
             for i in (seq 1 2 (count $magic_bindings))
                 set -l key $magic_bindings[$i]
