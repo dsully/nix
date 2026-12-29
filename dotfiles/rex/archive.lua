@@ -372,4 +372,7 @@ rex.action({
     end,
 })
 
+rex.bind("ctrl+cmd+a", "archive_sessions")
+rex.bind("ctrl+cmd+r", "restore_session")
+
 return M
