@@ -42,6 +42,7 @@ mkSystemModule {
         "ifuryst/open-computer-use/open-computer-use"
         "jithin-sabu/tap/purge"
         "little-snitch"
+        "mattt/tap/iMCP"
         "monodraw"
         "processspy"
         "raycast"
@@ -53,8 +54,6 @@ mkSystemModule {
         "syntax-highlight"
         "tower"
         "transmit"
-        "xiaofeng-han/tap/apple-notes-mcp"
-        "xiaofeng-han/tap/apple-reminders-mcp"
         "yaak"
       ];
 
@@ -107,6 +106,10 @@ mkSystemModule {
         }
         {
           name = "jithin-sabu/tap";
+          trusted = true;
+        }
+        {
+          name = "mattt/tap";
           trusted = true;
         }
         {
