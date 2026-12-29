@@ -95,32 +95,11 @@
 
     topgrade = {
       settings = {
-        git = {
-          repos = [
-            "${config.home.homeDirectory}/src/*/"
-            "${config.home.homeDirectory}/src/ai/*/"
-            "${config.home.homeDirectory}/src/ai/mcp/*/"
-            "${config.home.homeDirectory}/src/ai/pi/*/"
-            "${config.home.homeDirectory}/src/ai/pi/sessions/*/"
-            "${config.home.homeDirectory}/src/ai/skills/*/"
-            "${config.home.homeDirectory}/src/dots/*/*/"
-            "${config.home.homeDirectory}/src/homebridge/*/"
-            "${config.home.homeDirectory}/src/hud/*/"
-            "${config.home.homeDirectory}/src/lg/*/"
-            "${config.home.homeDirectory}/src/neovim/*/"
-            "${config.home.homeDirectory}/src/nix/*/"
-            "${config.home.homeDirectory}/src/rex/*/"
-            "${config.home.homeDirectory}/src/rust/*/"
-            "${config.home.homeDirectory}/src/userscripts/*/"
-          ];
-        };
-
         misc = {
           only = [
             "brew_formula"
             "brew_cask"
             "bun"
-            "git_repos"
           ];
         };
       };

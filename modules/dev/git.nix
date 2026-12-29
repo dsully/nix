@@ -48,7 +48,7 @@ in
           ]
           ++ (with my.pkgs; [
             autorebase
-            geil
+            heel
           ]);
       };
 
