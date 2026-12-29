@@ -36,6 +36,20 @@
     )
     ai.lsp;
 
+  claudeMcpServers =
+    lib.mapAttrs (
+      name: server:
+        lib.hm.mcp.transformMcpServer {
+          inherit server;
+          exclude = ["enabled"];
+          extraTransforms = [
+            lib.hm.mcp.addType
+            (lib.hm.mcp.wrapEnvFilesCommand {inherit pkgs name;})
+          ];
+        }
+    )
+    (lib.filterAttrs (_: server: server.enabled != false) config.programs.mcp.servers);
+
   settings = {
     inherit (ai.models.large) model;
 
@@ -152,7 +166,8 @@ in
             package = lib.mkDefault pkgs.llm-agents.claude-code;
             mutableSettings = true;
 
-            enableMcpIntegration = true;
+            # enableMcpIntegration ships disabled servers in the hm plugin, where Claude ignores disabledMcpjsonServers and starts them.
+            mcpServers = claudeMcpServers;
 
             inherit (ai) outputStyles;
             inherit settings;

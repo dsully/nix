@@ -54,7 +54,7 @@ Output only the commit message as plain text, with no backticks or other formatt
     end
 
     if test -z "$msg"
-        set msg (git diff --cached -- $pathspec | claude -p --model sonnet "$prompt" | string collect)
+        set msg (git diff --cached -- $pathspec | claude -p --strict-mcp-config --model sonnet "$prompt" | string collect)
     end
 
     if test -z "$msg"
