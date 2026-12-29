@@ -6,7 +6,6 @@
   ...
 }: let
   hasCask = name: lib.any (cask: cask.name == name) config.homebrew.casks;
-  hasMasApp = name: config.homebrew.masApps ? ${name};
 
   documentHandlers =
     lib.optionalAttrs (hasCask "keka") {
@@ -79,9 +78,6 @@
         "net.daringfireball.markdown"
         "public.markdown"
       ];
-    }
-    // lib.optionalAttrs (hasMasApp "CotEditor") {
-      "com.coteditor.CotEditor" = ["public.plain-text"];
     };
 
   urlHandlers = lib.optionalAttrs (hasCask "transmit") {

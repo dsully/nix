@@ -63,7 +63,6 @@ mkSystemModule {
         "Amphetamine" = 937984704;
         "CleanMyKeyboard" = 6468120888;
         "Color Picker" = 1545870783;
-        "CotEditor" = 1024640650;
         "Dato" = 1470584107;
         "Hindsight" = 6806331002;
         "Hyperspace" = 6739505345;

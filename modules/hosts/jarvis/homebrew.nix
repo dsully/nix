@@ -13,7 +13,6 @@
 
     casks = [
       "anylist"
-      "backblaze-restore"
       "boltai"
       "bytemail"
       "cotypist"
