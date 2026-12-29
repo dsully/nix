@@ -37,14 +37,54 @@
     ".stglobalignore"
   ];
 
-  paths.test = {
-    path = "~/syncinator-test";
-    modes = lib.genAttrs (lib.attrNames hosts) (_: "both");
+  everywhere = lib.genAttrs (lib.attrNames hosts) (_: "both");
+
+  paths = {
+    forked = {
+      path = "~/dev/forked";
+      modes = {
+        jarvis = "send";
+        server = "receive";
+      };
+    };
+
+    home = {
+      path = "~/dev/home";
+      modes = everywhere;
+      ignore = ["/fullframe/data/server"];
+    };
+
+    src = {
+      path = "~/dev/src";
+      modes = {
+        jarvis = "both";
+        server = "both";
+      };
+    };
+
+    test = {
+      path = "~/syncinator-test";
+      modes = everywhere;
+    };
+
+    userscripts = {
+      path = "~/dev/userscripts";
+      modes = {
+        jarvis = "both";
+        server = "both";
+        zap = "receive";
+      };
+    };
   };
 
   name = config.system.hostName;
   ownPaths = lib.filterAttrs (_: path: path.modes ? ${name}) paths;
-  peersOf = path: lib.remove name (lib.attrNames path.modes);
+
+  # A receive-only host may have one peer, so it syncs with jarvis only.
+  peersOf = path: let
+    linked = host: name == "jarvis" || host == "jarvis" || (path.modes.${name} != "receive" && path.modes.${host} != "receive");
+  in
+    lib.filter linked (lib.remove name (lib.attrNames path.modes));
 
   configFile = (pkgs.formats.toml {}).generate "syncinator-config" {
     inherit name ignore;
@@ -59,6 +99,7 @@
         inherit (path) path;
         mode = path.modes.${name};
         peers = peersOf path;
+        ignore = path.ignore or [];
       })
       ownPaths;
   };

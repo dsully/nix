@@ -259,9 +259,9 @@ in
             # More info: <http://www.git-tower.com/blog/make-git-rebase-safe-on-osx/>
             trustctime = false;
 
-            # Speed up commands involving untracked files such as `git status`.
-            # https://git-scm.com/docs/git-update-index#_untracked_cache
-            untrackedCache = true;
+            # Syncinator syncs .git/index. Without both, `git status` on the receiving host rewrites it.
+            checkStat = "minimal";
+            untrackedCache = false;
           };
 
           diff = {
