@@ -82,10 +82,7 @@ export default function codeBlocks(pi: ExtensionAPI) {
       ctx.ui.notify("That code block is no longer on screen", "warning");
       return;
     }
-    copyToClipboard(code).then(
-      () => ctx.ui.notify("Copied code block", "info"),
-      (e) => ctx.ui.notify(errorMessage(e), "error"),
-    );
+    copyToClipboard(code);
   };
 
   // Fullscreen pi-tui opens OSC 8 links through the TS-private TuiAltScreen.openUrl, which has no extension hook.
