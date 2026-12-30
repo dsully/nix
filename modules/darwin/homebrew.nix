@@ -33,23 +33,24 @@ mkSystemModule {
         "daisydisk"
         "dash"
         "fastmail"
-        "fayazara/tap/screendrop"
         "font-monaspace"
         "font-sf-compact"
         "font-sf-pro"
         "font-sf-mono"
         "font-sf-mono-for-powerline"
         "ifuryst/open-computer-use/open-computer-use"
-        "jithin-sabu/tap/purge"
         "little-snitch"
+        "mattt/tap/Companion"
         "mattt/tap/iMCP"
         "monodraw"
+        "mstormer/tap/ffwd"
         "processspy"
         "raycast"
+        "rex-app"
         "rocket"
         "screendrop"
-        "skulkworks/tap/riffle"
         "stay"
+        "strata-files"
         "suspicious-package"
         "syntax-highlight"
         "tower"
@@ -60,7 +61,6 @@ mkSystemModule {
       masApps = {
         "1Password for Safari" = 1569813296;
         "AdGap" = 6818434016;
-        "Amphetamine" = 937984704;
         "CleanMyKeyboard" = 6468120888;
         "Color Picker" = 1545870783;
         "Dato" = 1470584107;
@@ -96,15 +96,7 @@ mkSystemModule {
 
       taps = [
         {
-          name = "fayazara/tap";
-          trusted = true;
-        }
-        {
           name = "ifuryst/open-computer-use";
-          trusted = true;
-        }
-        {
-          name = "jithin-sabu/tap";
           trusted = true;
         }
         {
@@ -112,11 +104,7 @@ mkSystemModule {
           trusted = true;
         }
         {
-          name = "skulkworks/tap";
-          trusted = true;
-        }
-        {
-          name = "xiaofeng-han/tap";
+          name = "mstormer/tap";
           trusted = true;
         }
       ];
