@@ -19,8 +19,6 @@
     prev.lib.genAttrs ["cargo-clone" "samply" "syswatch" "ttl"] (name:
       prev.${name}.overrideAttrs {dontCargoUseSystemLibs = true;}))
 
-  # rea's build scripts need stripTypeScriptTypes' transform mode, which Node 26 removed.
-  (final: prev: {rea = prev.rea.override {nodejs = final.nodejs_24;};})
 
   # Rex titles tabs from the kernel's process path, which can resolve to any hard link of fish.
   (_: prev:
