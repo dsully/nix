@@ -101,7 +101,7 @@ class App:
         if any((self.path / receipt).exists() for receipt in receipts):
             return "mas"
 
-        if self.bundle_id.startswith("com.apple."):
+        if self.bundle_id.startswith(("com.apple.", "rbroquin.GPXRender")):
             return "apple"
 
         if self.bundle_id.startswith("org.sully."):
