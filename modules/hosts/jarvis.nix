@@ -5,7 +5,6 @@ mkDarwinHost {
   userConfig = {
     cachix.enable = true;
     codex.enable = true;
-    octet.enable = false;
     paste.enable = true;
     pi.enable = true;
     rea.enable = true;

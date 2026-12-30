@@ -2,7 +2,6 @@ import type { AgentMessage } from "@earendil-works/pi-agent-core";
 import { normalizeContext } from "@earendil-works/pi-ai";
 import { convertToLlm, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { wrapTextWithAnsi } from "@earendil-works/pi-tui";
-import { field } from "../lib/field.js";
 import { textOf } from "../lib/text.js";
 import { registerGhost } from "./ghost.js";
 import { oneLine, stripTags } from "./text.js";
@@ -81,7 +80,7 @@ export default function (pi: ExtensionAPI) {
   // The requests are not awaited: pi keeps its working line up until every agent_end handler returns
   pi.on("agent_end", async (event, ctx) => {
     const reply = event.messages.at(-1);
-    if (ctx.mode !== "tui" || reply?.role !== "assistant" || field(() => reply.stopReason) !== "stop") return;
+    if (ctx.mode !== "tui" || reply?.role !== "assistant" || reply.stopReason !== "stop") return;
     if (ctx.hasPendingMessages()) return;
     pending = new AbortController();
     const { signal } = pending;

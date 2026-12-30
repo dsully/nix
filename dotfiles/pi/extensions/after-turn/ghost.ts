@@ -1,5 +1,5 @@
 import { CustomEditor, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Key, matchesKey, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+import { Key, matchesKey, renderFakeCursor, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 import { remainder } from "./text.js";
 
 /** Draws a suggestion in grey after the cursor; returns the function that sets it ("" removes it). */
@@ -33,20 +33,17 @@ export function registerGhost(pi: ExtensionAPI): (text: string) => void {
         const lines = render(width);
         const rest = remainder(suggestion, editor.getText());
         // With the cursor at the end of the text, the first line ends in the cursor cell, plain spaces, then any right border a wrapping editor draws.
-        // Pi draws that cell as a fake cursor; octet's bridge draws a cursor marker and an inverse space.
         const match = rest
-          ? lines[1]?.match(
-              /(\x1b_pi:fc\x07 \x1b_pi:\/fc\x07|\x1b_pi:c\x07\x1b\[7m \x1b\[0m)( {2,})((?:\x1b\[[\d;]*m|│)*)$/,
-            )
+          ? lines[1]?.match(/\x1b_pi:fc\x07 \x1b_pi:\/fc\x07( {2,})((?:\x1b\[[\d;]*m|│)*)$/)
           : undefined;
         shown = Boolean(match);
         if (match) {
-          const [tail, cursor, blank, border] = match;
+          const [tail, blank, border] = match;
           const ghost = truncateToWidth(rest, blank.length, "…");
           const [first = " ", ...others] = ghost;
           lines[1] =
             lines[1].slice(0, -tail.length) +
-            cursor.replace(" ", () => ctx.ui.theme.fg("dim", first)) +
+            renderFakeCursor(ctx.ui.theme.fg("dim", first)) +
             ctx.ui.theme.fg("dim", others.join("")) +
             " ".repeat(blank.length + 1 - visibleWidth(ghost)) +
             border;

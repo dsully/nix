@@ -1,8 +1,0 @@
-{
-  "name": "pi-release",
-  "version": "1.12.0",
-  "private": true,
-  "dependencies": {
-    "@earendil-works/pi-coding-agent": "1.12.0"
-  }
-}
