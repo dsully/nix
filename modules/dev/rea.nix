@@ -39,7 +39,7 @@ in
           command = lib.getExe pkgs.rea;
           args = ["mcp"];
           enabled = false;
-          env = reaEnv;
+          env = reaEnv // {REA_MCP_TOOL_CATALOG_PROFILE = "hot-cold";};
         };
       };
     };
