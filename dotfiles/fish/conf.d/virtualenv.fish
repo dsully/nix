@@ -15,7 +15,8 @@ if status is-interactive
                     set -l venv_path "$check_dir/$vp"
                     set -l activate_script "$venv_path/bin/activate.fish"
 
-                    if test -f "$activate_script"; and begin; test "$current_venv" != "$venv_path"; or not contains -- "$venv_path/bin" $PATH; end
+                    # uv symlinks .venv into its cache, and activate.fish exports the resolved path.
+                    if test -f "$activate_script"; and begin; not functions -q deactivate; or test "$(path resolve -- $current_venv)" != "$(path resolve -- $venv_path)"; or not contains -- "$current_venv/bin" $PATH; end
                         # An inherited $VIRTUAL_ENV arrives without the deactivate function.
                         if test -n "$current_venv"; and functions -q deactivate
                             # @fish-lsp-disable-next-line 7001
@@ -55,11 +56,11 @@ if status is-interactive
     function __auto_venv --on-variable PWD --on-event fish_prompt
         # Guard against re-entrancy: deactivate/source can mutate state that
         # re-fires the PWD handler before this call returns, blowing the stack.
+        # Local, so Ctrl-C mid-walk cannot leave it set; exported, so nested handlers see it.
         if set -q __auto_venv_running
             return
         end
-        set -g __auto_venv_running 1
+        set -lx __auto_venv_running 1
         __auto_venv_walk
-        set -e __auto_venv_running
     end
 end
