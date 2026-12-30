@@ -5,27 +5,17 @@
   emptyFile,
 }:
 if stdenv.hostPlatform.isLinux
-then let
-  packages = {
-    x86_64-linux = {
-      asset = "magnitude-cli-only-linux-x64-gnu";
-      hash = "sha256-ApufttKqStaGVc5RaEFrIjhLJWO3WePIQzG5I62NDfE=";
-    };
-  };
-  source =
-    packages.${stdenv.hostPlatform.system}
-      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-in
+then
   pkgs.stdenv.mkDerivation rec {
     pname = "magnitude";
     version = "cli@0.3.58";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/${version}/${source.asset}.tar.gz";
-      inherit (source) hash;
+      url = "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/${version}/magnitude-cli-only-linux-x64-gnu.tar.gz";
+      hash = "sha256-ApufttKqStaGVc5RaEFrIjhLJWO3WePIQzG5I62NDfE=";
     };
 
-    nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [pkgs.autoPatchelfHook];
+    nativeBuildInputs = [pkgs.autoPatchelfHook];
 
     dontConfigure = true;
     dontBuild = true;
@@ -35,25 +25,15 @@ in
     installPhase = ''
       runHook preInstall
 
-      ${
-        if stdenv.hostPlatform.isLinux
-        then
-          # bash
-          ''
-            # The CLI recognizes standalone bundles only under cli/<version>.
-            resources="libexec/magnitude/cli/${lib.removePrefix "cli@" version}"
-            install -Dm755 -t "$out/$resources" magnitude magnitude-command magnitude-service desktop-host.node
-            install -Dm644 -t "$out/$resources" update-configuration.json update-trust.json
-            install -Dm644 LICENSE "$out/share/licenses/magnitude/LICENSE"
+      # The CLI recognizes standalone bundles only under cli/<version>.
+      resources="libexec/magnitude/cli/${lib.removePrefix "cli@" version}"
+      install -Dm755 -t "$out/$resources" magnitude magnitude-command magnitude-service desktop-host.node
+      install -Dm644 -t "$out/$resources" update-configuration.json update-trust.json
+      install -Dm644 LICENSE "$out/share/licenses/magnitude/LICENSE"
 
-            mkdir -p "$out/bin"
+      mkdir -p "$out/bin"
 
-            ln -s "../$resources/magnitude" "$out/bin/magnitude"
-          ''
-        else ''
-          install -Dm755 ${source.executable} "$out/bin/magnitude"
-        ''
-      }
+      ln -s "../$resources/magnitude" "$out/bin/magnitude"
 
       runHook postInstall
     '';
@@ -63,7 +43,7 @@ in
       homepage = "https://github.com/magnitudedev/magnitude";
       license = lib.licenses.asl20;
       mainProgram = pname;
-      platforms = builtins.attrNames packages;
+      platforms = lib.platforms.linux;
     };
   }
 else emptyFile
