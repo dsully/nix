@@ -2,7 +2,9 @@ import "swift.just"
 
 export DEVELOPER_DIR := env("DEVELOPER_DIR", "/Applications/Xcode.app/Contents/Developer")
 executable := app
+# Set to "" for an app that needs no entitlements.
 entitlements := "Bundle" / (executable + ".entitlements")
+codesign_flags := "--options runtime --timestamp"
 _bundle_path := justfile_directory() / "build" / (app + ".app")
 _installed := "/Applications" / (app + ".app")
 
@@ -21,8 +23,8 @@ _validate:
     @test {{quote(_installed)}} = /Applications/{{quote(app)}}.app
 
 _bundle config: (_assemble config) (_resources config)
-    @codesign --force --options runtime --timestamp --entitlements {{quote(entitlements)}} --sign "$XCODE_SIGN_IDENTITY" {{quote(_bundle_path)}}
-    @codesign --verify --strict --verbose=1 {{quote(_bundle_path)}}
+    @codesign --force {{codesign_flags}} {{if entitlements == "" { "" } else { "--entitlements " + quote(entitlements) } }} --sign "$XCODE_SIGN_IDENTITY" {{quote(_bundle_path)}}
+    @codesign --verify --deep --strict --verbose=1 {{quote(_bundle_path)}}
 
 _assemble config: _validate
     @rm -rf {{quote(_bundle_path)}}
@@ -41,7 +43,8 @@ install-debug: bundle-debug _install
 
 _install: _validate
     @test -x {{quote(_bundle_path)}}/Contents/MacOS/{{quote(executable)}}
-    @osascript -e 'if application "{{app}}" is running then tell application "{{app}}" to quit'
+    @# `open` only activates a running instance, which keeps executing the old binary.
+    @osascript -e 'if application "{{app}}" is running then tell application "{{app}}" to quit' -e 'repeat while application "{{app}}" is running' -e 'delay 0.1' -e 'end repeat'
     @rm -rf {{quote(_installed)}}
     @ditto {{quote(_bundle_path)}} {{quote(_installed)}}
     @open {{quote(_installed)}}
