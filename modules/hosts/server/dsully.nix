@@ -107,10 +107,6 @@ in {
         reference = "op://Services/ProtonVPN Tunnel/config";
         path = voponoConfigPath;
       };
-      mullvadAccount = {
-        reference = "op://Services/Mullvad/username";
-        path = ".mullvad-account";
-      };
     };
 
     pi-coding-agent = {
