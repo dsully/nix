@@ -5,11 +5,28 @@
   system-manager,
   ...
 }: let
-  inherit (config.modules.system) arrs comfyui invokeai;
+  inherit (config.modules.system) arrs comfyui holyarrs invokeai;
 
   caddyfile = pkgs.writeText "Caddyfile" (lib.replaceStrings
-    ["# @invokeai@" "# @comfyui@"]
+    ["# @arrs@" "# @holyarrs@" "# @invokeai@" "# @comfyui@"]
     [
+      (lib.optionalString arrs.enable ''
+        @radarr host radarr.sully.org
+        handle @radarr {
+          reverse_proxy 127.0.0.1:7878
+        }
+
+        @sonarr host sonarr.sully.org
+        handle @sonarr {
+          reverse_proxy 127.0.0.1:8989
+        }
+      '')
+      (lib.optionalString holyarrs.enable ''
+        @holyarrs host holyarrs.sully.org
+        handle @holyarrs {
+          reverse_proxy 127.0.0.1:6262
+        }
+      '')
       (lib.optionalString invokeai.enable ''
         @invoke host invoke.sully.org invokeai.sully.org
         handle @invoke {
@@ -68,25 +85,26 @@
     tunnel = tunnelId;
     metrics = "0.0.0.0:2000";
     no-autoupdate = true;
-    ingress = [
-      {
+    ingress =
+      lib.optional holyarrs.enable {
         hostname = "seerr.sully.org";
         service = "http://localhost:6262";
       }
-      {
-        hostname = "photos.sully.org";
-        service = "https://127.0.0.1:443";
-        # Caddy's default SNI is server.sully.org; ask for the photos cert so verification passes.
-        originRequest.originServerName = "photos.sully.org";
-      }
-      {service = "http_status:404";}
-    ];
+      ++ [
+        {
+          hostname = "photos.sully.org";
+          service = "https://127.0.0.1:443";
+          # Caddy's default SNI is server.sully.org; ask for the photos cert so verification passes.
+          originRequest.originServerName = "photos.sully.org";
+        }
+        {service = "http_status:404";}
+      ];
   };
 in {
   options.modules.system = {
-    arrs.enable = lib.mkEnableOption "Sonarr and Radarr";
+    arrs.enable = lib.mkEnableOption "Sonarr and Radarr and their Caddy routes";
     comfyui.enable = lib.mkEnableOption "ComfyUI and its Caddy routes";
-    holyarrs.enable = lib.mkEnableOption "the HolyArrs container";
+    holyarrs.enable = lib.mkEnableOption "the HolyArrs container and its Caddy and tunnel routes";
     invokeai.enable = lib.mkEnableOption "InvokeAI and its Caddy routes";
   };
 

@@ -19,7 +19,6 @@
     prev.lib.genAttrs ["cargo-clone" "samply" "syswatch" "ttl"] (name:
       prev.${name}.overrideAttrs {dontCargoUseSystemLibs = true;}))
 
-
   # Rex titles tabs from the kernel's process path, which can resolve to any hard link of fish.
   (_: prev:
     prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {

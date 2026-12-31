@@ -50,20 +50,9 @@
 		reverse_proxy 127.0.0.1:8581
 	}
 
-	@radarr host radarr.sully.org
-	handle @radarr {
-		reverse_proxy 127.0.0.1:7878
-	}
+	# @arrs@
 
-	@sonarr host sonarr.sully.org
-	handle @sonarr {
-		reverse_proxy 127.0.0.1:8989
-	}
-
-	@holyarrs host holyarrs.sully.org
-	handle @holyarrs {
-		reverse_proxy 127.0.0.1:6262
-	}
+	# @holyarrs@
 
 	@prowlarr host prowlarr.sully.org
 	handle @prowlarr {
