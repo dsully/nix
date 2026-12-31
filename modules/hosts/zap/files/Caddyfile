@@ -50,12 +50,6 @@ sully.org {
 	root * /www/sully.org/htdocs/
 	encode zstd gzip
 
-	handle_path /syncthing/* {
-		reverse_proxy http://localhost:8384 {
-			header_up Host {upstream_hostport}
-		}
-	}
-
 	handle_path /github/* {
 		reverse_proxy http://127.0.0.1:9000 {
 			header_up Host localhost

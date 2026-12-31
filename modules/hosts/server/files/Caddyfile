@@ -25,18 +25,6 @@
 		resolvers 1.1.1.1 1.0.0.1
 	}
 
-        @syncthing host syncthing.sully.org
-	handle @syncthing {
-		reverse_proxy https://127.0.0.1:8384 {
-			header_up Host syncthing.sully.org
-			header_up X-Forwarded-Proto https
-			transport http {
-				tls
-				tls_insecure_skip_verify
-			}
-		}
-	}
-
 	@plex host plex.sully.org
 	handle @plex {
 		reverse_proxy 127.0.0.1:32400

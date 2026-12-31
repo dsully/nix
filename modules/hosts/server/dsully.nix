@@ -136,10 +136,6 @@ in {
     };
   };
 
-  services = {
-    syncthing.guiAddress = "0.0.0.0:8384";
-  };
-
   systemd.user.services = {
     stash-watcher = {
       Unit = {
