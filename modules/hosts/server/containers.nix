@@ -2,12 +2,60 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   # On kernel 7.3, docker-default denies signals to the stacked peer label
   # docker-default//&unconfined, which breaks containers that signal their own
   # processes or threads.
   noAppArmor = ["--security-opt" "apparmor=unconfined"];
+
+  # Applied at every start: overrides what the app saved, removes nothing.
+  holyarrsConfig = (pkgs.formats.yaml {}).generate "holyarrs.yaml" {
+    version = 1;
+
+    library_folders = [
+      {
+        path = "/bits/media/movies";
+        kind = "movie";
+        label = "movies";
+      }
+      {
+        path = "/bits/media/tv";
+        kind = "show";
+        label = "tv";
+      }
+    ];
+
+    downloaders = [
+      {
+        name = "qBittorrent";
+        kind = "qbittorrent";
+        url = "https://dl.sully.org:443";
+        allow_local_network = true;
+        category = "movies";
+        category_movies = "movies";
+        category_shows = "tv";
+        own_only = true;
+      }
+    ];
+
+    settings.naming = {
+      rename_on_import = true;
+      colon = "remove";
+      illegal = "remove";
+      folder_pattern = "{Movie.Title}.({year})";
+      file_pattern = "{Movie CleanTitle} {(Release Year)} {imdb-{ImdbId}} {edition-{Edition Tags}} {[Custom Formats]}{[Quality Full]}{[MediaInfo 3D]}{[MediaInfo VideoDynamicRangeType]}{[Mediainfo AudioCodec}{ Mediainfo AudioChannels}][{Mediainfo VideoCodec}]{-Release Group}";
+
+      show_rename_on_import = false;
+      show_colon = "remove";
+      show_illegal = "remove";
+      show_folder_pattern = "{Series.Title}";
+      season_folders = true;
+      season_folder_pattern = "Season.{season_padded}";
+      specials_folder = "Specials";
+    };
+  };
 in {
   modules.system.docker = {
     enable = true;
@@ -30,6 +78,7 @@ in {
         extraOptions = ["--network" "host"] ++ noAppArmor;
         environment = {
           HOLYARRS_ADDR = "127.0.0.1:6262";
+          HOLYARRS_CONFIG_FILE = "/config-file/holyarrs.yaml";
           HOLYARRS_ALLOWED_HOSTS = "holyarrs.sully.org";
           HOLYARRS_TRUSTED_PROXIES = "127.0.0.1";
           # /bits/media/tv is writable only by its owner and media (44).
@@ -40,6 +89,7 @@ in {
         volumes = [
           # Not under /opt/docker, which rustic excludes from backups.
           "/var/lib/holyarrs:/config"
+          "${holyarrsConfig}:/config-file/holyarrs.yaml:ro"
           "/bits/media:/bits/media"
         ];
       };
