@@ -8,7 +8,7 @@ rustPlatform.buildRustPackage rec {
   version = "0.0.10";
 
   src = fetchGit {
-    url = "git+ssh://git@github.com/dsully/syncinator";
+    url = "ssh://git@github.com/dsully/syncinator";
     rev = "9ce3dd5313beafaa1e93d5274a77776316fb74ba";
   };
 

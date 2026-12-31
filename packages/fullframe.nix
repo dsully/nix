@@ -9,7 +9,7 @@ rustPlatform.buildRustPackage rec {
   version = "0.1.0";
 
   src = fetchGit {
-    url = "git+ssh://git@github.com/dsully/fullframe";
+    url = "ssh://git@github.com/dsully/fullframe";
     rev = "cb929d69db56f5dfe593eaffa98373a459132b67";
   };
 

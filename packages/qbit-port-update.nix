@@ -14,7 +14,7 @@ then
     version = "0.0.2";
 
     src = fetchGit {
-      url = "git+ssh://git@github.com/dsully/qbit-port-update";
+      url = "ssh://git@github.com/dsully/qbit-port-update";
       rev = "7ed90e2d4feca6bcd0d23f8d8699a44801a044c8";
     };
 

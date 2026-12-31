@@ -9,7 +9,7 @@ rustPlatform.buildRustPackage {
   version = "0.1.1";
 
   src = fetchGit {
-    url = "https://github.com/dsully/git-remote-mcp";
+    url = "ssh://git@github.com/dsully/git-remote-mcp";
     rev = "d09a1e47a9853d8d77ba1852f855c0b6d1ff2ffc";
   };
 

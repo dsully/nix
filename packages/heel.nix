@@ -8,7 +8,7 @@ rustPlatform.buildRustPackage rec {
   version = "0.0.4";
 
   src = fetchGit {
-    url = "git+ssh://git@github.com/dsully/heel";
+    url = "ssh://git@github.com/dsully/heel";
     rev = "7ae9107021c97ec67cdcf87f5a5d1bd61c001cb1";
   };
 
