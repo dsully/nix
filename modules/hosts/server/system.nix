@@ -71,7 +71,7 @@
     ingress = [
       {
         hostname = "seerr.sully.org";
-        service = "http://localhost:5055";
+        service = "http://localhost:6262";
       }
       {
         hostname = "photos.sully.org";

@@ -25,7 +25,7 @@
 		resolvers 1.1.1.1 1.0.0.1
 	}
 
-	@syncthing host syncthing.sully.org
+        @syncthing host syncthing.sully.org
 	handle @syncthing {
 		reverse_proxy https://127.0.0.1:8384 {
 			header_up Host syncthing.sully.org
@@ -57,21 +57,6 @@
 		}
 	}
 
-	@maintainerr host maintainerr.sully.org
-	handle @maintainerr {
-		reverse_proxy 127.0.0.1:6246
-	}
-
-	@tracearr host tracearr.sully.org
-	handle @tracearr {
-		reverse_proxy 127.0.0.1:3000
-	}
-
-	@seerr host seerr.sully.org
-	handle @seerr {
-		reverse_proxy 127.0.0.1:5055
-	}
-
 	@homebridge host homebridge.sully.org
 	handle @homebridge {
 		reverse_proxy 127.0.0.1:8581
@@ -95,12 +80,6 @@
 	@prowlarr host prowlarr.sully.org
 	handle @prowlarr {
 		reverse_proxy 127.0.0.1:9696
-	}
-
-	# Bazaar
-	@subtitles host subtitles.sully.org
-	handle @subtitles {
-		reverse_proxy 127.0.0.1:6767
 	}
 
 	@stash host stash.sully.org
@@ -163,11 +142,6 @@
 	@beszel host beszel.sully.org
 	handle @beszel {
 		reverse_proxy 127.0.0.1:8090
-	}
-
-	@backblaze host backblaze.sully.org
-	handle @backblaze {
-		reverse_proxy 127.0.0.1:8082
 	}
 
 	@cockpit host cockpit.sully.org
