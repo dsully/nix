@@ -5,7 +5,7 @@
   system-manager,
   ...
 }: let
-  inherit (config.modules.system) comfyui invokeai;
+  inherit (config.modules.system) arrs comfyui invokeai;
 
   caddyfile = pkgs.writeText "Caddyfile" (lib.replaceStrings
     ["# @invokeai@" "# @comfyui@"]
@@ -84,12 +84,18 @@
   };
 in {
   options.modules.system = {
+    arrs.enable = lib.mkEnableOption "Sonarr and Radarr";
     comfyui.enable = lib.mkEnableOption "ComfyUI and its Caddy routes";
+    holyarrs.enable = lib.mkEnableOption "the HolyArrs container";
     invokeai.enable = lib.mkEnableOption "InvokeAI and its Caddy routes";
   };
 
   config = {
     modules.system = {
+      # Data stays in /var/lib when any of these is off.
+      arrs.enable = false;
+      holyarrs.enable = true;
+
       opnix = {
         enable = true;
         secrets = [
@@ -262,8 +268,8 @@ in {
         };
       };
 
-      sonarr = arrService "sonarr" "media";
-      radarr = arrService "radarr" "media";
+      sonarr = lib.mkIf arrs.enable (arrService "sonarr" "media");
+      radarr = lib.mkIf arrs.enable (arrService "radarr" "media");
       prowlarr = arrService "prowlarr" "prowlarr";
 
       beszel-hub = smService {

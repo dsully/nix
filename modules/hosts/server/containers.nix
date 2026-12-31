@@ -1,5 +1,9 @@
 # Each entry becomes a `docker-<name>` systemd unit.
-_: let
+{
+  config,
+  lib,
+  ...
+}: let
   # On kernel 7.3, docker-default denies signals to the stacked peer label
   # docker-default//&unconfined, which breaks containers that signal their own
   # processes or threads.
@@ -54,6 +58,26 @@ in {
         extraOptions = [
           "--network"
           "host"
+        ];
+      };
+
+      # Host network so it can reach qBittorrent in the VPN namespace and stay bound to 127.0.0.1.
+      holyarrs = lib.mkIf config.modules.system.holyarrs.enable {
+        image = "docker.io/holyarrs/holyarrs:latest";
+        extraOptions = ["--network" "host"] ++ noAppArmor;
+        environment = {
+          HOLYARRS_ADDR = "127.0.0.1:6262";
+          HOLYARRS_ALLOWED_HOSTS = "holyarrs.sully.org";
+          HOLYARRS_TRUSTED_PROXIES = "127.0.0.1";
+          # /bits/media/tv is writable only by its owner and media (44).
+          PGID = "44";
+          PUID = "1000";
+          UMASK = "002";
+        };
+        volumes = [
+          # Not under /opt/docker, which rustic excludes from backups.
+          "/var/lib/holyarrs:/config"
+          "/bits/media:/bits/media"
         ];
       };
 

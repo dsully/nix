@@ -87,6 +87,11 @@
 		reverse_proxy 127.0.0.1:8989
 	}
 
+	@holyarrs host holyarrs.sully.org
+	handle @holyarrs {
+		reverse_proxy 127.0.0.1:6262
+	}
+
 	@prowlarr host prowlarr.sully.org
 	handle @prowlarr {
 		reverse_proxy 127.0.0.1:9696
