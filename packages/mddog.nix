@@ -34,6 +34,11 @@ in
 
     cargoHash = "sha256-BlO/W3mp7vNbKEbB7dq/ePfn5vS40UQxMMtowEYw6X0=";
 
+    env = {
+      CARGO_PROFILE_RELEASE_LTO = "thin";
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+    };
+
     nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [makeWrapper];
 
     # --set-default keeps a FONTCONFIG_FILE that the caller already set.

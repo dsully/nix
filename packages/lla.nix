@@ -27,7 +27,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [oniguruma];
 
-  env.RUSTONIG_SYSTEM_LIBONIG = true;
+  env = {
+    CARGO_PROFILE_RELEASE_LTO = "thin";
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+    RUSTONIG_SYSTEM_LIBONIG = true;
+  };
 
   cargoHash = "sha256-mO3/4vdOPlyVPov1sE0oVB3TwSlCfG2K/d++nO7A820=";
   cargoBuildFlags = ["--workspace"];

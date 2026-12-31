@@ -14,7 +14,12 @@ rustPlatform.buildRustPackage rec {
 
   cargoHash = "sha256-74ZW2i36BGF+GqS2GHbRbyLqtORgtL1qxkRi3DTjFJI=";
 
-  env.SYNCINATOR_VERSION = "${version}+${src.shortRev}";
+  env = {
+    SYNCINATOR_VERSION = "${version}+${src.shortRev}";
+    CARGO_PROFILE_RELEASE_LTO = "thin";
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+  };
+
   nativeBuildInputs = [installShellFiles];
 
   # nixpkgs' cargo-setup-hook sets this, which overrides rusqlite's `bundled` feature.

@@ -21,6 +21,12 @@ rustPlatform.buildRustPackage rec {
   };
 
   cargoHash = "sha256-23tQmWKFlO1C/i+0HfBdyanG4Vx7TMxTb8MGnxZDVuw=";
+
+  env = {
+    CARGO_PROFILE_RELEASE_LTO = "thin";
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+  };
+
   cargoBuildFlags = ["--package" pname];
   doCheck = false;
 

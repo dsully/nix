@@ -25,6 +25,12 @@ rustPlatform.buildRustPackage rec {
   };
 
   cargoHash = "sha256-6Sq3tyzswjy6ZyZSjzeW61n7QVFpkCBOMZ49ezsaeS0=";
+
+  env = {
+    CARGO_PROFILE_RELEASE_LTO = "thin";
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+  };
+
   doCheck = false;
 
   nativeBuildInputs = [
