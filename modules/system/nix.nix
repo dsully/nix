@@ -158,8 +158,6 @@ in {
           lazy-trees = true;
         };
 
-      nixpkgs.config.allowUnfree = true;
-
       # `ttl` (mtr replacement) needs root for raw sockets. The `mtr` fish
       # wrapper resolves it to its /nix/store path before invoking sudo, so
       # this store-path glob matches. Applies on every host.

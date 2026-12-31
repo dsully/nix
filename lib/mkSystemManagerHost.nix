@@ -26,9 +26,8 @@ args @ {
       specialArgs =
         specialArgs
         // {
-          inherit pkgs;
           system-manager = inputs.system-manager.packages.${pkgs.stdenv.hostPlatform.system}.default;
         };
-      inherit modules;
+      modules = modules ++ [{nixpkgs.pkgs = pkgs;}];
     };
 }
