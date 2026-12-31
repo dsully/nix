@@ -57,4 +57,25 @@ function M.cwd_of(block_id)
     return M.path_of(ok and r and r.pwd)
 end
 
+-- Shows a session of another host in the app. rex.client.queue only finds sessions on this Mac's server, so the host
+-- asks the app instead, under the client ID that the app has there. Needs Remote Control turned on in the app.
+-- https://discord.com/channels/1546797889009881158/1581773106199138305
+function M.select_remote(host, session_id, window_id)
+    local attached, err = host.call("session.attach", { session_id = session_id })
+
+    if attached == nil then
+        error(err, 0)
+    end
+
+    local _, perform_err = host.call("client.perform", {
+        client_id = attached.client_id,
+        action = "session.select",
+        args = { session_id = session_id, window_id = window_id },
+    })
+
+    if perform_err ~= nil then
+        error(perform_err, 0)
+    end
+end
+
 return M

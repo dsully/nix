@@ -1,3 +1,4 @@
+local util = require("util")
 -- Parse a terminal's reported pwd (OSC 7 file:// URL or plain path).
 local function parse_pwd(pwd)
     if type(pwd) ~= "string" or pwd == "" then
@@ -131,10 +132,14 @@ rex.action({
         -- only the revision number, so Rex.app fetches session.view asynchronously.
         rex.exec({ "/bin/sleep", "0.05" })
 
-        pcall(rex.client.queue, "session.select", {
-            session_id = ctx.session_id,
-            window_id = created.window_id,
-        })
+        if ctx.server then
+            util.select_remote(rex, ctx.session_id, created.window_id)
+        else
+            pcall(rex.client.queue, "session.select", {
+                session_id = ctx.session_id,
+                window_id = created.window_id,
+            })
+        end
 
         return { window_id = created.window_id }
     end,

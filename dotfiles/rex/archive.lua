@@ -199,15 +199,16 @@ function M.snapshot(session_id)
     return entry, losses
 end
 
--- Opens an archive entry as a new session. Returns its session and active window IDs.
-function M.restore(entry)
+-- Opens an archive entry as a new session on host, which is rex or a rex.server. Returns its session and active window
+-- IDs.
+function M.restore(host, entry)
     local windows = {}
 
     for _, window in ipairs(entry.windows) do
         windows[#windows + 1] = { window_label = window.label, layout = restored_layout(window.layout) }
     end
 
-    local session = check(rex.call("session.create", { label = entry.label, initial_windows = windows }))
+    local session = check(host.call("session.create", { label = entry.label, initial_windows = windows }))
 
     local active = (session.initial_windows or {})[entry.active or 1]
 
@@ -242,19 +243,19 @@ function M.next_in_order(sessions, session_id, label)
     return others[1] and others[1].session_id
 end
 
--- Calls fn(session_id) attached to the session, which Rex requires for reading its blocks and closing it. An action is
--- already attached to its own session.
-local function attached(ctx, session_id, fn)
+-- Calls fn(session_id) attached to the session on host, which Rex requires for reading its blocks and closing it. An
+-- action is already attached to its own session.
+local function attached(ctx, host, session_id, fn)
     local current = session_id == ctx.session_id
 
     if not current then
-        check(rex.call("session.attach", { session_id = session_id }))
+        check(host.call("session.attach", { session_id = session_id }))
     end
 
     local ok, first, second = pcall(fn, session_id)
 
     if not current then
-        rex.call("session.detach", { session_id = session_id })
+        host.call("session.detach", { session_id = session_id })
     end
 
     if not ok then
@@ -269,7 +270,8 @@ local function archive(ctx, session_ids)
     local entries, losses = {}, {}
 
     for _, session_id in ipairs(session_ids) do
-        local entry, lost = attached(ctx, session_id, M.snapshot)
+        local entry, lost = attached(ctx, rex, session_id, M.snapshot)
+        entry.server = ctx.server
 
         -- The session the action runs in closes last.
         table.insert(entries, session_id == ctx.session_id and #entries + 1 or 1, entry)
@@ -296,7 +298,7 @@ local function archive(ctx, session_ids)
     for _, entry in ipairs(entries) do
         M.add(entry)
 
-        local ok, err = pcall(attached, ctx, entry.id, function()
+        local ok, err = pcall(attached, ctx, rex, entry.id, function()
             check(rex.call("session.destroy", { session_id = entry.id }))
         end)
 
@@ -362,17 +364,28 @@ rex.action({
             return
         end
 
-        local session_id, window_id = M.restore(entry)
+        -- With a remote session focused, rex.call goes to that host and nothing reaches this Mac's server.
+        if ctx.server and not entry.server then
+            error(entry.label .. " was archived on this Mac. Select a session on this Mac, then restore it.", 0)
+        end
+
+        local host = entry.server and rex.server(entry.server) or rex
+        local session_id, window_id = M.restore(host, entry)
         M.remove(entry.id)
 
-        rex.client.queue("session.select", { session_id = session_id, window_id = window_id })
-        attached(ctx, session_id, function()
-            local sessions = check(rex.call("session.list")).sessions or {}
-            check(rex.call("session.move", {
+        attached(ctx, host, session_id, function()
+            local sessions = check(host.call("session.list")).sessions or {}
+            check(host.call("session.move", {
                 session_id = session_id,
                 before_session_id = M.next_in_order(sessions, session_id, entry.label),
             }))
         end)
+
+        if entry.server then
+            util.select_remote(host, session_id, window_id)
+        else
+            rex.client.queue("session.select", { session_id = session_id, window_id = window_id })
+        end
     end,
 })
 
