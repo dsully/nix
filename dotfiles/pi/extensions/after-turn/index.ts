@@ -1,8 +1,7 @@
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
 import { normalizeContext } from "@earendil-works/pi-ai";
-import { convertToLlm, copyToClipboard, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { type TuiMouseEvent, wrapTextWithAnsi } from "@earendil-works/pi-tui";
-import { errorMessage } from "../lib/error.js";
+import { convertToLlm, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { type TUI, type TuiMouseEvent, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
 import { textOf } from "../lib/text.js";
 import { registerGhost } from "./ghost.js";
 import { oneLine, stripTags } from "./text.js";
@@ -20,38 +19,48 @@ const MIN_TURNS = 3;
 // Within the prompt cache's 5 minutes, so the recap reuses it
 const RECAP_DELAY_MS = 3 * 60_000;
 
+// Nerd Font md-content_copy and md-import
+const COPY_ICON = "  \u{f018f}  ";
+const INSERT_ICON = "\u{f02fa}  ";
+
+// TS-private on fullscreen pi-tui: copies, then shows Pi's own "Copied!" or the error in the top right corner
+type ClipboardScreen = { copyTextToClipboard?(text: string): Promise<boolean> };
+
 export default function (pi: ExtensionAPI) {
   let lastRequest: AgentMessage[] = [];
   let pending: AbortController | undefined;
   let recapTimer: ReturnType<typeof setTimeout> | undefined;
   let currentCtx: ExtensionContext | undefined;
+  let screen: ClipboardScreen | undefined;
   const suggest = registerGhost(pi);
 
-  const copyNote = async (note: string) => {
-    try {
-      await copyToClipboard(note);
-      currentCtx?.ui.notify("Copied");
-    } catch (error) {
-      currentCtx?.ui.notify(`Could not copy: ${errorMessage(error)}`, "error");
-    }
+  const copyNote = (note: string) => {
+    if (screen?.copyTextToClipboard) void screen.copyTextToClipboard(note);
+    else currentCtx?.ui.notify("Could not copy: Pi's clipboard method is missing", "error");
   };
 
-  const registerNote = (type: string, label: string, color: "warning" | "toolTitle") =>
+  const registerNote = (type: string, icons: string, name: string, color: "warning" | "toolTitle") => {
+    const indent = visibleWidth(icons + name);
+    const insertStart = icons.includes(INSERT_ICON) ? visibleWidth(COPY_ICON) : Infinity;
     pi.registerEntryRenderer<string>(type, (entry, _options, theme) => ({
       invalidate() {},
       render: (width: number) =>
-        wrapTextWithAnsi(`${entry.data ?? ""} 📋 copy`, Math.max(10, width - label.length - 1)).map(
-          (line, i) => (i === 0 ? theme.fg(color, label) : " ".repeat(label.length)) + theme.fg("muted", line),
+        wrapTextWithAnsi(entry.data ?? "", Math.max(10, width - indent - 1)).map(
+          (line, i) =>
+            (i === 0 ? theme.fg("muted", icons) + theme.fg(color, name) : " ".repeat(indent)) + theme.fg("muted", line),
         ),
       handleMouse(event: TuiMouseEvent) {
         if (event.type !== "click" || event.button !== "left") return undefined;
-        void copyNote(entry.data ?? "");
+        const onInsert = event.y === 0 && event.x >= insertStart && event.x < visibleWidth(icons);
+        if (onInsert) currentCtx?.ui.pasteToEditor(entry.data ?? "");
+        else copyNote(entry.data ?? "");
         return { handled: true };
       },
     }));
+  };
 
-  registerNote("heads-up", "  Heads-up    ", "warning");
-  registerNote("recap", "  Recap  ", "toolTitle");
+  registerNote("heads-up", COPY_ICON + INSERT_ICON, "Heads-up    ", "warning");
+  registerNote("recap", COPY_ICON, "Recap  ", "toolTitle");
 
   const reset = async () => {
     clearTimeout(recapTimer);
@@ -62,6 +71,11 @@ export default function (pi: ExtensionAPI) {
   pi.on("session_tree", reset);
   pi.on("session_start", async (_event, ctx) => {
     currentCtx = ctx;
+    if (ctx.mode === "tui")
+      ctx.ui.setWidget("after-turn-screen", (tui: TUI) => {
+        screen = tui as unknown as ClipboardScreen;
+        return { render: () => [], invalidate() {} };
+      });
     await reset();
   });
   pi.on("session_shutdown", reset);
