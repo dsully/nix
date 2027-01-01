@@ -15,8 +15,19 @@ build: (_xcode "Debug")
 
 release: (_xcode "Release")
 
+# Precompiled Metal headers store absolute paths, so a renamed repo cannot reuse its build output.
+# Xcode records the path with symlinks resolved and /private removed.
 [working-directory: justfile_directory()]
-_xcode config:
+_drop-moved-cache:
+    @old=$(plutil -extract WorkspacePath raw .build/xcode/info.plist 2>/dev/null) || exit 0; \
+        here=$(pwd -P); here=${here#/private}; \
+        case "$old" in \
+            "$here"|"$here"/*) ;; \
+            *) echo "Repo moved from $old, clearing build cache"; rm -rf .build/xcode/Build .build/xcode/info.plist;; \
+        esac
+
+[working-directory: justfile_directory()]
+_xcode config: _drop-moved-cache
     @xcodebuild build -scheme {{quote(scheme)}} -configuration {{quote(config)}} \
         -destination "platform=macOS,arch=$(uname -m),variant=macos" \
         -derivedDataPath .build/xcode -skipPackageUpdates \
