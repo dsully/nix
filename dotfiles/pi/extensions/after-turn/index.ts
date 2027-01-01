@@ -1,7 +1,8 @@
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
 import { normalizeContext } from "@earendil-works/pi-ai";
-import { convertToLlm, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { wrapTextWithAnsi } from "@earendil-works/pi-tui";
+import { convertToLlm, copyToClipboard, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { type TuiMouseEvent, wrapTextWithAnsi } from "@earendil-works/pi-tui";
+import { errorMessage } from "../lib/error.js";
 import { textOf } from "../lib/text.js";
 import { registerGhost } from "./ghost.js";
 import { oneLine, stripTags } from "./text.js";
@@ -23,15 +24,30 @@ export default function (pi: ExtensionAPI) {
   let lastRequest: AgentMessage[] = [];
   let pending: AbortController | undefined;
   let recapTimer: ReturnType<typeof setTimeout> | undefined;
+  let currentCtx: ExtensionContext | undefined;
   const suggest = registerGhost(pi);
+
+  const copyNote = async (note: string) => {
+    try {
+      await copyToClipboard(note);
+      currentCtx?.ui.notify("Copied");
+    } catch (error) {
+      currentCtx?.ui.notify(`Could not copy: ${errorMessage(error)}`, "error");
+    }
+  };
 
   const registerNote = (type: string, label: string, color: "warning" | "toolTitle") =>
     pi.registerEntryRenderer<string>(type, (entry, _options, theme) => ({
       invalidate() {},
       render: (width: number) =>
-        wrapTextWithAnsi(entry.data ?? "", Math.max(10, width - label.length - 1)).map(
+        wrapTextWithAnsi(`${entry.data ?? ""} 📋 copy`, Math.max(10, width - label.length - 1)).map(
           (line, i) => (i === 0 ? theme.fg(color, label) : " ".repeat(label.length)) + theme.fg("muted", line),
         ),
+      handleMouse(event: TuiMouseEvent) {
+        if (event.type !== "click" || event.button !== "left") return undefined;
+        void copyNote(entry.data ?? "");
+        return { handled: true };
+      },
     }));
 
   registerNote("heads-up", "  Heads-up    ", "warning");
@@ -44,7 +60,10 @@ export default function (pi: ExtensionAPI) {
   };
   pi.on("agent_start", reset);
   pi.on("session_tree", reset);
-  pi.on("session_start", reset);
+  pi.on("session_start", async (_event, ctx) => {
+    currentCtx = ctx;
+    await reset();
+  });
   pi.on("session_shutdown", reset);
 
   // The messages pi last sent, so side requests start with the same prefix and reuse its prompt cache
