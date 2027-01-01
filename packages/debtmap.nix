@@ -6,11 +6,11 @@
   packages = {
     aarch64-darwin = {
       suffix = "aarch64-apple-darwin";
-      hash = "sha256-w/Di+zHB5KvxG3w7keuBE1i/3jhGjeX2qv2G9xcWTNU=";
+      hash = "sha256-63JIM2IMlJgYdebVXqyr7IzsIIVnTrevZhEw1Sm1cVY=";
     };
     x86_64-linux = {
       suffix = "x86_64-unknown-linux-gnu";
-      hash = "sha256-m7H33AXtEZMn9ilX0mspG0UBmQ8ixTPfJiuGqCkkR1Y=";
+      hash = "sha256-jg9X7QynXb2UFUuVbZt6RUYd0eeHt9GGm9Jl8PLsGG8=";
     };
   };
   source =
@@ -19,7 +19,7 @@
 in
   pkgs.stdenv.mkDerivation rec {
     pname = "debtmap";
-    version = "0.24.1";
+    version = "0.25.0";
 
     src = pkgs.fetchurl {
       url = "https://github.com/iepathos/debtmap/releases/download/${version}/debtmap-${source.suffix}.tar.gz";
