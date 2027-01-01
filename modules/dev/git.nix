@@ -339,6 +339,7 @@ in
 
           user = {
             name = config.system.fullName;
+            email = lib.mkDefault email;
             useConfigOnly = true;
           };
         };
