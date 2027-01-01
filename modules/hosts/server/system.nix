@@ -22,7 +22,7 @@
         }
       '')
       (lib.optionalString holyarrs.enable ''
-        @holyarrs host holyarrs.sully.org
+        @holyarrs host holyarrs.sully.org seerr.sully.org
         handle @holyarrs {
           reverse_proxy 127.0.0.1:6262
         }
