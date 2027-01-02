@@ -13,7 +13,6 @@ mkUserModule {
         [
           alejandra
           deadnix
-          flake-checker
           nurl
           statix
         ]

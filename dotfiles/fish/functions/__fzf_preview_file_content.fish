@@ -19,7 +19,7 @@ function __fzf_preview_file_content --description 'Preview file content'
 
     switch $path
         case "*.md"
-            command mdterm --theme dark $path
+            command mdd $path
 
         case "*.plist"
             command plutil -p $path

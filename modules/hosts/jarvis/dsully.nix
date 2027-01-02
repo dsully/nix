@@ -19,10 +19,9 @@
 
     packages = with pkgs;
       [
-        zls
+        # zls
       ]
       ++ (with perSystem.self; [
-        autorebase
         tripsy-cli
       ]);
 

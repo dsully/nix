@@ -163,11 +163,9 @@
 
   hooks = import ./hooks.nix {inherit config lib pkgs;};
 
-  # Servers that must launch directly, never via mcp-mux. indxr serves a
-  # workspace-scoped index from the client's CWD, so a shared mux process would
-  # bind it to the wrong workspace for every other session. HTTP servers (with
-  # a `url`) have no process to mux.
-  noMuxServers = ["indxr"];
+  # Servers that must launch directly, never via mcp-mux.
+  # HTTP servers (with a `url`) have no process to mux.
+  noMuxServers = [];
 
   mcpServersMuxed =
     lib.mapAttrs (

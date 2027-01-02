@@ -21,9 +21,9 @@ in
     home = {
       home = {
         packages = with pkgs; [
-          cargo-autoinherit
+          # cargo-autoinherit
           cargo-binstall
-          cargo-bloat
+          # cargo-bloat
           cargo-bump
           cargo-cache
           cargo-clone
@@ -32,24 +32,24 @@ in
           cargo-edit
           cargo-expand
           cargo-features-manager
-          cargo-flamegraph
-          cargo-hakari
+          # cargo-flamegraph
+          # cargo-hakari
           cargo-insta
-          cargo-llvm-lines
+          # cargo-llvm-lines
           cargo-machete
-          cargo-msrv
+          # cargo-msrv
           cargo-nextest
           cargo-run-bin
           cargo-shear
           cargo-sort
-          cargo-tarpaulin
+          # cargo-tarpaulin
           cargo-udeps
           cargo-unused-features
-          cargo-wizard
+          # cargo-wizard
           mbx
-          rustcat
+          # rustcat
           rustup
-          samply
+          # samply
         ];
 
         # mbx's cargo shim must precede rustup's ~/.cargo/bin/cargo; it drops itself from PATH to find the real one.

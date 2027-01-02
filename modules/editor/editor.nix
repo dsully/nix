@@ -25,7 +25,6 @@ in
 
         packages = with pkgs;
           [
-            commitlint-rs
             crates-lsp
             emmylua-ls
             emmylua-check

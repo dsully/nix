@@ -24,7 +24,6 @@ mkUserModule {
           gnutar
           iperf3
           ipmitool
-          mdterm
           moor
           p7zip
           q
@@ -46,7 +45,6 @@ mkUserModule {
         ++ (with my.pkgs; [
           clean-dev-dirs
           mddog
-          tkmp
           xdg-open-svc
         ]);
     };

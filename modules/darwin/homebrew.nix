@@ -40,7 +40,6 @@ mkSystemModule {
         "font-sf-mono-for-powerline"
         "ifuryst/open-computer-use/open-computer-use"
         "little-snitch"
-        "mattt/tap/Companion"
         "mattt/tap/iMCP"
         "monodraw"
         "mstormer/tap/ffwd"

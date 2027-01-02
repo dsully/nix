@@ -37,14 +37,9 @@ in
 
         packages = with pkgs;
           [
-            deadbranch
-            git-dive
             git-ignore
             git-quick-stats
-            git-sizer
-            git-trim
             git-who
-            lazyworktree
           ]
           ++ (with my.pkgs; [
             heel

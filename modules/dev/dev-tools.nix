@@ -12,12 +12,10 @@ mkUserModule {
       packages = with pkgs;
         [
           ast-grep
-          gibo
           gnused
           hyperfine
           jq
-          resvg
-          scc
+          scc # aliased to "loc"
           sqlite
           xq-xml
         ]
