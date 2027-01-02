@@ -3,11 +3,11 @@ import "aliases.just"
 
 [working-directory: justfile_directory()]
 fmt:
-    @cargo fmt --all
+    @cargo +nightly fmt --all
 
 [working-directory: justfile_directory()]
 format-check:
-    @cargo fmt --all -- --check
+    @cargo +nightly fmt --all -- --check
 
 [working-directory: justfile_directory()]
 lint:
