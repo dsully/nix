@@ -10,11 +10,11 @@ buildGo127Module rec {
   src = fetchFromGitHub {
     owner = "stubbedev";
     repo = "shell-lsp";
-    rev = "4c9e74c25a5553af7c26c666764e54e14d7c77e0";
-    hash = "sha256-9WIgLga/DSQwrXgX1bTgqiA7p5VCEex78W3tW/Dig5M=";
+    rev = "6997beea916a9bb1bf39c1fd10e76b51fd82d279";
+    hash = "sha256-wRgo1FB+gPDnvTrIz4c1dsjz8NVJOGzl2jH8Mf5TDp8=";
   };
 
-  vendorHash = "sha256-PkILE63+GugL/GFu7NPMUPHH2hOAwdHwrFqdLojWWow=";
+  vendorHash = "sha256-PX7D9rTg5Z64HIEAzyQYCUUoWr19KSB2jwZyYagUsPg=";
   doCheck = false;
 
   subPackages = ["."];
