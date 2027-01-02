@@ -271,10 +271,10 @@ in
           enabled = false;
         };
 
-        # Rex's own guard, inlined: ssh keeps only the first SetEnv, so it must carry Host *'s too.
+        # Rex's own guard, inlined. ssh keeps only the first SetEnv, so a SetEnv in Host * must be merged in here.
         ssh.settings."0-rex-terminfo" = {
           header = ''Match exec "[ \"$TERM\" = xterm-rex ] && ! grep -qxF -- %h '${homeDir}/.config/rex/terminfo-hosts' 2>/dev/null"'';
-          SetEnv = {TERM = "xterm-256color";} // config.programs.ssh.settings."*".data.SetEnv;
+          SetEnv.TERM = "xterm-256color";
         };
 
         onepassword-secrets.secrets.rexPackageToken = {

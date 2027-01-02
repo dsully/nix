@@ -1,9 +1,9 @@
---- Every nvim in a Rex pane writes <state>/<pid>.json so NvimOpen.app can
+--- Every nvim in a Rex pane writes <state>/<pid>.json so RexOpen.app can
 --- send clicked files to it. Written atomically, and only once the RPC
 --- server exists, so a reader never sees a registration it cannot reach.
 local M = {}
 
--- Substituted by nvim-open.nix with the directory NvimOpen reads.
+-- Substituted by nvim-open.nix with the directory RexOpen reads.
 local STATE = "@state@"
 
 local function reg_path()

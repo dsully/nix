@@ -8,18 +8,6 @@
   inherit (config.home) homeDirectory;
   inherit (config.system) hostName;
 
-  withRemoteForwards = block:
-    block
-    // {
-      RemoteForward = map (port: {
-        bind = {inherit port;};
-        host = {
-          address = "localhost";
-          inherit port;
-        };
-      }) (lib.range 2224 2226);
-    };
-
   # Tailscale CLI lives in different places depending on how it was installed.
   # On jarvis it's the `tailscale-app` cask; on the Linux server it's a daemon
   # package. Either way an absolute path is needed because `Match exec` runs
@@ -68,9 +56,7 @@
     else "${tsPeerOnline} ${name}";
 
   # ControlMaster=no only prevents *creating* a master; ssh will still reuse an
-  # existing socket at ControlPath. Since SetEnv/SendEnv are applied once at
-  # master setup, a stale master makes these hosts serve empty SSH_CLIENT_*.
-  # ControlPath=none is the only setting that guarantees a fresh connection.
+  # existing socket at ControlPath. ControlPath=none guarantees a fresh connection.
   muxOff = {
     ControlMaster = "no";
     ControlPersist = "no";
@@ -85,39 +71,30 @@
   dual = {
     zap = {
       ip = "172.104.194.233";
-      forward = true;
       mux = true;
       aliases = ["er"];
     };
     ca = {
       ip = "192.46.222.69";
       ts = "ca.tail2ca1.ts.net.";
-      forward = false;
       mux = false;
     };
     tnt = {
       ip = "172.236.14.101";
       ts = "tnt.tail2ca1.ts.net.";
-      forward = false;
       mux = false;
     };
     server = {
       ip = "10.0.0.100";
       ts = "server.tail2ca1.ts.net.";
-      forward = true;
       mux = true;
     };
   };
 
-  mkHost = _: s: let
-    base = {HostName = s.ip;} // lib.optionalAttrs (!s.mux) muxOff;
-  in
-    if s.forward
-    then withRemoteForwards base
-    else base;
+  mkHost = _: s: {HostName = s.ip;} // lib.optionalAttrs (!s.mux) muxOff;
 
   # Key each Host block on its primary name plus any aliases ("Host zap er")
-  # so an alias inherits the same HostName, forwards, and mux settings.
+  # so an alias inherits the same HostName and mux settings.
   mkHostBlocks =
     lib.mapAttrs' (n: s:
       lib.nameValuePair (lib.concatStringsSep " " ([n] ++ (s.aliases or []))) (mkHost n s));
@@ -178,11 +155,6 @@ in
                 IdentityAgent = "SSH_AUTH_SOCK";
                 UseKeychain = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin "yes";
                 SendEnv = "COLORTERM TERM_PROGRAM TERM_PROGRAM_VERSION";
-                SetEnv = {
-                  SSH_CLIENT_HOME = homeDirectory;
-                  SSH_CLIENT_MOUNT = "/Volumes";
-                  SSH_CLIENT_OS = "Darwin";
-                };
               };
 
               "github.com" = {

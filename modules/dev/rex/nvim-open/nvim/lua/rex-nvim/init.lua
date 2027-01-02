@@ -1,4 +1,4 @@
---- Opens files sent by NvimOpen.app over RPC (--remote-expr + luaeval).
+--- Opens files sent by RexOpen.app over RPC (--remote-expr + luaeval).
 --- Not --remote: its :drop runs in the current window, so it fails in a
 --- 'winfixbuf' sidebar, replaces a sidebar's buffer otherwise, and stops on
 --- the swap-file prompt while the caller waits.

@@ -1,5 +1,5 @@
 -- rex do nvim-open.lua --args '{"nvim":NVIM,"session":SESSION?,"focus":[[SESSION, BLOCK], ...],"files":[[PATH, LINE, COL], ...]}'
--- NvimOpen has already sent what it could to registered nvims; FOCUS lists the panes that took a file.
+-- RexOpen has already sent what it could to registered nvims; FOCUS lists the panes that took a file.
 -- Each remaining PATH (absolute, physical) opens in a new nvim tab in SESSION, the caller's, when given;
 -- else in the session whose terminal cwd is its deepest ancestor ($HOME and above never match);
 -- else in the "files" session.
@@ -117,7 +117,7 @@ for _, f in ipairs(ARGS.files or {}) do
     end
 end
 
--- NvimOpen may have just launched Rex.app; only the app can switch sessions.
+-- RexOpen may have just launched Rex.app; only the app can switch sessions.
 for _ = 1, shown and 50 or 0 do
     if app_connected() then
         rex.client.queue("session.select", { session_id = shown })

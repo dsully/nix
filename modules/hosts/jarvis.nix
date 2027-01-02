@@ -5,7 +5,6 @@ mkDarwinHost {
   userConfig = {
     cachix.enable = true;
     codex.enable = true;
-    paste.enable = true;
     pi.enable = true;
     rea.enable = true;
     rex.enable = true;
@@ -13,7 +12,6 @@ mkDarwinHost {
     ssh.opnixKey.enable = true;
     syncinator.enable = true;
     unifi.enable = true;
-    xdg-open-svc.enable = true;
   };
 
   extraModules = [

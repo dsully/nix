@@ -1,13 +1,13 @@
-// NvimOpen                             LaunchServices handler: files and rex-nvim:// URLs -> registered nvim or nvim-open.lua
-// NvimOpen open FILE[:LINE[:COL]]...   the same from a shell; inside Rex, only the caller's session ($REX_SESSION)
-// NvimOpen plist ID REX NVIM STATE ROUTE EXT...   print Info.plist (rex.nix activation)
-// NvimOpen icon BADGE OUT               write the Rex icon with a BADGE png in a dark corner as OUT.icns
-// NvimOpen bind|status [EXT...]        set or show the default app per extension (default: Info.plist's)
+// RexOpen                             LaunchServices handler: files and rex-nvim:// URLs -> registered nvim or nvim-open.lua
+// RexOpen open FILE[:LINE[:COL]]...   the same from a shell; inside Rex, only the caller's session ($REX_SESSION)
+// RexOpen plist ID REX NVIM STATE ROUTE EXT...   print Info.plist (rex.nix activation)
+// RexOpen icon BADGE OUT               write the Rex icon with a BADGE png in a dark corner as OUT.icns
+// RexOpen bind|status [EXT...]        set or show the default app per extension (default: Info.plist's)
 import AppKit
 import UniformTypeIdentifiers
 import UserNotifications
 
-// Generic types make macOS offer NvimOpen for every file; public.html makes it the web browser.
+// Generic types make macOS offer RexOpen for every file; public.html makes it the web browser.
 let forbidden: Set<String> = [
   "public.data", "public.item", "public.content", "public.text", "public.html", "public.xhtml",
 ]
@@ -18,12 +18,15 @@ func plist(
   _ id: String, _ rex: String, _ nvim: String, _ state: String, _ route: String, _ exts: [String]
 ) {
   // LaunchServices refuses a default handler for a dynamic type, so those get an imported one.
-  let imported = exts.filter { type($0).isDynamic || type($0).identifier == "\(id).\($0)" }
+  // UTType reports identifiers in lowercase.
+  let imported = exts.filter {
+    type($0).isDynamic || type($0).identifier == "\(id).\($0)".lowercased()
+  }
   let types = exts.map { imported.contains($0) ? "\(id).\($0)" : type($0).identifier }
   let info: [String: Any] = [
     "CFBundleIdentifier": id,
-    "CFBundleName": "NvimOpen",
-    "CFBundleExecutable": "NvimOpen",
+    "CFBundleName": "RexOpen",
+    "CFBundleExecutable": "RexOpen",
     "CFBundleIconFile": "AppIcon",
     "CFBundlePackageType": "APPL",
     "LSUIElement": true,
@@ -59,7 +62,7 @@ func icon(_ badge: String, _ out: String) {
     let nvim = NSImage(contentsOfFile: badge)
   else {
     FileHandle.standardError.write(
-      "NvimOpen: Rex or \(badge) not found, no icon\n".data(using: .utf8)!)
+      "RexOpen: Rex or \(badge) not found, no icon\n".data(using: .utf8)!)
     return
   }
   let base = NSWorkspace.shared.icon(forFile: rex.path)
@@ -95,7 +98,7 @@ func icon(_ badge: String, _ out: String) {
     CGImageDestinationAddImage(dest, rep.cgImage!, nil)
   }
   if !CGImageDestinationFinalize(dest) {
-    FileHandle.standardError.write("NvimOpen: writing \(out) failed\n".data(using: .utf8)!)
+    FileHandle.standardError.write("RexOpen: writing \(out) failed\n".data(using: .utf8)!)
   }
 }
 
@@ -105,7 +108,7 @@ func app(_ t: UTType) -> String {
 
 // macOS asks the user to confirm each change, so this waits for the answer.
 func bind(_ exts: [String]) {
-  for t in Set(exts.map(type)) where app(t) != "NvimOpen" && !forbidden.contains(t.identifier) {
+  for t in Set(exts.map(type)) where app(t) != "RexOpen" && !forbidden.contains(t.identifier) {
     var done = false
     NSWorkspace.shared.setDefaultApplication(at: Bundle.main.bundleURL, toOpen: t) { err in
       print(t.identifier, err.map { "not bound: \($0.localizedDescription)" } ?? "bound")
@@ -267,6 +270,25 @@ func route(_ files: [File], session: String?) -> (messages: [String], failed: Bo
 
 func under(_ dir: String, _ path: String) -> Bool { path.hasPrefix(dir + "/") }
 
+// rex-nvim://tower/PATH, which the `tower` fish function sends from a remote host.
+func isTower(_ url: URL) -> Bool { url.scheme == "rex-nvim" && url.host == "tower" }
+
+// Returns why it failed, or nil. url.path starts with "/", so gittower never reads it as a flag.
+func tower(_ url: URL) -> String? {
+  guard let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.fournova.Tower3")
+  else { return "Tower is not installed" }
+  let p = Process()
+  let err = Pipe()
+  p.executableURL = app.appendingPathComponent("Contents/Helpers/gittower")
+  p.arguments = ["open", url.path, "--new-window"]
+  p.standardError = err
+  p.standardOutput = FileHandle.nullDevice
+  do { try p.run() } catch { return "cannot run gittower: \(error.localizedDescription)" }
+  let msg = String(decoding: err.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+  p.waitUntilExit()
+  return p.terminationStatus == 0 ? nil : msg.trimmingCharacters(in: .whitespacesAndNewlines)
+}
+
 func showRex(activate: Bool) {
   let cfg = NSWorkspace.OpenConfiguration()
   cfg.activates = activate
@@ -277,8 +299,13 @@ func showRex(activate: Bool) {
 
 final class Handler: NSObject, NSApplicationDelegate {
   func application(_: NSApplication, open urls: [URL]) {
+    let failures = urls.filter(isTower).compactMap(tower)
+    if !failures.isEmpty { notify(failures.joined(separator: "\n")) }
+    let files = urls.filter { !isTower($0) }
+    guard !files.isEmpty else { return NSApp.terminate(nil) }
+
     showRex(activate: false)  // nvim-open.lua waits for the app before switching its session.
-    let result = route(urls.map(target), session: nil)
+    let result = route(files.map(target), session: nil)
     if !result.messages.isEmpty { notify(result.messages.joined(separator: "\n")) }
     showRex(activate: true)
     NSApp.terminate(nil)

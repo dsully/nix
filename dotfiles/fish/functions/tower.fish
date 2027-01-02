@@ -3,18 +3,8 @@ function tower -d "Open Tower for directory (default: Git root)"
     set -q paths[1]; or set paths (git rev-parse --show-toplevel)
 
     if test (uname) = Linux
-        if not set -q SSH_CLIENT_MOUNT
-            echo "SSH_CLIENT_MOUNT is not set"
-            return 1
-        end
-
-        set -l remotePath (string join " " -- $paths)
-
-        if string match -q "/home*" $remotePath
-            set remotePath "$SSH_CLIENT_MOUNT$remotePath"
-        end
-
-        printf "%s" "-a Tower $remotePath" | nc -q1 localhost 2226
+        # The Mac mounts this host's /home and /bits under /Volumes; RexOpen.app opens the URL in Tower.
+        rex-open rex-nvim://tower/Volumes(path resolve -- $paths | string escape --style=url)
         return
     end
 

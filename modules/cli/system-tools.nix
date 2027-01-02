@@ -45,7 +45,6 @@ mkUserModule {
         ++ (with my.pkgs; [
           clean-dev-dirs
           mddog
-          xdg-open-svc
         ]);
     };
 
