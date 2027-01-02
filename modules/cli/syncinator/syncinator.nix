@@ -40,6 +40,14 @@
   everywhere = lib.genAttrs (lib.attrNames hosts) (_: "both");
 
   paths = {
+    archive = {
+      path = "~/dev/archive";
+      modes = {
+        jarvis = "both";
+        server = "both";
+      };
+    };
+
     forked = {
       path = "~/dev/forked";
       modes = {
