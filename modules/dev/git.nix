@@ -47,7 +47,6 @@ in
             lazyworktree
           ]
           ++ (with my.pkgs; [
-            autorebase
             heel
           ]);
       };
