@@ -5,6 +5,7 @@
     "codex-autoresearch": "github:leo-lilinxiao/codex-autoresearch",
     "devshell": "github:numtide/devshell",
     "flake-parts": "github:hercules-ci/flake-parts",
+    "foxberry": "github:miskiewiczm/foxberry",
     "home-manager": "github:nix-community/home-manager",
     "improve": "github:shadcn/improve",
     "llm-agents": "github:numtide/llm-agents.nix",
@@ -73,6 +74,19 @@
     "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
     "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
     "lastModified": 1796169493,
+    "public": true
+  },
+  "foxberry": {
+    "type": "github",
+    "owner": "miskiewiczm",
+    "repo": "foxberry",
+    "rev": "b1c048d2350e0f1afbaed10aaef4de747d9ebf27",
+    "narHash": "sha256-JZN7FRBYguB2uMQHo84/qwm2ifWu/nvOPgLzd3QrYYA=",
+    "lastModified": 1798812895,
+    "archive": {
+      "hash": "sha256-XWuV606uGeE+KRoWGj1+EMI0I8k0i9TeZMofwx43l2U=",
+      "outHash": "sha256-8icxFW1g/De/ToKSTBldJNGJe5Piht1/xNrWnlKzOds="
+    },
     "public": true
   },
   "home-manager": {

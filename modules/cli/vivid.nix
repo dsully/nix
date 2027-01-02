@@ -14,12 +14,12 @@ in
         enable = true;
 
         themes = {
-          nord = {
+          ${config.system.theme} = {
             colors = {
               polar-night-nord0 = noHash c.black.dim;
               polar-night-nord1 = noHash c.black.base;
               polar-night-nord2 = noHash c.black.bright;
-              polar-night-nord3 = noHash c.gray.base;
+              polar-night-nord3 = noHash c.gray.text;
 
               snow-storm-nord4 = noHash c.white.dim;
               snow-storm-nord5 = noHash c.white.base;
@@ -151,7 +151,7 @@ in
           };
         };
 
-        activeTheme = "nord";
+        activeTheme = config.system.theme;
       };
     };
   }

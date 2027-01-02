@@ -13,7 +13,7 @@ in
         enable = true;
 
         settings = {
-          color_theme = "nord";
+          color_theme = config.system.theme;
           theme_background = true;
           truecolor = true;
           force_tty = false;
@@ -83,20 +83,20 @@ in
           log_level = "WARNING";
         };
 
-        themes.nord = ''
+        themes.${config.system.theme} = ''
           theme[main_bg]="${c.black.dim}"
           theme[main_fg]="${c.white.dim}"
           theme[title]="${c.cyan.base}"
           theme[hi_fg]="${c.blue.bright}"
           theme[selected_bg]="${c.gray.base}"
           theme[selected_fg]="${c.white.bright}"
-          theme[inactive_fg]="${c.gray.base}"
+          theme[inactive_fg]="${c.gray.text}"
           theme[proc_misc]="${c.blue.bright}"
-          theme[cpu_box]="${c.gray.base}"
-          theme[mem_box]="${c.gray.base}"
-          theme[net_box]="${c.gray.base}"
-          theme[proc_box]="${c.gray.base}"
-          theme[div_line]="${c.gray.base}"
+          theme[cpu_box]="${c.gray.text}"
+          theme[mem_box]="${c.gray.text}"
+          theme[net_box]="${c.gray.text}"
+          theme[proc_box]="${c.gray.text}"
+          theme[div_line]="${c.gray.text}"
           theme[temp_start]="${c.blue.base}"
           theme[temp_mid]="${c.cyan.bright}"
           theme[temp_end]="${c.white.bright}"

@@ -37,7 +37,7 @@ in
             {
               id = "3";
               type = "context-length";
-              color = hex c.white.dim;
+              color = hex c.black.dim;
               backgroundColor = hex c.blue.base;
             }
             {
@@ -57,7 +57,11 @@ in
           separatorInvertBackground = [false];
           separators = [""];
           startCaps = [];
-          theme = "nord";
+          # "custom" draws with the colors above; ccstatusline has no Foxberry theme.
+          theme =
+            if c.appearance == "light"
+            then "custom"
+            else "nord";
         };
         # Must match ccstatusline's CURRENT_VERSION. A lower value triggers a
         # migration, which tries to rewrite settings.json in place. The file is a

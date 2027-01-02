@@ -41,7 +41,7 @@ in
           hl = c.extra.fzfHl;
           fg = c.white.dim;
           header = c.extra.fzfHl;
-          border = c.gray.base;
+          border = c.gray.text;
           info = c.blue.base;
           pointer = c.red.base;
           marker = c.red.base;

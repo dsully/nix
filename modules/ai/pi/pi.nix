@@ -529,7 +529,7 @@ in
                 showTerminalProgress = true;
               };
 
-              theme = "nord";
+              theme = config.system.theme;
             };
           };
         };

@@ -106,7 +106,7 @@ in
           # The theme to use for coloring
           # Place custom themes in ~/.config/lla/themes/
           # Default: "default"
-          theme = "nord";
+          theme = config.system.theme;
 
           # List of enabled plugins
           # Each plugin provides additional functionality
@@ -284,11 +284,11 @@ in
           };
         };
 
-        "lla/themes/nord.toml".source = (pkgs.formats.toml {}).generate "lla-theme-nord" {
-          name = "nord";
+        "lla/themes/${config.system.theme}.toml".source = (pkgs.formats.toml {}).generate "lla-theme-${config.system.theme}" {
+          name = config.system.theme;
 
           colors = {
-            # Mirror the vivid nord LS_COLORS palette (di / ln / ex / fi)
+            # Mirror the vivid LS_COLORS palette (di / ln / ex / fi)
             file = c.cyan.bright;
             directory = c.blue.bright;
             symlink = c.cyan.bright;
@@ -307,20 +307,20 @@ in
           };
 
           special_files = {
-            # vivid nord dims caches/build output (unimportant -> gray.base)
+            # vivid dims caches/build output (unimportant -> gray.text)
             folders = {
-              node_modules = c.gray.base;
-              target = c.gray.base;
-              dist = c.gray.base;
-              ".git" = c.gray.base;
-              build = c.gray.base;
-              ".cache" = c.gray.base;
+              node_modules = c.gray.text;
+              target = c.gray.text;
+              dist = c.gray.text;
+              ".git" = c.gray.text;
+              build = c.gray.text;
+              ".cache" = c.gray.text;
               "*-env" = c.white.bright;
               venv = c.white.bright;
               ".env" = c.white.bright;
               "*.d" = c.white.bright;
-              "*_cache" = c.gray.base;
-              "*-cache" = c.gray.base;
+              "*_cache" = c.gray.text;
+              "*-cache" = c.gray.text;
             };
 
             # vivid colors dotfiles/config like regular files (white.bright)
@@ -345,22 +345,22 @@ in
               "Cargo.toml" = c.white.bright;
               "go.mod" = c.white.bright;
               "flake.nix" = c.white.bright;
-              "flake.lock" = c.gray.base;
+              "flake.lock" = c.gray.text;
               "shell.nix" = c.white.bright;
               "default.nix" = c.white.bright;
-              "go.sum" = c.gray.base;
-              "package-lock.json" = c.gray.base;
-              "uv.lock" = c.gray.base;
-              "poetry.lock" = c.gray.base;
+              "go.sum" = c.gray.text;
+              "package-lock.json" = c.gray.text;
+              "uv.lock" = c.gray.text;
+              "poetry.lock" = c.gray.text;
             };
 
             # vivid dims generated/lock artifacts; TODO/test markers stay bright
             patterns = {
               "*rc" = c.white.bright;
-              "*.min.*" = c.gray.base;
+              "*.min.*" = c.gray.text;
               "*.test.*" = c.white.bright;
               "*.spec.*" = c.white.bright;
-              "*.lock" = c.gray.base;
+              "*.lock" = c.gray.text;
               "*.config.*" = c.white.bright;
             };
           };
@@ -411,7 +411,7 @@ in
               archive = ["zip" "tar" "gz" "bz2" "xz" "7z" "rar" "iso" "dmg"];
             };
 
-            # vivid nord renders source uniformly (white.bright), media/docs/data
+            # vivid renders source uniformly (white.bright), media/docs/data
             # green.base, archives green.base. Mirror that here.
             colors = {
               rust = c.white.bright;

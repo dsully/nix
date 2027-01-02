@@ -273,7 +273,11 @@ in
             mnemonicPrefix = true; # Use better letters than a/ and b/ in diffs.
           };
 
-          dive.theme = "Nord";
+          # git-dive only accepts bat's built-in themes.
+          dive.theme =
+            if config.colors.appearance == "light"
+            then "GitHub"
+            else "Nord";
 
           fetch = {
             # Delete local tracking branches if remote is gone.

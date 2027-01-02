@@ -4,6 +4,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }: let
   # The home-manager Codex module merges `settings.mcp_servers` over entries
@@ -22,6 +23,10 @@ in
       {programs.codex.enable = lib.mkDefault true;}
 
       (lib.mkIf config.programs.codex.enable {
+        xdg.configFile."codex/themes" = {
+          source = "${inputs.foxberry}/themes/codex";
+          recursive = true;
+        };
         home = {
           activation.codexSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
             $DRY_RUN_CMD install -Dm600 ${config.home.file."${homeFileConfigPath}".source} ${configPath}
@@ -113,6 +118,7 @@ in
 
               show_raw_agent_reasoning = false;
 
+              tui.theme = lib.mkIf (config.system.theme != "nord") config.system.theme;
               tui.status_line = [
                 "model-with-reasoning"
                 "current-dir"

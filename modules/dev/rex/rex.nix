@@ -45,9 +45,9 @@
 
   nvimOpen = import ./nvim-open/nvim-open.nix {inherit config lib my pkgs rexCli;};
 
-  nordThemeId = "custom-93EEFE7D-B004-481D-AE29-BE2E029C3E99";
+  themeId = "custom-93EEFE7D-B004-481D-AE29-BE2E029C3E99";
 
-  # Ghostty's built-in Nord slots, filled from the palette nvim uses. Rex stores
+  # One ID for every palette, so Rex's theme selection survives a theme change. Rex stores
   # custom themes as one JSON data blob, which CustomUserPreferences can't express.
   rexThemes = let
     c = config.colors;
@@ -63,36 +63,18 @@
   in
     pkgs.writeText "rex-themes.json" (builtins.toJSON [
       {
-        id = nordThemeId;
-        name = "Nord";
-        appearance = "dark";
+        id = themeId;
+        inherit (c) name appearance;
         createdAt = 814308125.0;
-        source.ghosttyMigration.themeName = "Nord";
+        source.ghosttyMigration.themeName = c.name;
         palette = {
-          background = rgb c.bg;
-          foreground = rgb c.white.dim;
-          cursor = rgb c.white.bright;
-          cursorText = rgb c.bg;
-          selectionBackground = rgb c.white.bright;
-          selectionForeground = rgb c.gray.base;
-          ansi = map rgb [
-            c.black.base
-            c.red.base
-            c.green.base
-            c.yellow.base
-            c.blue.base
-            c.magenta.base
-            c.cyan.bright
-            c.white.base
-            "#596377"
-            c.red.base
-            c.green.base
-            c.yellow.base
-            c.blue.base
-            c.magenta.base
-            c.cyan.base
-            c.white.bright
-          ];
+          background = rgb c.terminal.background;
+          foreground = rgb c.terminal.foreground;
+          cursor = rgb c.terminal.cursor;
+          cursorText = rgb c.terminal.cursorText;
+          selectionBackground = rgb c.terminal.selectionBackground;
+          selectionForeground = rgb c.terminal.selectionForeground;
+          ansi = map rgb c.terminal.ansi;
           paletteBase = {};
           paletteGenerate = false;
           paletteHarmonious = true;
@@ -124,14 +106,14 @@ in
           "rex.server.block-plugin-reload-enabled" = false;
           "rex.server.run-mode" = "bundled";
           "Workspace.animationStyle" = "natural";
-          "Workspace.appearance" = "dark";
+          "Workspace.appearance" = config.colors.appearance;
           "Workspace.appIconVisibility" = "dockOnly";
-          "Workspace.darkThemeID" = nordThemeId;
+          "Workspace.darkThemeID" = themeId;
           "Workspace.darkUsesExtendedThemePalette" = 1;
           "Workspace.experiments.usesNewQuickSwitcher" = 1;
           "Workspace.inactivePaneFadeMode" = "none";
           "Workspace.interfaceStyle" = "useTheme";
-          "Workspace.lightThemeID" = nordThemeId;
+          "Workspace.lightThemeID" = themeId;
           "Workspace.notificationPosition" = "top-right";
           "Workspace.paneDensity" = "compact";
           "Workspace.prefersGeneratedTitles" = 0;

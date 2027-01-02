@@ -136,3 +136,7 @@ type = "fetch"
 [inputs.codex-autoresearch]
 url = "github:leo-lilinxiao/codex-autoresearch"
 type = "fetch"
+
+[inputs.foxberry]
+url = "github:miskiewiczm/foxberry"
+type = "fetch"

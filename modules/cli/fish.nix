@@ -260,13 +260,13 @@ in
         "fish/themes/Nordish.theme".text =
           # fish
           ''
-            # Nord Colors / Theme
+            # ${c.name} Colors / Theme
             #
             # Syntax Highlighting Colors
             fish_color_autosuggestion ${noHash c.blue.base}
             fish_color_cancel -r
             fish_color_command ${noHash c.blue.base}
-            fish_color_comment ${noHash c.gray.base}
+            fish_color_comment ${noHash c.gray.text}
             fish_color_cwd ${noHash c.green.base}
             fish_color_cwd_root ${noHash c.red.base}
             fish_color_end ${noHash c.cyan.bright}

@@ -7,17 +7,17 @@
 }: let
   jsonFormat = pkgs.formats.json {};
 
-  nordTheme = {
+  theme = {
     "$schema" = "https://raw.githubusercontent.com/badlogic/pi-mono/main/packages/coding-agent/src/modes/interactive/theme/theme-schema.json";
-    name = "nord";
+    name = config.system.theme;
 
-    # Var layer sources the Nord palette from colors.nix; the semantic `colors`
+    # Var layer sources the active palette from colors.nix; the semantic `colors`
     # block below references these names.
     vars = {
       nord0 = config.colors.black.dim;
       nord1 = config.colors.black.base;
       nord2 = config.colors.black.bright;
-      nord3 = config.colors.gray.base;
+      nord3 = config.colors.gray.text;
       nord3Bright = config.colors.extra.fzfHl;
       nord4 = config.colors.white.dim;
       nord5 = config.colors.white.base;
@@ -31,10 +31,10 @@
       nord13 = config.colors.yellow.base;
       nord14 = config.colors.green.base;
       nord15 = config.colors.magenta.base;
-      nordMuted = "#8b95a7";
+      nordMuted = config.colors.extra.muted;
       # Secondary UI text (widgets, hints, status lines); nord3 and nordMuted are too faint on nord0.
-      nordSubtle = "#b4bccb";
-      # Subtle Nord-tinted panel backgrounds (blend.* in colors.nix), replacing
+      nordSubtle = config.colors.extra.subtle;
+      # Subtle tinted panel backgrounds (blend.* in colors.nix), replacing
       # the off-palette defaults for the custom-message and tool-error blocks.
       nordCustomBg = config.colors.blend.blue;
       nordErrorBg = config.colors.blend.red;
@@ -103,7 +103,7 @@
 in {
   config = lib.mkIf config.programs.pi-coding-agent.enable {
     home.file = {
-      "${piPath}/themes/nord.json".source = jsonFormat.generate "pi-nord.json" nordTheme;
+      "${piPath}/themes/${theme.name}.json".source = jsonFormat.generate "pi-${theme.name}.json" theme;
     };
   };
 }

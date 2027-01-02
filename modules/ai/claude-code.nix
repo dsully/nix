@@ -106,6 +106,11 @@
     };
 
     skipAutoPermissionPrompt = ai.permissions.claude.skipAutoPermissionPrompt;
+
+    theme =
+      if config.system.theme == "nord"
+      then "dark"
+      else "custom:${config.system.theme}";
   };
 
   settingsPath = "${config.xdg.configHome}/claude/settings.json";
@@ -119,6 +124,10 @@ in
       {programs.claude-code.enable = lib.mkDefault true;}
 
       (lib.mkIf config.programs.claude-code.enable {
+        xdg.configFile."claude/themes" = {
+          source = "${inputs.foxberry}/themes/claude-code";
+          recursive = true;
+        };
         home = {
           # context-mode npm-installs into its plugin dir (store is read-only), and HM `marketplaces` overwrites settings.extraKnownMarketplaces.
           activation.claudeContextModeMarketplace = lib.hm.dag.entryAfter ["claudeCodeSettings"] ''

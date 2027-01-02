@@ -1,5 +1,6 @@
 {
   mkUserModule,
+  config,
   lib,
   pkgs,
   ...
@@ -10,7 +11,10 @@
     default_tab = "overview";
     graph_fade = false;
     graph_style = "bars";
-    theme = "nord";
+    theme =
+      if config.colors.appearance == "light"
+      then "light"
+      else "nord";
     tick_ms = 1000;
     view = "full";
   };

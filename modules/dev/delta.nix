@@ -18,6 +18,7 @@ in
           keep-plus-minus-markers = true;
           line-numbers = false;
           navigate = true;
+          light = c.appearance == "light";
           relative-paths = true;
           side-by-side = false;
           true-color = "always";
@@ -47,7 +48,7 @@ in
           plus-non-emph-style = "syntax normal";
           plus-style = "green";
 
-          syntax-theme = "Nord";
+          syntax-theme = c.name;
           width = "variable";
           whitespace-error-style = "black bold";
           zero-style = "syntax";

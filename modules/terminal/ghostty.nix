@@ -1,6 +1,7 @@
 {
   mkUserModule,
   forPlatform,
+  config,
   lib,
   pkgs,
   ...
@@ -26,12 +27,23 @@ mkUserModule {
 
       systemd.enable = false;
 
+      themes.${config.system.theme} = let
+        t = config.colors.terminal;
+      in {
+        inherit (t) background foreground;
+        cursor-color = t.cursor;
+        cursor-text = t.cursorText;
+        selection-background = t.selectionBackground;
+        selection-foreground = t.selectionForeground;
+        palette = lib.imap0 (i: color: "${toString i}=${color}") t.ansi;
+      };
+
       settings = {
         # Default config: ghostty +show-config --default --docs
         # vim: ft=ghostty
         font-family = "Monaspace Neon";
         font-size = 16;
-        theme = "nord";
+        theme = config.system.theme;
 
         auto-update = "off";
         command = "${lib.getExe pkgs.fish}";

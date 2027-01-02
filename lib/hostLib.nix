@@ -40,6 +40,8 @@ in {
   #
   # Host fields:
   #   hostName:          (required) Sets system.hostName.
+  #   theme:             (default "nord") Palette for every themed program; see
+  #                      modules/system/colors.nix.
   #   user:              (default "dsully") Primary user; owns the home config.
   #   homeStateVersion:  (default "25.05") home-manager state version.
   #   home:              (default true) false for hosts without a home config.
@@ -60,6 +62,7 @@ in {
   }: {
     hostName,
     user ? "dsully",
+    theme ? "nord",
     homeStateVersion ? "25.05",
     home ? true,
     userConfig ? {},
@@ -98,7 +101,7 @@ in {
 
     identity = {
       system = {
-        inherit hostName;
+        inherit hostName theme;
         userName = user;
       };
       modules.users = lib.optionalAttrs home {${user} = userConfig;};
@@ -161,7 +164,7 @@ in {
             [
               {
                 system = {
-                  inherit hostName;
+                  inherit hostName theme;
                   # The person, not the account: git identity, GitHub handle.
                   userName = user;
                   primaryGroup = extra.group or name;
