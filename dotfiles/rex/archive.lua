@@ -243,26 +243,10 @@ function M.next_in_order(sessions, session_id, label)
     return others[1] and others[1].session_id
 end
 
--- Calls fn(session_id) attached to the session on host, which Rex requires for reading its blocks and closing it. An
--- action is already attached to its own session.
-local function attached(ctx, host, session_id, fn)
-    local current = session_id == ctx.session_id
-
-    if not current then
-        check(host.call("session.attach", { session_id = session_id }))
-    end
-
-    local ok, first, second = pcall(fn, session_id)
-
-    if not current then
-        host.call("session.detach", { session_id = session_id })
-    end
-
-    if not ok then
-        error(first, 0)
-    end
-
-    return first, second
+-- Attaches to the session on host, which Rex requires for reading its blocks, moving it and closing it. An action runs
+-- as the client that asked for it, so detaching afterwards would cut the app off from the session.
+local function attach(host, session_id)
+    check(host.call("session.attach", { session_id = session_id }))
 end
 
 -- Saves and closes the sessions, after asking if that would end programs that cannot be resumed.
@@ -270,7 +254,8 @@ local function archive(ctx, session_ids)
     local entries, losses = {}, {}
 
     for _, session_id in ipairs(session_ids) do
-        local entry, lost = attached(ctx, rex, session_id, M.snapshot)
+        attach(rex, session_id)
+        local entry, lost = M.snapshot(session_id)
         entry.server = ctx.server
 
         -- The session the action runs in closes last.
@@ -298,11 +283,9 @@ local function archive(ctx, session_ids)
     for _, entry in ipairs(entries) do
         M.add(entry)
 
-        local ok, err = pcall(attached, ctx, rex, entry.id, function()
-            check(rex.call("session.destroy", { session_id = entry.id }))
-        end)
+        local destroyed, err = rex.call("session.destroy", { session_id = entry.id })
 
-        if not ok then
+        if destroyed == nil then
             M.remove(entry.id)
             error(err, 0)
         end
@@ -373,13 +356,12 @@ rex.action({
         local session_id, window_id = M.restore(host, entry)
         M.remove(entry.id)
 
-        attached(ctx, host, session_id, function()
-            local sessions = check(host.call("session.list")).sessions or {}
-            check(host.call("session.move", {
-                session_id = session_id,
-                before_session_id = M.next_in_order(sessions, session_id, entry.label),
-            }))
-        end)
+        attach(host, session_id)
+        local sessions = check(host.call("session.list")).sessions or {}
+        check(host.call("session.move", {
+            session_id = session_id,
+            before_session_id = M.next_in_order(sessions, session_id, entry.label),
+        }))
 
         if entry.server then
             util.select_remote(host, session_id, window_id)
