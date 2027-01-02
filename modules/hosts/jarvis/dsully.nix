@@ -41,7 +41,7 @@
         type = "http";
         url = "http://127.0.0.1:5333/mcp";
         headers = {
-          Authorization = "Bearer {env:HOMEKIT_MCP_TOKEN}";
+          Authorization = "Bearer \${HOMEKIT_MCP_TOKEN}";
         };
         enabled = false;
         stateless = true;
