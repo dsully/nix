@@ -81,24 +81,26 @@
   tunnelId = "8ce51aaf-f033-42aa-88b6-002af8e4dec6";
   tunnelCreds = "/var/lib/opnix/cloudflared-${tunnelId}.json";
 
+  tunnelIngress =
+    lib.optional holyarrs.enable {
+      hostname = "request.sully.org";
+      service = "http://localhost:6262";
+    }
+    ++ [
+      {
+        hostname = "photos.sully.org";
+        service = "https://127.0.0.1:443";
+        # Caddy's default SNI is server.sully.org; ask for the photos cert so verification passes.
+        originRequest.originServerName = "photos.sully.org";
+      }
+      {service = "http_status:404";}
+    ];
+
   cloudflaredConfig = (pkgs.formats.yaml {}).generate "cloudflared.yml" {
     tunnel = tunnelId;
     metrics = "0.0.0.0:2000";
     no-autoupdate = true;
-    ingress =
-      lib.optional holyarrs.enable {
-        hostname = "request.sully.org";
-        service = "http://localhost:6262";
-      }
-      ++ [
-        {
-          hostname = "photos.sully.org";
-          service = "https://127.0.0.1:443";
-          # Caddy's default SNI is server.sully.org; ask for the photos cert so verification passes.
-          originRequest.originServerName = "photos.sully.org";
-        }
-        {service = "http_status:404";}
-      ];
+    ingress = tunnelIngress;
   };
 in {
   options.modules.system = {
@@ -194,6 +196,22 @@ in {
           Restart = "on-failure";
           RestartSec = "5s";
           TimeoutStartSec = 0;
+        };
+      };
+
+      cloudflared-dns = smService {
+        description = "Point public DNS for tunnel hostnames at the Cloudflare Tunnel";
+        wants = ["network-online.target"];
+        after = ["network-online.target"];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          DynamicUser = true;
+          # Written by `cloudflared tunnel login`; not managed by Nix.
+          LoadCredential = ["cert.pem:/etc/cloudflared/cert.pem"];
+          ExecStart =
+            map (hostname: "${lib.getExe pkgs.cloudflared} tunnel --origincert %d/cert.pem route dns --overwrite-dns ${tunnelId} ${hostname}")
+            (lib.catAttrs "hostname" tunnelIngress);
         };
       };
 
