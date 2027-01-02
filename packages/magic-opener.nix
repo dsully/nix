@@ -5,17 +5,17 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "magic-opener";
-  version = "0.3.6";
-  rev = "40041924585488ce943bca5b42e34360a8130354";
+  version = "0.4.0";
+  rev = "29e7ecec2e16b43c7ce19ea6cb4989a303f723de";
 
   src = fetchFromGitHub {
     inherit rev;
     owner = "dsully";
     repo = pname;
-    hash = "sha256-MWyLVskGyzTTA0SqcgWanefw6hqP2YjSkz0BWhclhjk=";
+    hash = "sha256-2744osw/sMRVsDPPQBG4BQ6BwKihoHQeRbdvYbNBS/E=";
   };
 
-  cargoHash = "sha256-KySq0j504cit4IsrO7Ff1YYHAts2EKUCBqFi3WljVoE=";
+  cargoHash = "sha256-9L0gKoUZZhBKA/lTs+PX4Jaapa+T8udE0VIHoPs8Bjs=";
   doCheck = false;
 
   meta = {
