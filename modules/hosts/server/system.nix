@@ -22,7 +22,7 @@
         }
       '')
       (lib.optionalString holyarrs.enable ''
-        @holyarrs host holyarrs.sully.org seerr.sully.org
+        @holyarrs host holyarrs.sully.org request.sully.org
         handle @holyarrs {
           reverse_proxy 127.0.0.1:6262
         }
@@ -87,7 +87,7 @@
     no-autoupdate = true;
     ingress =
       lib.optional holyarrs.enable {
-        hostname = "seerr.sully.org";
+        hostname = "request.sully.org";
         service = "http://localhost:6262";
       }
       ++ [

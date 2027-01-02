@@ -79,7 +79,7 @@ in {
         environment = {
           HOLYARRS_ADDR = "127.0.0.1:6262";
           HOLYARRS_CONFIG_FILE = "/config-file/holyarrs.yaml";
-          HOLYARRS_ALLOWED_HOSTS = "holyarrs.sully.org,seerr.sully.org";
+          HOLYARRS_ALLOWED_HOSTS = "holyarrs.sully.org,request.sully.org";
           HOLYARRS_TRUSTED_PROXIES = "127.0.0.1";
           # /bits/media/tv is writable only by its owner and media (44).
           PGID = "44";
