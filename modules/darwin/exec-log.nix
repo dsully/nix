@@ -13,7 +13,9 @@
     /usr/bin/log stream --level info --style ndjson \
         --predicate 'subsystem == "com.apple.eslogger" AND category == "events"' \
       | ${lib.getExe pkgs.jq} --unbuffered -rR '
-          fromjson? | .eventMessage? | fromjson? | (.event.exec.target.executable.path)? // empty
+          # Unified log cuts messages at 32 KB, so long environments leave invalid JSON; the path precedes the cut.
+          fromjson? | .eventMessage? // empty
+          | capture("\"target\":.*?\"executable\":.*?\"path\":(?<path>\".*?\")")?.path | fromjson
           | select(startswith("/nix/store/"))
           | "\(now | strflocaltime("%Y-%m-%d")) \(.)"' \
       | /usr/bin/awk '!seen[$0]++ { print; fflush() }' >> ${logFile}
