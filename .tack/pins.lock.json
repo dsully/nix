@@ -27,9 +27,10 @@
     "type": "github",
     "owner": "Kyure-A",
     "repo": "agent-skills-nix",
-    "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
-    "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
-    "lastModified": 1795905462
+    "rev": "4da1f3cdb9ac0baffbd24d811c6ae9a717793832",
+    "narHash": "sha256-/g3jb6xPOoU+oE6HDV1sHfVyLttkEdlLn3MPCEw3TEc=",
+    "lastModified": 1798834967,
+    "public": true
   },
   "beautiful-rust": {
     "type": "github",
@@ -78,9 +79,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
-    "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
-    "lastModified": 1798734104,
+    "rev": "86e4c5e574927bbf1f3355718c720b2e6d722a6a",
+    "narHash": "sha256-AX4vn5rMy4MipHmAkZz9Y3eNPwiY9rtiqIqWpJbHh/w=",
+    "lastModified": 1798844895,
     "public": true
   },
   "improve": {
@@ -95,9 +96,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "234617d48f0f1a19146fff5b8a5e9381b1c6839d",
-    "narHash": "sha256-OQMgEUNJKPKnT+mIf0b8TitoZWgS8ltZ1/70o5jRW+c=",
-    "lastModified": 1798762010,
+    "rev": "2b18df67545dc1a409c3628a53c099a379b6bf18",
+    "narHash": "sha256-l+uoCD07T3BociUE/av0tmcVpI1LlQnG7GO+CqV9gcw=",
+    "lastModified": 1798844372,
     "public": true
   },
   "mattpocock-skills": {
@@ -203,9 +204,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3970.tar.gz",
-    "narHash": "sha256-pU76DY5DKuoXkHPkCvPe63hP/am8m9RANqnscBwSKpg=",
-    "lastModified": 1798734042
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3987.tar.gz",
+    "narHash": "sha256-+HFu4OdicI3J8lT0Z01fA7TO3bPA4OHComJkcubZybo=",
+    "lastModified": 1798847421
   },
   "system-manager": {
     "type": "github",

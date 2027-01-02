@@ -5,14 +5,14 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "heel";
-  version = "0.0.4";
+  version = "0.0.5";
 
   src = fetchGit {
     url = "ssh://git@github.com/dsully/heel";
-    rev = "7ae9107021c97ec67cdcf87f5a5d1bd61c001cb1";
+    rev = "561991b9215138a32d878b7c614a4ecdfe3ec241";
   };
 
-  cargoHash = "sha256-mb4yxGBaxm6ZWy+LduuNHq34ojOwCTtec62miPKbHGM=";
+  cargoHash = "sha256-Ek/vQDGQhBFrwXKv63gLDL7CYppka8LTnDIBR+etlCE=";
 
   nativeBuildInputs = [installShellFiles];
 

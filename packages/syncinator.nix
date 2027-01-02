@@ -9,7 +9,7 @@ rustPlatform.buildRustPackage rec {
 
   src = fetchGit {
     url = "ssh://git@github.com/dsully/syncinator";
-    rev = "71641d86e83a4c2b6c91679ac83303047ce253f3";
+    rev = "4bffae4bb1b3a3b8510a305ef0fc1124227b596f";
   };
 
   cargoHash = "sha256-6vqoQt/cqJJlte/qLEl9xyBy8wNQe9wjtYqwl+KeAXI=";

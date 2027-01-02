@@ -11,16 +11,16 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "mbx";
-  version = "2.7.1";
+  version = "2.7.2";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mr-boxington";
-    rev = "857cac8b089e94d0d4abb8576d7debbba570d281";
-    hash = "sha256-O/AlG9vEmlBCsP95VXzx/ysQSZVeNduDSnr9o5sB8P0=";
+    rev = "13543609dc5eecdcdab1d4d5a80738f8af5bd684";
+    hash = "sha256-i5G2ngcWH3ojTluTfZu0CiGVxZTuhFSGoMRV0rTbTGU=";
   };
 
-  cargoHash = "sha256-/NtFDMXdVgZOdNjYEe0J/5cL+muwBVcageh9zEes+6U=";
+  cargoHash = "sha256-1Szu7DBpNaiJzukNK0YM9Z0MtLoSGcihg/XOcYKNMNk=";
 
   env = {
     CARGO_PROFILE_RELEASE_LTO = "thin";
